@@ -96,11 +96,24 @@ export const TRANSLATIONS = {
   NASB: { name: 'NASB: link only (verse shown in KJV)', source: 'link' },
 };
 
+// The full passage on God Loves You Smile (godlovesyousmile.org/bible): the chapter, scrolled to the verse. Its book
+// addresses are the names in lowercase with hyphens (1-john, song-of-solomon); "Psalm" is listed as "psalms".
+const SITE_BOOK = { psalm: 'psalms', 'song of songs': 'song-of-solomon' };
+export function siteLink(ref) {
+  const m = String(ref).match(/^((?:[1-3]\s*)?[A-Za-z][A-Za-z ]*?)\s+(\d+)(?::(\d+))?/);
+  if (!m) return null;
+  const book = m[1].trim().toLowerCase().replace(/^([1-3])\s*/, '$1 ');
+  const slug = SITE_BOOK[book] ?? book.replace(/\s+/g, '-');
+  return `https://godlovesyousmile.org/bible/read/${slug}/${m[2]}${m[3] ? `#verse-${m[3]}` : ''}`;
+}
+
 const gatewayLink = (ref, version) =>
   `https://www.biblegateway.com/passage/?search=${encodeURIComponent(ref)}&version=${encodeURIComponent(version)}`;
 
-// Where a reference opens: Bible Gateway, in the chosen translation.
-export const verseLink = (ref, version = 'KJV') => gatewayLink(ref, version);
+// Where a reference opens: God Loves You Smile, except the link-only translations (NIV, NKJV, NLT, NASB), which open
+// on Bible Gateway in that translation.
+export const verseLink = (ref, version = 'KJV') =>
+  (TRANSLATIONS[version]?.source === 'link' ? gatewayLink(ref, version) : siteLink(ref) ?? gatewayLink(ref, version));
 
 // Keys copied from api.esv.org's examples often carry the "Token " prefix, which the request adds itself.
 export const cleanEsvKey = (key) => String(key ?? '').replace(/[`'"]/g, '').trim().replace(/^(authorization:\s*)?token\s+/i, '').trim();

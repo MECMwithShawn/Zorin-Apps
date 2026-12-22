@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Axentra Horizon",
   "short_name": "Horizon",
-  "version": "0.6.22",
+  "version": "0.6.23",
   "description": "A calm new tab: daily photo, focus, todos, notes, habits, reminders, tab stash, focus timer and soundscapes.",
   "chrome_url_overrides": {
     "newtab": "newtab.html"

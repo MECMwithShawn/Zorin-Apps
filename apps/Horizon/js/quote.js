@@ -42,7 +42,7 @@ export async function renderQuote(skip = false) {
   // The marks are separate, so layouts with a large decorative quote mark (Ring) can hide them.
   $('quoteText').replaceChildren(h('span', { class: 'q-mark' }, '“'), shown.text, h('span', { class: 'q-mark' }, '”'));
   $('quoteAuthor').replaceChildren(shown.link
-    ? h('a', { href: shown.link, target: '_blank', rel: 'noopener', title: 'Read the full passage' }, shown.linkLabel ? `${shown.label} · ${shown.linkLabel}` : shown.label)
+    ? h('a', { href: shown.link, target: '_blank', rel: 'noopener', title: shown.link.includes('godlovesyousmile.org') ? 'Read the chapter on God Loves You Smile' : 'Read the full passage' }, shown.linkLabel ? `${shown.label} · ${shown.linkLabel}` : shown.label)
     : shown.label);
   renderFav();
 }

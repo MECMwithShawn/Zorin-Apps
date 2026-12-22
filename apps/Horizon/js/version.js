@@ -2,4 +2,4 @@
 // older manifest (permissions) and the extension reloads itself once to pick up the new one.
 export const APP_NAME = 'Axentra Horizon';
 export const APP_SLUG = 'axentra-horizon';
-export const VERSION = '0.6.22';
+export const VERSION = '0.6.23';
