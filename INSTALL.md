@@ -23,11 +23,11 @@ Don't install the other apps, change other settings or remove anything.
 Run these in a terminal, one at a time:
 
 ```bash
-wget -P ~/Downloads https://github.com/MECMwithShawn/Zorin-Apps/releases/download/command-v0.1.18/axentra-command_0.1.18-3_amd64.deb
+wget -T 15 -P ~/Downloads https://github.com/MECMwithShawn/Zorin-Apps/releases/download/command-v0.1.18/axentra-command_0.1.18-4_amd64.deb
 ```
 
 ```bash
-sudo apt install ~/Downloads/axentra-command_0.1.18-3_amd64.deb
+sudo apt install ~/Downloads/axentra-command_0.1.18-4_amd64.deb
 ```
 
 ## Pick your apps

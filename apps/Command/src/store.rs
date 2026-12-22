@@ -64,7 +64,9 @@ fn get_json(url: &str, accept: &str) -> Result<Value, String> {
 
 /// Download one release file to `part`.
 fn fetch_asset(info: &ReleaseInfo, part: &Path) -> bool {
-    curl().args(["-fsSL", "--max-time", "3600", "--proto", "=https", "--proto-redir", "=https", "-H", &ua(), "-o"])
+    // A connection that stalls for 15 seconds counts as failed, so the caller can try again.
+    curl().args(["-fsSL", "--connect-timeout", "15", "--speed-limit", "1000", "--speed-time", "15", "--max-time", "3600"])
+        .args(["--proto", "=https", "--proto-redir", "=https", "-H", &ua(), "-o"])
         .arg(part).arg(&info.url).status().is_ok_and(|s| s.success())
 }
 
@@ -454,8 +456,8 @@ fn fetch_verified(id: &str, info: &ReleaseInfo, sha: &str, dir: &Path) -> Result
     let have = file.is_file() && sha256_file(&file).is_ok_and(|h| h == sha);
     if !have {
         let _ = std::fs::remove_file(&part);
-        // GitHub sometimes drops a connection when several downloads run in a row.
-        let fetched = (0..3).any(|attempt| {
+        // GitHub downloads sometimes stall or drop, so try a few times.
+        let fetched = (0..5).any(|attempt| {
             if attempt > 0 {
                 std::thread::sleep(Duration::from_secs(2 * attempt));
             }
