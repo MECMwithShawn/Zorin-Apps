@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>New Tab</title>
+  <link rel="icon" href="icons/32.png" type="image/png">
+  <link rel="stylesheet" href="newtab.css">
+  <link rel="stylesheet" href="layouts.css">
+  <link rel="stylesheet" href="resources.css">
+  <script type="module" src="js/main.js"></script>
+  <link rel="stylesheet" href="command-apps.css">
+  <link rel="stylesheet" href="dashboard-editor.css">
+</head>
+<body class="no-name" data-mode="clock">
+  <div id="bg" class="bg"></div>
+  <div class="scrim"></div>
+
+  <nav id="bookmarkBar" class="bookmark-bar" data-w="bookmarks" aria-label="Bookmarks"></nav>
+
+  <header class="top">
+    <div class="top-left">
+      <div class="anchor" data-w="links">
+        <button id="linksBtn" class="pill">Links</button>
+        <div id="linksPanel" class="panel glass panel-down hidden">
+          <div class="panel-head"><span>Links</span><span class="muted small">Drag to reorder</span></div>
+          <ul id="linksList" class="list"></ul>
+          <p id="linksEmpty" class="muted empty">No links yet.</p>
+          <form id="linkForm" class="stack-form">
+            <input name="url" placeholder="URL, LAN address or C:\path\page.html" required aria-label="Link URL or file path">
+            <div class="row-form">
+              <input name="title" placeholder="Name (optional)" aria-label="Link name">
+              <button class="small-btn">Add</button>
+            </div>
+          </form>
+        </div>
+      </div>
+      <div class="anchor" data-w="stash">
+        <button id="stashBtn" class="pill" title="Tab stash (S)">Stash</button>
+        <div id="stashPanel" class="panel glass panel-down hidden stash-panel"></div>
+      </div>
+      <button id="boardBtn" class="pill" data-w="board" title="Board: sites side by side in a pinned tab (G)">Board</button>
+      <div class="anchor" data-w="windows">
+        <button id="windowBtn" class="pill" title="Floating window (Shift+W)">Window</button>
+        <div id="windowPanel" class="panel glass panel-down hidden window-panel"></div>
+      </div>
+      <form id="searchForm" class="search" data-w="search" role="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <input id="searchInput" placeholder="Search" autocomplete="off" aria-label="Search">
+      </form>
+    </div>
+
+    <div class="top-right">
+      <div id="countdowns" class="countdowns" data-w="upcoming"></div>
+      <div class="anchor" data-w="upcoming">
+        <button id="upcomingBtn" class="icon-btn upcoming-btn" aria-label="Upcoming dates">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+          <span id="upcomingBadge" class="badge hidden"></span>
+        </button>
+        <div id="upcomingPanel" class="panel glass panel-down right hidden upcoming-panel">
+          <div id="upcomingView">
+            <div class="panel-head"><span>Upcoming</span><button id="upcomingAdd" class="small-btn">+ Add</button></div>
+            <ul id="upcomingList" class="list events-list"></ul>
+            <p id="upcomingEmpty" class="muted empty">No dates yet. Add birthdays, anniversaries, bills or anything else you want a heads-up for.</p>
+          </div>
+          <div id="upcomingForm" class="hidden"></div>
+        </div>
+      </div>
+      <div class="anchor" data-w="weather">
+        <button id="weatherBtn" class="weather hidden">
+          <span id="wxIcon" class="wx-icon"></span>
+          <span id="wxTemp" class="wx-temp"></span>
+          <span id="wxPlace" class="wx-place"></span>
+        </button>
+        <div id="weatherPanel" class="panel glass panel-down right hidden wx-panel">
+          <div id="wxBody"></div>
+          <div class="wx-location">
+            <div class="city-search">
+              <input id="wxCityInput" placeholder="Search for a city…" autocomplete="off" spellcheck="false" aria-label="Search for a city">
+              <ul id="wxCityResults" class="city-results glass hidden"></ul>
+            </div>
+            <div id="wxLocStatus" class="muted small loc-status"></div>
+            <div id="wxLocHelp"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+
+  <main class="center">
+    <div id="layoutLayer" class="layout-layer"></div>
+    <nav id="modeBar" class="mode-bar" data-w="modes" aria-label="Display mode">
+      <button data-mode="clock">Clock</button>
+      <button data-mode="timer">Focus timer</button>
+      <button data-mode="breathe">Breathe</button>
+      <button id="zenBtn" title="Zen mode (Z)">Zen</button>
+    </nav>
+
+    <div id="clockView" class="view">
+      <div id="clockWrap" class="clock-wrap" data-w="clock"><div id="clock" class="clock">--:--</div><div id="ampm" class="ampm"></div></div>
+      <div id="dateLine" class="date-line" data-w="date"></div>
+      <div id="worldClocks" class="world-clocks" data-w="worldClocks"></div>
+      <button id="timerMini" class="timer-mini hidden" title="Open focus timer"></button>
+    </div>
+
+    <div id="timerView" class="view">
+      <div class="phase-tabs">
+        <button data-phase="work">Focus</button>
+        <button data-phase="short">Short break</button>
+        <button data-phase="long">Long break</button>
+      </div>
+      <div id="timerTime" class="clock timer-time">25:00</div>
+      <div class="timer-controls">
+        <button id="timerReset" class="icon-btn" title="Reset" aria-label="Reset timer">↺</button>
+        <button id="timerStart" class="btn-primary">Start</button>
+        <button id="timerSkip" class="icon-btn" title="Skip to next" aria-label="Skip">⏭</button>
+      </div>
+      <div id="timerDots" class="timer-dots"></div>
+    </div>
+
+    <div id="breatheView" class="view">
+      <div class="breathe-stage">
+        <div id="breatheCircle" class="breathe-circle"></div>
+        <div class="breathe-label"><span id="breatheLabel">Breathe in</span><span id="breatheNum" class="breathe-num"></span></div>
+      </div>
+      <div class="breathe-meta">
+        <select id="breathePattern" class="bare" aria-label="Breathing pattern"></select>
+        <span id="breatheCount" class="muted"></span>
+      </div>
+    </div>
+
+    <h1 id="greeting" class="greeting" data-w="greeting"></h1>
+
+    <section id="onboard" class="ask">
+      <label for="nameInput">Hello, what's your name?</label>
+      <input id="nameInput" class="line-input" autocomplete="off" spellcheck="false">
+    </section>
+
+    <section id="focus" class="focus" data-w="focus">
+      <div id="focusAsk" class="ask">
+        <label for="focusInput">What is your main focus for today?</label>
+        <input id="focusInput" class="line-input" autocomplete="off">
+      </div>
+      <div id="focusShow" class="hidden">
+        <div class="focus-label">TODAY <span id="focusCount" class="focus-count"></span></div>
+        <div class="focus-row">
+          <input type="checkbox" id="focusDone" class="check" aria-label="Mark focus done">
+          <span id="focusText" class="focus-text"></span>
+          <button id="focusClear" class="icon-btn ghost" aria-label="Clear focus">&times;</button>
+        </div>
+        <div id="focusSteps" class="focus-steps"></div>
+        <div id="focusPraise" class="focus-praise"></div>
+      </div>
+    </section>
+
+    <div id="reminders" class="reminders" data-w="reminders" aria-live="polite"></div>
+
+    <section id="sitesPanel" class="sites-panel" data-w="sites" aria-label="Common sites panel">
+      <header class="floating-head"><button id="sitesMove" class="floating-move" title="Drag Common Sites; arrow keys move">Common sites</button><button id="sitesReset" title="Restore Common Sites to the page layout">Reset</button></header>
+      <nav id="sitesRow" class="sites-row" aria-label="Common sites"></nav>
+      <button id="sitesResize" class="floating-resize" aria-label="Resize Common Sites; arrow keys resize">◢</button>
+    </section>
+
+    <button id="zenHint" class="zen-hint">Zen mode · press Z or click here to exit</button>
+    <div id="versionTag" class="version-tag" data-w="version"></div>
+  </main>
+
+  <footer class="bottom">
+    <div class="bottom-left">
+      <button id="settingsBtn" class="icon-btn" aria-label="Settings" title="Settings (,)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      </button>
+      <div class="anchor" data-w="sounds">
+        <button id="soundBtn" class="icon-btn" aria-label="Soundscapes">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 7v10M21 12h0"/></svg>
+        </button>
+        <div id="soundPanel" class="panel glass panel-up left hidden">
+          <div class="panel-head"><span>Soundscapes</span><span class="muted small">M to play/stop</span></div>
+          <div id="soundGrid" class="sound-grid"></div>
+          <label class="volume">Volume <input type="range" id="soundVolume" min="0" max="1" step="0.01"></label>
+        </div>
+      </div>
+      <div class="anchor" data-w="music">
+        <button id="musicBtn" class="icon-btn" aria-label="Music" title="Music: YouTube, Spotify or your own files (K plays or pauses)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+        </button>
+        <div id="musicPanel" class="panel glass panel-up left hidden music-panel"></div>
+      </div>
+      <div class="anchor">
+        <button id="photoBtn" class="icon-btn" aria-label="Photo options" title="Photo options (P)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-8 8"/></svg>
+        </button>
+        <div id="photoPanel" class="panel glass panel-up left hidden photo-panel"></div>
+      </div>
+      <div class="anchor">
+        <button id="layoutBtn" class="icon-btn" aria-label="Layout" title="Layout (Y flips through them)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg>
+        </button>
+        <div id="layoutPanel" class="panel glass panel-up left hidden layout-panel"></div>
+      </div>
+      <div id="musicPill" class="mu-pill hidden" data-w="music"></div>
+      <div id="credit" class="credit">
+        <span id="creditText"></span>
+        <button id="photoFav" class="icon-btn tiny hidden" aria-label="Favorite this photo" title="Favorite (H)">♡</button>
+        <button id="photoNextBtn" class="icon-btn tiny" aria-label="Next photo" title="Next photo (→)">↻</button>
+      </div>
+    </div>
+
+    <div id="quote" class="quote" data-w="quote">
+      <div id="quoteText" class="quote-text" title="Click to copy"></div>
+      <div class="quote-meta">
+        <span id="quoteAuthor"></span>
+        <button id="quoteFav" class="icon-btn tiny" aria-label="Favorite quote">♡</button>
+        <button id="quoteSkip" class="icon-btn tiny" aria-label="Next quote" title="Next quote (Q)">↻</button>
+      </div>
+    </div>
+
+    <div class="bottom-right">
+      <div class="anchor" data-w="habits">
+        <button id="habitsBtn" class="pill" title="Habits (Shift+H)">Habits</button>
+        <div id="habitsPanel" class="panel glass panel-up hidden habits-panel"></div>
+      </div>
+      <div class="anchor" data-w="notes">
+        <button id="notesBtn" class="pill">Notes</button>
+        <div id="notesPanel" class="panel glass panel-up hidden notes-panel">
+          <aside class="notes-side">
+            <div class="notes-side-head"><span>Notes</span><button id="notesNew" class="icon-btn tiny" aria-label="New note" title="New note">+</button></div>
+            <ul id="notesList" class="notes-list"></ul>
+          </aside>
+          <div class="notes-main">
+            <textarea id="notesText" class="bare" placeholder="Start typing…" aria-label="Note"></textarea>
+            <div class="notes-foot"><span id="notesCount"></span><span id="notesStatus"></span><button id="notesDelete" class="link-btn">Delete</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="anchor" data-w="todo">
+        <button id="todoBtn" class="pill">Todo</button>
+        <div id="todoPanel" class="panel glass panel-up hidden todo-panel">
+          <div class="panel-head"><div id="todoTabs" class="tabs"></div><span id="todoCount" class="muted small"></span></div>
+          <ul id="todoList" class="list"></ul>
+          <p id="todoEmpty" class="muted empty"></p>
+          <form id="todoForm"><input id="todoInput" placeholder="New todo" autocomplete="off" aria-label="New todo"></form>
+          <button id="todoClearDone" class="link-btn">Clear completed</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Settings -->
+  <div id="settingsModal" class="modal hidden" role="dialog" aria-label="Settings">
+    <div class="modal-card glass settings-card">
+      <nav id="settingsNav" class="settings-nav">
+        <button data-target="general">General</button>
+        <button data-target="appearance">Appearance</button>
+        <button data-target="photos">Photos</button>
+        <button data-target="reminders">Reminders</button>
+        <button data-target="quotes">Quotes</button>
+        <button data-target="mantras">Mantras</button>
+        <button data-target="timer">Focus timer</button>
+        <button data-target="clocks">World clocks</button>
+        <button data-target="stash">Tab stash</button>
+        <button data-target="board">Board</button>
+        <button data-target="bookmarks">Bookmarks &amp; links</button>
+        <button data-target="access">Local files &amp; servers</button>
+        <button data-target="shortcuts">Shortcuts</button>
+        <button data-target="data">Backup &amp; restore</button>
+      </nav>
+      <div id="settingsBody" class="settings-body">
+        <button class="icon-btn modal-close" data-close aria-label="Close settings">&times;</button>
+
+        <section data-section="general">
+          <h2>General</h2>
+          <label class="field">Your name<input data-setting="name" autocomplete="off"></label>
+          <label class="field">Greeting
+            <select data-setting="greetingMode">
+              <option value="greeting">Greeting (Good morning, …)</option>
+              <option value="mantra">Mantra</option>
+              <option value="mix">Mix: occasionally show a mantra</option>
+            </select>
+          </label>
+          <label class="field">Search engine
+            <select data-setting="search">
+              <option value="default">Browser default</option>
+              <option value="google">Google</option>
+              <option value="bing">Bing</option>
+              <option value="ddg">DuckDuckGo</option>
+              <option value="ecosia">Ecosia</option>
+              <option value="brave">Brave</option>
+            </select>
+          </label>
+          <label class="field">Temperature
+            <select data-setting="unit"><option value="F">Fahrenheit</option><option value="C">Celsius</option></select>
+          </label>
+          <div class="field">Weather location
+            <div class="city-search">
+              <input id="setCity" placeholder="Search for a city…" autocomplete="off" spellcheck="false" aria-label="Weather city">
+              <ul id="setCityResults" class="city-results glass hidden"></ul>
+            </div>
+            <span id="cityStatus" class="muted small"></span>
+            <span class="muted small">Automatic location asks the browser first; if that's off, an approximate location from your network is used.</span>
+          </div>
+          <div class="field">Show on the dashboard
+            <div class="toggles">
+              <label class="toggle"><input type="checkbox" data-setting="show.bookmarks"> Bookmarks bar</label>
+              <label class="toggle"><input type="checkbox" data-setting="show.links"> Links</label>
+              <label class="toggle"><input type="checkbox" data-setting="show.search"> Search</label>
+              <label class="toggle"><input type="checkbox" data-setting="show.weather"> Weather</label>
+              <label class="toggle"><input type="checkbox" data-setting="show.upcoming"> Upcoming &amp; countdowns</label>
+              <label class="toggle"><input type="checkbox" data-setting="show.reminders"> Reminder banner</label>
+              <label class="toggle"><input type="checkbox" data-setting="show.clock"> Clock</label>
+              <label class="toggle"><input type="checkbox" data-setting="show.date"> Day and date</label>
+              <label class="toggle"><input type="checkbox" data-setting="show.worldClocks"> World clocks</label>
+              <label class="toggle"><input type="checkbox" data-setting="show.modes"> Mode switcher</label>
+              <label class="toggle"><input type="checkbox" data-setting="show.greeting"> Greeting</label>
+              <label class="toggle"><input type="checkbox" data-setting="show.focus"> Main focus</label>
+              <label class="toggle"><input type="checkbox" data-setting="show.quote"> Quote</label>
+              <label class="toggle"><input type="checkbox" data-setting="show.todo"> Todo</label>
+              <label class="toggle"><input type="checkbox" data-setting="show.notes"> Notes</label>
+              <label class="toggle"><input type="checkbox" data-setting="show.music"> Music player</label>
+              <label class="toggle"><input type="checkbox" data-setting="calendarVisible"> Calendar glass card</label>
+              <label class="toggle"><input type="checkbox" data-setting="newsVisible"> World news headlines</label>
+              <label class="toggle"><input type="checkbox" data-setting="show.sites"> Common sites</label>
+              <label class="toggle"><input type="checkbox" data-setting="show.sounds"> Soundscapes</label>
+              <label class="toggle"><input type="checkbox" data-setting="show.habits"> Habits</label>
+              <label class="toggle"><input type="checkbox" data-setting="show.stash"> Tab stash</label>
+              <label class="toggle"><input type="checkbox" data-setting="show.board"> Board</label>
+              <label class="toggle"><input type="checkbox" data-setting="show.windows"> Floating windows</label>
+              <label class="toggle"><input type="checkbox" data-setting="show.version"> Version number</label>
+            </div>
+          </div>
+        </section>
+
+        <section data-section="appearance" class="hidden">
+          <h2>Appearance</h2>
+          <div class="field-label">Layout</div>
+          <div id="layoutPicker" class="layout-picker-host"></div>
+          <p class="muted small">Or use the <strong>Layout</strong> button at the bottom left of the new tab: hover a layout to preview it on the page, click to keep it. <kbd>Y</kbd> flips through them. Each one keeps your greeting, clock, focus, verse and reminders working; the bars at the top and bottom stay the same. The Day and date format below applies to Classic; the other layouts show the date in their own style.</p>
+          <label class="field">Axentra apps on the main page
+            <select data-setting="commandLayout"><option value="floating">Floating icons</option><option value="dock">Glass dock</option><option value="cards">Glass cards</option><option value="hidden">Apps panel only</option></select>
+          </label>
+          <label class="field">Common sites
+            <select data-setting="sitesSource"><option value="both">My Links, then the sites I visit most</option><option value="links">Only my Links</option></select>
+          </label>
+          <label class="field">How many sites
+            <select data-setting="sitesCount"><option value="4">4</option><option value="6">6</option><option value="8">8</option><option value="10">10</option><option value="12">12</option></select>
+          </label>
+          <p class="muted small">A row of one-click site icons in every layout. Right-click one to open it in a new tab, hide it, or pin it to your Links. Most-visited sites come from your browser history on this computer and are never sent anywhere.</p>
+          <label class="field">Tagline <input data-setting="tagline" placeholder="Leave empty for the layout's own" autocomplete="off"></label>
+          <label class="toggle"><input type="checkbox" data-setting="show.tagline"> Show the tagline</label>
+          <label class="field">Mail button opens <input data-setting="mailUrl" placeholder="https://outlook.live.com/mail/" autocomplete="off"></label>
+          <label class="toggle"><input type="checkbox" data-setting="hour24"> 24-hour clock</label>
+          <label class="toggle"><input type="checkbox" data-setting="showSeconds"> Show seconds</label>
+          <label class="field">Day and date
+            <select data-setting="dateStyle"><option value="long">Monday, January 5</option><option value="full">Monday, January 5, 2026</option><option value="short">Mon, Jan 5</option><option value="numeric">Mon, 1/5</option></select>
+          </label>
+          <label class="field">Clock size
+            <select data-setting="clockSize"><option value="s">Small</option><option value="m">Medium</option><option value="l">Large</option><option value="xl">Extra large</option></select>
+          </label>
+          <label class="field">Font
+            <select data-setting="font">
+              <option value="sans">Modern</option>
+              <option value="serif">Classic serif</option>
+              <option value="rounded">Rounded</option>
+              <option value="mono">Monospace</option>
+            </select>
+          </label>
+          <label class="field">Background dimming<input type="range" min="0" max="70" step="1" data-setting="dim"></label>
+          <label class="field" title="The tinted glass behind the greeting, verse and focus in the Ring layout. All the way left turns it off.">Glass behind text (Ring layout)<input type="range" min="0" max="60" step="1" data-setting="cardGlass"></label>
+        </section>
+
+        <section data-section="photos" class="hidden">
+          <h2>Photos</h2>
+          <label class="field">Background
+            <select id="setBackground" data-setting="background">
+              <option value="timeofday">Time of day: sunrise in the morning, Bing's daily image by day, sunset in the evening, stars at night</option>
+              <option value="bing">Bing daily image</option>
+              <option value="spotlight">Windows Spotlight</option>
+              <option value="daily">Unsplash photos (via Lorem Picsum)</option>
+              <option value="favorites">My favorite photos</option>
+              <option value="mine">My uploaded photos</option>
+              <option value="gradient">Color gradient</option>
+            </select>
+          </label>
+          <label class="field">Change photo
+            <select data-setting="rotate"><option value="day">Once a day</option><option value="tab">Every new tab</option></select>
+          </label>
+          <button id="newPhotoBtn" class="small-btn">Show a new photo now</button>
+          <h3>Favorites</h3>
+          <p id="favEmpty" class="muted small">Click ♡ next to the photo credit (or press H) to save a photo.</p>
+          <div id="favGrid" class="thumb-grid"></div>
+          <h3>My uploads</h3>
+          <label class="small-btn file-btn">Upload photos<input type="file" id="photoUpload" accept="image/*" multiple hidden></label>
+          <p id="mineEmpty" class="muted small">Your photos stay on this computer.</p>
+          <div id="mineGrid" class="thumb-grid"></div>
+          <h3>Recently shown</h3>
+          <p id="historyEmpty" class="muted small">Nothing yet.</p>
+          <div id="historyGrid" class="thumb-grid"></div>
+        </section>
+
+        <section data-section="reminders" class="hidden">
+          <h2>Reminders &amp; important dates</h2>
+          <p class="muted small">Birthdays, anniversaries, renewals and one-off dates. You get a desktop notification on the days you choose, and a banner on the new tab.</p>
+          <div class="row-wrap">
+            <button id="eventAddSettings" class="small-btn primary">+ Add date</button>
+            <label class="small-btn file-btn">Import .ics<input type="file" id="icsImport" accept=".ics,text/calendar" hidden></label>
+            <button id="icsExport" class="small-btn">Export .ics</button>
+          </div>
+          <div id="eventSettingsForm"></div>
+          <ul id="eventList" class="list events-list"></ul>
+          <p id="eventEmpty" class="muted small">No dates yet.</p>
+          <button id="clearPastEvents" class="link-btn hidden">Remove past one-off dates</button>
+          <label class="field">Send notifications at
+            <select data-setting="remindHour" data-num>
+              <option value="6">6 AM</option><option value="7">7 AM</option><option value="8">8 AM</option>
+              <option value="9">9 AM</option><option value="10">10 AM</option><option value="12">12 PM</option>
+              <option value="17">5 PM</option><option value="19">7 PM</option>
+            </select>
+          </label>
+          <label class="field">Countdown chips on dashboard
+            <select data-setting="upcomingChips" data-num><option value="0">None</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select>
+          </label>
+          <p class="muted small">Tip: in Google Calendar, Settings → Import &amp; export → Export gives you an .ics file (including the Birthdays calendar) you can import here.</p>
+        </section>
+
+        <section data-section="quotes" class="hidden">
+          <h2>Quotes</h2>
+          <label class="field">Show quotes from
+            <select data-setting="quoteSource">
+              <option value="all">Built-in + my quotes</option>
+              <option value="builtin">Built-in only</option>
+              <option value="custom">My quotes only</option>
+              <option value="favorites">My favorites only</option>
+              <option value="bible">Bible verse of the day (KJV)</option>
+              <option value="mix">Quotes and Bible verses</option>
+            </select>
+          </label>
+          <label class="field">Bible translation
+            <select id="bibleVersion" data-setting="bibleVersion"></select>
+          </label>
+          <label class="field">ESV API key (only for ESV)
+            <span class="esv-key-row"><input data-setting="esvKey" placeholder="Paste your free key from api.esv.org" autocomplete="off" spellcheck="false"><button id="esvSave" type="button" class="small-btn">Save</button></span>
+          </label>
+          <p id="esvStatus" class="muted small" role="status"></p>
+          <p class="muted small">KJV is built in. WEB, ASV and BBE are public domain and download from bible-api.com. ESV needs a free personal key: create one at <a href="https://api.esv.org/account/create-application/" target="_blank" rel="noopener">https://api.esv.org/account/create-application/</a> and paste it above. The key stays on this computer: it isn't synced to your other devices or saved in backups. NKJV, NIV, NLT and NASB don't offer free access, so the verse shows in KJV and its link opens your translation on Bible Gateway.</p>
+          <h3>My quotes</h3>
+          <form id="quoteForm" class="stack-form">
+            <input name="text" placeholder="Quote" required aria-label="Quote text">
+            <div class="row-form"><input name="author" placeholder="Author" aria-label="Author"><button class="small-btn">Add</button></div>
+          </form>
+          <ul id="customQuotes" class="list"></ul>
+          <p id="customQuotesEmpty" class="muted small">No quotes of your own yet.</p>
+          <h3>Favorites</h3>
+          <ul id="favQuotes" class="list"></ul>
+          <p id="favQuotesEmpty" class="muted small">Hover the quote and click ♡ to save it.</p>
+        </section>
+
+        <section data-section="mantras" class="hidden">
+          <h2>Mantras</h2>
+          <p class="muted small">Set the greeting to “Mantra” or “Mix” in General to see these. <span id="builtinMantras"></span>.</p>
+          <form id="mantraForm" class="row-form"><input id="mantraInput" placeholder="Add a mantra" aria-label="New mantra"><button class="small-btn">Add</button></form>
+          <ul id="mantraList" class="list"></ul>
+          <p id="mantraEmpty" class="muted small">No custom mantras yet.</p>
+        </section>
+
+        <section data-section="timer" class="hidden">
+          <h2>Focus timer</h2>
+          <div class="form-grid">
+            <label class="field">Focus (minutes)<input type="number" min="1" max="180" data-setting="pomo.work"></label>
+            <label class="field">Short break<input type="number" min="1" max="60" data-setting="pomo.short"></label>
+            <label class="field">Long break<input type="number" min="1" max="90" data-setting="pomo.long"></label>
+            <label class="field">Long break after<input type="number" min="1" max="12" data-setting="pomo.every"></label>
+          </div>
+          <label class="toggle"><input type="checkbox" data-setting="pomo.auto"> Start the next session automatically</label>
+          <label class="toggle"><input type="checkbox" data-setting="pomo.sound"> Play a chime when a session ends</label>
+          <p class="muted small">You also get a desktop notification, even if this tab is closed.</p>
+          <label class="field">Breathing pattern
+            <select data-setting="breathe">
+              <option value="box">Box · 4-4-4-4</option>
+              <option value="relax">Relax · 4-7-8</option>
+              <option value="coherent">Coherent · 5-5</option>
+              <option value="calm">Calm · 4-6</option>
+            </select>
+          </label>
+        </section>
+
+        <section data-section="clocks" class="hidden">
+          <h2>World clocks</h2>
+          <form id="clockForm" class="row-form">
+            <input id="clockLabel" placeholder="Label (e.g. London)" aria-label="Clock label">
+            <input id="clockTz" list="tzList" placeholder="Time zone (e.g. Europe/London)" required aria-label="Time zone">
+            <button class="small-btn">Add</button>
+          </form>
+          <datalist id="tzList"></datalist>
+          <ul id="clockList" class="list"></ul>
+          <p id="clockEmpty" class="muted small">No world clocks. They appear under the main clock.</p>
+        </section>
+
+        <section data-section="board" class="hidden">
+          <h2>Board</h2>
+          <p class="muted small">The Board puts several sites side by side, such as YouTube, Spotify, mail and your calendar, in a pinned tab that stays open, so videos and music keep playing while you browse. Open it with the <strong>Board</strong> button on the new tab or <kbd>G</kbd>.</p>
+          <label class="field">Which sites can load in tiles
+            <select data-setting="boardUnblock" data-bool>
+              <option value="true">Load almost any site (recommended)</option>
+              <option value="false">Embed-friendly sites only</option>
+            </select>
+          </label>
+          <p class="muted small"><strong>Load almost any site</strong> removes sites' “don't show me inside another page” protection, inside the Board tab only. Most sites then load; some still ask you to sign in inside a tile, and Google sign-in pages refuse to work in tiles (sign in in a normal tab first). <strong>Embed-friendly only</strong> leaves every site's protection alone: YouTube and Spotify players, maps and other sites that allow embedding still work, and others show “refused to connect” (use ⧉ to open them in a tab).</p>
+          <button id="openBoardBtn" class="small-btn primary">Open the Board</button>
+        </section>
+
+        <section data-section="stash" class="hidden">
+          <h2>Tab stash</h2>
+          <p class="muted small">Park a window's tabs and bring them back later. Stash from the Stash panel on the new tab, the Axentra Horizon toolbar button, <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> on any page, or right-click → Stash this tab. Pinned tabs are never stashed.</p>
+          <label class="toggle"><input type="checkbox" data-setting="stashClose"> Close tabs after stashing them</label>
+          <label class="toggle"><input type="checkbox" data-setting="stashKeep"> Keep a stash after restoring it</label>
+          <p class="muted small">To change the keyboard shortcut, open <code>chrome://extensions/shortcuts</code>.</p>
+        </section>
+
+        <section data-section="bookmarks" class="hidden">
+          <h2>Bookmarks &amp; links</h2>
+          <label class="toggle"><input type="checkbox" data-setting="show.bookmarks"> Show bookmarks bar</label>
+          <h3>On every website</h3>
+          <label class="toggle"><input type="checkbox" id="favbarEnabled"> Show my favorites bar on every website</label>
+          <label class="field">Style
+            <select data-setting="favbar.mode">
+              <option value="pinned">Always visible (moves the page down)</option>
+              <option value="reveal">Slides down when the pointer touches the top edge</option>
+            </select>
+          </label>
+          <label class="field">Look
+            <select data-setting="favbar.look">
+              <option value="glass">Glass: see-through</option>
+              <option value="solid">Solid, like the browser's own bar</option>
+            </select>
+          </label>
+          <p class="muted small">Drawing a bar on websites is why Axentra Horizon has access to “read and change all your data on all websites”. It only adds the bar; it never reads what's on the page. It can't appear on browser settings pages, the Chrome Web Store or PDFs. <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd> shows or hides it, and ⋯ on the bar sets it per site.</p>
+          <p class="muted small">Then hide the browser's own bookmarks bar so you don't see two: press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd>.</p>
+          <div class="field">Your choices for specific sites
+            <ul id="favbarSites" class="list"></ul>
+            <p id="favbarSitesEmpty" class="muted small">None yet.</p>
+          </div>
+          <h3>Organize</h3>
+          <p class="muted small">Sort loose favorites into folders: your own folders first (by the sites already in them), then categories like Finance, Development or Travel. You see every move first, and can undo it. Press <kbd>O</kbd> on the new tab.</p>
+          <div class="row-form"><button id="organizeOpenBtn" class="small-btn primary" type="button">Organize favorites…</button>
+            <button id="organizeUndoBtn" class="small-btn hidden" type="button">Undo the last organize</button></div>
+          <label class="toggle"><input type="checkbox" data-setting="bookmarks.chromeTab"> Include a shortcut to the browser’s own new tab</label>
+          <label class="toggle"><input type="checkbox" data-setting="bookmarks.other"> Include Other and Mobile bookmarks / favorites</label>
+          <label class="toggle"><input type="checkbox" data-setting="bookmarks.iconsOnly"> Icons only</label>
+          <label class="toggle"><input type="checkbox" data-setting="linksNewTab"> Open links and bookmarks in a new tab</label>
+          <p class="muted small">The Links panel accepts web addresses, LAN servers (192.168.1.20:8080, nas.local) and local files (C:\sites\index.html or file:///…). Local servers show a green dot when they're up.</p>
+        </section>
+
+        <section data-section="access" class="hidden">
+          <h2>Local files &amp; servers</h2>
+          <div class="field">Local HTML files (file:///)
+            <p id="fileAccessStatus" class="status-line"></p>
+            <button id="fileAccessBtn" class="small-btn">Open extension settings</button>
+            <span class="muted small">Turn on “Allow access to file URLs” for Axentra Horizon there, then come back.</span>
+          </div>
+          <div class="field">Servers on your network
+            <p class="muted small">localhost and 127.0.0.1 are always allowed. Grant access to other machines (NAS, home lab, Raspberry Pi) so Axentra Horizon can check they're up and read page titles. Opening them never needs this.</p>
+            <form id="originForm" class="row-form">
+              <input id="originInput" placeholder="192.168.1.20 or nas.local" aria-label="Host to allow">
+              <button class="small-btn">Allow</button>
+            </form>
+            <ul id="originList" class="list"></ul>
+            <p id="originEmpty" class="muted small">No extra hosts allowed.</p>
+          </div>
+        </section>
+
+        <section data-section="shortcuts" class="hidden">
+          <h2>Keyboard shortcuts</h2>
+          <dl id="shortcutList2" class="shortcut-list"></dl>
+        </section>
+
+        <section data-section="data" class="hidden">
+          <h2>Backup &amp; restore</h2>
+          <p class="muted small">Settings, links, focus, reminders and habits already sync through your browser account. Todos, notes, tab stashes, photo favorites and uploaded photos live only on this computer; automatic backups protect them (and include everything else too).</p>
+          <h3>Automatic daily backup</h3>
+          <p id="backupStatus" class="status-line"></p>
+          <div class="row-wrap">
+            <button id="backupChoose" class="small-btn primary">Choose backup folder</button>
+            <button id="backupNow" class="small-btn hidden">Back up now</button>
+            <button id="backupForget" class="link-btn hidden">Stop automatic backups</button>
+          </div>
+          <p id="backupHint" class="muted small">In the folder picker, choose <strong>OneDrive</strong> (listed as “OneDrive - Personal” on the left) or Google Drive's <strong>My Drive</strong>. Horizon creates an “Axentra Horizon Backups” folder there, saves one backup a day (keeping the last 30) and the drive's app uploads it. On another computer, choose the same folder and restore.</p>
+          <h3>Restore</h3>
+          <ul id="backupList" class="list backup-list"></ul>
+          <h3>Manual</h3>
+          <div class="row-wrap">
+            <button id="exportBtn" class="small-btn">Export backup file</button>
+            <label class="small-btn file-btn">Restore from a file<input type="file" id="importFile" accept="application/json,.json" hidden></label>
+          </div>
+          <button id="resetBtn" class="small-btn danger">Erase all data</button>
+          <p id="versionInfo" class="muted small"></p>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div id="helpModal" class="modal hidden" role="dialog" aria-label="Keyboard shortcuts">
+    <div class="modal-card glass help-card">
+      <div class="panel-head"><span>Keyboard shortcuts</span><button class="icon-btn" data-close aria-label="Close">&times;</button></div>
+      <dl id="shortcutList" class="shortcut-list"></dl>
+    </div>
+  </div>
+
+  <div id="organizeModal" class="modal hidden" role="dialog" aria-label="Organize favorites">
+    <div class="modal-card glass organize-card">
+      <div class="panel-head">
+        <span>Organize favorites</span>
+        <button class="icon-btn" data-close aria-label="Close">&times;</button>
+      </div>
+      <p class="muted small org-intro">Horizon suggests a folder for each loose favorite: one of yours if it already holds links from the same site, otherwise a category. Nothing moves until you click Move, and you can undo it afterwards. Your favorites never leave this computer.</p>
+      <div id="organizeScope" class="org-scope"></div>
+      <div id="organizeBody" class="org-body"></div>
+      <div class="org-foot">
+        <label class="small">New folders go on
+          <select id="organizeParent"><option value="bar">the favorites bar</option><option value="other">Other favorites</option></select>
+        </label>
+        <span id="organizeSummary" class="muted small"></span>
+        <button class="small-btn" data-close>Cancel</button>
+        <button id="organizeApply" class="small-btn primary">Move</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="floatLayer" class="float-layer"></div>
+  <div id="toast" class="toast glass hidden" role="status"></div>
+</body>
+</html>

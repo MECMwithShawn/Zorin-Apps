@@ -1,6 +1,6 @@
 # Zorin Apps
 
-Ten apps for Zorin OS 18. Install **Axentra Command** first. It lists the rest, and you tick the ones you want.
+Eleven apps for Zorin OS 18. Install **Axentra Command** first. It lists the rest, and you tick the ones you want.
 
 | App | What it does | Good to know |
 |---|---|---|
@@ -12,6 +12,7 @@ Ten apps for Zorin OS 18. Install **Axentra Command** first. It lists the rest, 
 | **Terminal** | Tabs and split panes | Becomes the default terminal when installed |
 | **Word** | Documents | Preview. Keep a copy of important files |
 | **Excel** | Spreadsheets, opens and saves .xlsx | Keep a copy of files with charts or macros |
+| **Horizon** | New tab page for Brave: photos, weather, to-dos, notes, reminders | Restart Brave after installing. [What it can access](apps/Horizon/README.md#what-it-can-access) |
 | **USB** | Makes bootable USB drives | Preview. Erases the drive you choose |
 | **Lab Manager** | Starts, watches and connects to virtual machines. Can set up [Microsoft's free Windows lab](apps/LabManager/LAB-KIT.md) | Largest install: it brings in KVM and Virtual Machine Manager |
 

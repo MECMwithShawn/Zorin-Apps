@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Board · Axentra Horizon</title>
+  <link rel="icon" href="icons/32.png" type="image/png">
+  <link rel="stylesheet" href="board.css">
+  <script type="module" src="js/board.js"></script>
+</head>
+<body>
+  <header class="bbar">
+    <a class="brand" href="newtab.html" title="Back to Horizon"><img src="icons/32.png" alt=""> Board</a>
+    <nav id="boardTabs" class="btabs" aria-label="Boards"></nav>
+    <div class="bspacer"></div>
+    <div id="layoutPicker" class="layouts" role="group" aria-label="Layout"></div>
+    <select id="modeSel" class="bbtn" aria-label="Which sites can load in tiles" title="Which sites can load in tiles">
+      <option value="any">Load almost any site</option>
+      <option value="embed">Embed-friendly sites only</option>
+    </select>
+    <button id="pinBtn" class="bbtn" hidden></button>
+  </header>
+  <main id="grid" class="grid"></main>
+  <div id="toast" class="toast hidden" role="status"></div>
+</body>
+</html>

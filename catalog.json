@@ -1,1 +1,26 @@
-{ "apps": [] }
+{
+  "apps": [
+    {
+      "id": "horizon",
+      "name": "Axentra Horizon",
+      "kind": "extension",
+      "tagline": "New tab page for Brave: photos, weather, to-dos, reminders",
+      "order": 25,
+      "accent": "#7DB7FF",
+      "icon": "/usr/share/icons/hicolor/256x256/apps/axentra-horizon.png",
+      "install": {
+        "extension_path": "/opt/axentra/horizon/extension",
+        "extension_id": "elfdomgdadgocifdejcaeoccghlocoei",
+        "uninstall_key": "axentra-horizon"
+      },
+      "launch": {
+        "exe": "/opt/axentra/horizon/open-horizon"
+      },
+      "release": {
+        "repo": "MECMwithShawn/Zorin-Apps",
+        "tag_prefix": "horizon-v",
+        "asset_suffix": "_amd64.deb"
+      }
+    }
+  ]
+}

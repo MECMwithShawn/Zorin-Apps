@@ -1,0 +1,257 @@
+/* ---------- Layout templates (js/layouts.js) ---------- */
+/* The template fills the area between the top bars and the footer. Its slots hold the page's live pieces. */
+
+.layout-layer { position: absolute; inset: 0; display: none; padding: 0 clamp(16px, 3vw, 48px) 2vh; overflow: auto; }
+body.layout-on[data-mode="clock"] .layout-layer { display: flex; }
+/* Everything still in the Classic center (mode bar, the unused clock view) steps aside while a template shows. */
+body.layout-on[data-mode="clock"] .center > :not(.layout-layer, #zenHint, #versionTag) { display: none; }
+/* Bar buttons a layout's dock or cards replace (js/layouts.js TAKES_OVER); in timer/breathe modes the bars are whole again. */
+body.layout-on[data-mode="clock"] .lay-taken { display: none !important; }
+
+.lay { position: relative; width: 100%; min-height: 100%; display: flex; }
+.lay .slot:empty, .lay .dyn.empty { display: none; }
+.lay-caps { text-transform: uppercase; letter-spacing: 0.32em; font-size: clamp(11px, 1vw, 15px); font-weight: 600; }
+.lay-tagline { opacity: 0.85; }
+.lay-icon { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+/* Shared surfaces: a frosted card and the smaller cards and dock inside it. */
+.lay-surface {
+  background: rgba(10, 13, 18, 0.46); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 22px;
+  -webkit-backdrop-filter: blur(22px) saturate(1.2); backdrop-filter: blur(22px) saturate(1.2);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+}
+.lay-card { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 16px; padding: 14px 16px; text-align: left; }
+.dock { display: flex; justify-content: space-around; gap: 8px; }
+.dock-btn { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 72px; padding: 10px 14px; border: 0; border-radius: 12px;
+  background: none; color: inherit; font-size: 12px; text-shadow: var(--shadow); transition: background 0.15s; }
+.dock-btn:hover, .dock-btn:focus-visible { background: rgba(255, 255, 255, 0.12); }
+
+/* The live pieces adapt to whichever template holds them. */
+.lay .greeting { margin: 0; }
+.lay .quote { flex: none; max-width: none; text-align: left; }
+.lay .quote-text { font-size: clamp(15px, 1.25vw, 19px); line-height: 1.45; }
+.lay .quote-meta { max-height: none; opacity: 1; justify-content: flex-start; margin-top: 6px; }
+.lay .focus { text-align: left; }
+.lay .focus-row { justify-content: flex-start; font-size: clamp(18px, 1.7vw, 24px); }
+.lay .focus .ask label { font-size: clamp(16px, 1.4vw, 20px); }
+.lay .reminders { align-items: flex-start; margin-top: 4px; }
+.lay .world-clocks { justify-content: flex-start; }
+
+/* Cards */
+.card-btn { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; text-align: left; }
+.card-title { font-weight: 600; }
+.wx-card { display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: 12px; }
+.wx-card-icon { font-size: 40px; line-height: 1; }
+.wx-card-temp { font-size: 40px; font-weight: 300; }
+.wx-card-meta { display: flex; flex-direction: column; font-size: 13px; line-height: 1.4; }
+.card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.card-link { display: inline-flex; align-items: center; gap: 8px; border: 0; background: none; color: inherit; font-weight: 600; padding: 0; }
+.card-link .lay-icon { width: 18px; height: 18px; }
+.card-add { border: 0; background: none; color: inherit; padding: 2px; border-radius: 6px; opacity: 0.8; }
+.card-add:hover { opacity: 1; background: rgba(255, 255, 255, 0.12); }
+.card-add .lay-icon { width: 18px; height: 18px; }
+.up-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; font-size: 13px; }
+.up-list li { display: grid; grid-template-columns: 82px 1fr; gap: 8px; }
+.up-when { color: var(--muted); white-space: nowrap; }
+.up-what { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---------- Editorial ---------- */
+.lay-editorial { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 0.6fr); align-items: center; gap: 4vw; }
+.ed-left { justify-self: start; max-width: 440px; display: flex; flex-direction: column; gap: 18px; text-align: left; }
+.lay-editorial .greeting { font-size: clamp(30px, 3.2vw, 48px); font-weight: 300; line-height: 1.12; }
+.lay-editorial .greet-who { display: block; font-size: 1.6em; font-weight: 800; letter-spacing: -0.02em; }
+.ed-rule { width: 56px; height: 3px; border-radius: 2px; background: currentColor; opacity: 0.85; }
+.ed-center { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.lay-editorial .clock-wrap { align-items: flex-end; }
+.lay-editorial .clock { font-size: calc(clamp(96px, 12vw, 190px) * var(--clock)); font-weight: 200; letter-spacing: -0.03em; }
+.lay-editorial .ampm { margin: 0 0 0.9em 0.4em; font-size: clamp(18px, 2vw, 28px); font-weight: 400; }
+
+/* ---------- Glass card ---------- */
+.lay-glass { align-items: center; justify-content: center; }
+.glass-card { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(250px, 1fr); grid-template-areas: "main side" "dock dock";
+  gap: 22px; width: min(1100px, 100%); padding: clamp(18px, 2.4vw, 30px); }
+.gl-main { grid-area: main; display: flex; flex-direction: column; justify-content: center; gap: 12px; text-align: left; min-width: 0; }
+.gl-side { grid-area: side; display: flex; flex-direction: column; gap: 14px; justify-content: center; }
+.lay-glass .clock-wrap { justify-content: flex-start; align-items: flex-end; }
+.lay-glass .clock { font-size: calc(clamp(64px, 7.5vw, 116px) * var(--clock)); font-weight: 400; }
+.lay-glass .ampm { margin: 0 0 0.7em 0.35em; font-size: clamp(16px, 1.6vw, 24px); }
+.gl-date { font-size: clamp(16px, 1.5vw, 21px); opacity: 0.92; margin-top: -4px; }
+.gl-dock { grid-area: dock; padding: 8px; border-radius: 16px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); }
+
+/* ---------- Horizon band ---------- */
+.lay-band { flex-direction: column; justify-content: space-between; }
+.lay-band::before { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height: 60vh; pointer-events: none; z-index: -1;
+  background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.5)); }
+.band-top { display: flex; flex-direction: column; align-items: center; padding-top: 3vh; }
+.band-top .focus, .band-top .focus-row { text-align: center; justify-content: center; }
+.lay-band .greeting { font-size: clamp(24px, 2.4vw, 36px); text-align: center; margin-bottom: 1vh; }
+.lay-glass .greeting { font-size: clamp(20px, 1.9vw, 28px); font-weight: 500; }
+.lay-ring .greeting { font-size: clamp(22px, 2vw, 30px); font-weight: 500; margin-bottom: 6px; }
+.band { display: flex; align-items: center; justify-content: space-between; gap: 4vw; padding: 2vh clamp(8px, 3vw, 48px) 1vh; }
+.band-left { text-align: left; display: flex; flex-direction: column; gap: 4px; }
+.lay-weekday { font-size: clamp(38px, 4.4vw, 66px); font-weight: 500; line-height: 1.05; }
+.lay-fulldate { font-size: clamp(18px, 1.8vw, 27px); opacity: 0.92; }
+.band-wx { margin-top: 10px; }
+.wx-mini { display: inline-flex; align-items: center; gap: 8px; border: 0; background: none; color: inherit; padding: 0; text-shadow: var(--shadow); }
+.wx-mini-icon { font-size: 26px; }
+.wx-mini-temp { font-size: 26px; font-weight: 600; }
+.wx-mini-place { font-size: 14px; color: var(--muted); }
+.band-divider { width: 1px; align-self: stretch; min-height: 120px; background: rgba(255, 255, 255, 0.4); }
+.band-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.lay-band .clock { font-size: calc(clamp(96px, 11vw, 176px) * var(--clock)); font-weight: 500; }
+.lay-band .clock-wrap { align-items: flex-end; }
+.lay-band .ampm { margin: 0 0 0.8em 0.35em; font-size: clamp(20px, 2.2vw, 32px); }
+.lay-band .world-clocks { justify-content: flex-end; }
+
+/* ---------- Tiles ---------- */
+.lay-tiles { align-items: center; justify-content: center; }
+.tiles-card { display: flex; flex-direction: column; gap: 16px; width: min(1000px, 100%); padding: clamp(16px, 2vw, 26px); }
+.tiles-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+.lay-tiles .greeting { font-size: clamp(20px, 1.8vw, 26px); font-weight: 600; }
+.tiles-head .lay-tagline { font-size: 11px; }
+.tiles-row { display: grid; grid-template-columns: minmax(160px, 220px) minmax(0, 1fr); gap: 16px; }
+.date-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 2px; padding: 22px 12px; }
+.dt-mon { font-size: clamp(20px, 2vw, 28px); letter-spacing: 0.12em; }
+.dt-day { font-size: clamp(64px, 7vw, 96px); font-weight: 600; line-height: 1; }
+.dt-wd { font-size: 14px; letter-spacing: 0.22em; margin-top: 6px; }
+.dt-yr { font-size: 14px; letter-spacing: 0.22em; opacity: 0.8; }
+.tiles-clock { display: flex; flex-direction: column; justify-content: center; padding: 22px 28px; }
+.lay-tiles .clock-wrap { justify-content: flex-start; align-items: flex-end; }
+.lay-tiles .clock { font-size: calc(clamp(60px, 6.4vw, 100px) * var(--clock)); font-weight: 400; }
+.lay-tiles .ampm { margin: 0 0 0.6em 0.35em; font-size: clamp(16px, 1.6vw, 24px); }
+.tiles-rule { width: 44px; height: 2px; background: currentColor; opacity: 0.7; margin: 12px 0; }
+.tiles-dock { gap: 12px; }
+.tiles-dock .dock-btn { flex: 1; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.1); }
+.tiles-dock .dock-btn:hover { background: rgba(255, 255, 255, 0.14); }
+
+/* ---------- Ring ---------- */
+.lay-ring { flex-direction: column; align-items: center; justify-content: center; gap: 4vh; }
+.ring-row { display: flex; align-items: center; justify-content: center; gap: clamp(24px, 4vw, 64px); }
+.ring { position: relative; width: clamp(240px, 42vh, 460px); aspect-ratio: 1; flex: none; }
+.ring-disk { position: absolute; inset: 3%; border-radius: 50%; background: rgba(0, 0, 0, 0.32);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08); }
+.ring-svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring-track { fill: none; stroke: rgba(255, 255, 255, 0.16); stroke-width: 2.5; }
+.ring-prog { fill: none; stroke: #fff; stroke-width: 3.5; stroke-linecap: round; stroke-dasharray: 60; stroke-dashoffset: 60;
+  transition: stroke-dashoffset 1s linear; filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.6)); }
+.ring-inner { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+.ring-date { font-size: clamp(11px, 1.3vh, 14px); letter-spacing: 0.2em; }
+.lay-ring .clock-wrap { flex-direction: column; align-items: center; }
+.lay-ring .clock { font-size: calc(clamp(52px, 9.5vh, 112px) * var(--clock)); font-weight: 500; }
+.lay-ring .ampm { margin: 4px 0 0; font-size: clamp(14px, 1.8vh, 18px); letter-spacing: 0.1em; }
+.ring-side { max-width: 460px; display: flex; flex-direction: column; gap: 10px; text-align: left; padding: clamp(16px, 2vw, 26px) clamp(18px, 2vw, 30px);
+  /* A light glass card, so the greeting, verse and focus read well on bright photos. */
+  background: rgba(10, 13, 18, var(--card-glass, 0.22)); border: 1px solid rgba(255, 255, 255, calc(var(--card-glass, 0.22) * 0.6)); border-radius: 20px;
+  -webkit-backdrop-filter: blur(calc(var(--card-glass, 0.22) * 45px)) saturate(1.1); backdrop-filter: blur(calc(var(--card-glass, 0.22) * 45px)) saturate(1.1);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, calc(var(--card-glass, 0.22) * 0.8)); }
+/* Glass turned off: plain text on the photo again, with the old divider line. */
+.no-card-glass .ring-side { background: none; border: 0; border-left: 1px solid rgba(255, 255, 255, 0.35); border-radius: 0; box-shadow: none;
+  -webkit-backdrop-filter: none; backdrop-filter: none; padding: 0 0 0 clamp(18px, 2vw, 30px); }
+.ring-mark { font-size: 64px; line-height: 0.6; height: 0.45em; opacity: 0.8; font-family: Georgia, serif; }
+.ring-dock { gap: clamp(10px, 3vw, 40px); }
+.ring-dock .dock-btn { font-size: 13px; }
+@media (prefers-reduced-motion: reduce) { .ring-prog { transition: none; } }
+
+/* ---------- Dashboard ---------- */
+.lay-dash { flex-direction: column; justify-content: center; gap: clamp(14px, 2.4vh, 24px); width: min(1180px, 100%); margin: 0 auto; }
+.dash-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
+.dash-hello { text-align: left; }
+.lay-dash .greeting { font-size: clamp(30px, 3.4vw, 52px); font-weight: 600; }
+.dash-date { margin-top: 8px; letter-spacing: 0.24em; }
+.lay-dash .clock-wrap { align-items: flex-end; }
+.lay-dash .clock { font-size: calc(clamp(60px, 6.6vw, 108px) * var(--clock)); font-weight: 300; }
+.lay-dash .ampm { margin: 0 0 0.6em 0.35em; font-size: clamp(16px, 1.8vw, 26px); }
+.lay-dash .search { width: 100%; padding: 13px 18px; gap: 12px; border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 14px;
+  background: rgba(10, 13, 18, 0.4); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+.lay-dash .search:focus-within { border-color: rgba(255, 255, 255, 0.5); }
+.lay-dash .search input { width: 100%; font-size: 17px; }
+.lay-dash .search svg { width: 20px; height: 20px; }
+.dash-tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+.tile-btn { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 16px; color: inherit; background: rgba(10, 13, 18, 0.4);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); transition: background 0.15s; }
+.tile-btn:hover { background: rgba(255, 255, 255, 0.14); }
+.tile-btn .lay-icon { width: 28px; height: 28px; }
+.tile-emoji { font-size: 30px; line-height: 1; }
+.tile-text { display: flex; flex-direction: column; min-width: 0; }
+.tile-title { font-weight: 600; }
+.tile-sub { font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dash-foot { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+
+/* ---------- Narrow windows: stack instead of side by side ---------- */
+@media (max-width: 900px) {
+  .lay-editorial { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .ed-right { display: none; }
+  .glass-card { grid-template-columns: minmax(0, 1fr); grid-template-areas: "main" "side" "dock"; }
+  .band { flex-direction: column; align-items: flex-start; }
+  .band-divider { display: none; }
+  .tiles-row { grid-template-columns: minmax(0, 1fr); }
+  .ring-row { flex-direction: column; }
+  .ring-side { max-width: min(460px, 92vw); }
+  .dash-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dock { flex-wrap: wrap; }
+}
+
+/* ---------- Layout picker (landing-page panel and Settings) ---------- */
+/* On the landing page the picker is a slim strip along the bottom, so the page above it stays visible while you
+   hover a layout to preview it. Descriptions show as tooltips there; Settings shows them in full. */
+.layout-panel { width: max-content; max-width: calc(100vw - 32px); overflow-x: auto; padding: 10px 12px 12px; } /* left: set by placeStrip() */
+.layout-panel .panel-head { margin-bottom: 8px; }
+.layout-panel .layout-picker { grid-template-columns: repeat(7, 132px); gap: 8px; }
+.layout-panel .lp-about { display: none; }
+.layout-panel .lp-name { margin-top: 4px; font-size: 12px; text-align: center; }
+@media (max-width: 1040px) { .layout-panel .layout-picker { grid-template-columns: repeat(4, 132px); } }
+@media (max-width: 600px) { .layout-panel .layout-picker { grid-template-columns: repeat(3, minmax(0, 132px)); } }
+.layout-picker { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
+.lp-card { display: flex; flex-direction: column; gap: 2px; padding: 6px 6px 8px; border: 2px solid transparent; border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05); color: inherit; text-align: left; transition: border-color 0.15s, background 0.15s; }
+.lp-card:hover, .lp-card:focus-visible, .lp-card.previewing { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.35); outline: none; }
+.lp-card[aria-pressed="true"] { border-color: var(--accent); background: rgba(143, 211, 196, 0.14); }
+.lp-thumb { position: relative; aspect-ratio: 16 / 10; border-radius: 8px; overflow: hidden; background: linear-gradient(135deg, #2b3a4a, #121820) center / cover; }
+.lp-thumb::before { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, 0.32); }
+.lp-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lp-svg .s { fill: #fff; }
+.lp-svg .d { fill: #fff; opacity: 0.6; }
+.lp-svg .o { fill: none; stroke: #fff; stroke-width: 1.2; }
+.lp-svg .p { fill: rgba(255, 255, 255, 0.16); stroke: rgba(255, 255, 255, 0.45); stroke-width: 0.6; }
+.lp-svg .g { fill: rgba(0, 0, 0, 0.35); }
+.lp-svg .arc { fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; }
+.lp-name { margin-top: 6px; font-size: 13px; font-weight: 600; }
+.lp-name::after { content: ""; }
+.lp-card[aria-pressed="true"] .lp-name::after { content: " ✓"; color: var(--accent); }
+.lp-about { font-size: 11.5px; line-height: 1.35; color: var(--muted); }
+.field-label { font-size: 14px; margin: 4px 0 8px; }
+.layout-picker-host { margin-bottom: 10px; }
+
+/* Common sites inside the layouts */
+.lay .sites-row { margin-top: 10px; }
+.lay-editorial .sites-row, .lay-glass .sites-row, .lay-tiles .sites-row, .lay-dash .sites-row { justify-content: flex-start; }
+.gl-sites { grid-column: 1 / -1; }
+.glass-card { grid-template-areas: "main side" "sites sites" "dock dock"; }
+.gl-sites { grid-area: sites; }
+.lay-glass .sites-row, .lay-tiles .sites-row { margin-top: 0; max-width: none; }
+.lay-dash .sites-row { max-width: none; margin-top: 4px; }
+.lay-ring .sites-row { margin-top: 0; }
+.band-top .sites-row { justify-content: center; }
+@media (max-width: 900px) { .glass-card { grid-template-areas: "main" "side" "sites" "dock"; } }
+/* Laptop-height windows: tighten the card layouts so the common-sites row fits without a scrollbar. */
+@media (max-height: 820px) {
+  .glass-card { gap: 14px; padding-block: 16px; }
+  .tiles-card { gap: 10px; padding-block: 14px; }
+  .lay .site-tile { padding: 3px 2px; gap: 4px; }
+  .lay .site-icon { width: 42px; height: 42px; border-radius: 12px; }
+}
+/* Seconds make the time a third wider: keep it inside the ring and the cards. */
+.lay-ring .clock-wrap.secs .clock { font-size: calc(clamp(40px, 7vh, 80px) * var(--clock)); }
+.lay .clock-wrap.secs .clock { white-space: nowrap; }
+.ring-date { max-width: 80%; text-align: center; }
+/* Ring visualizer while music plays (js/ring-viz.js): bars around the ring and a glow on the beat. */
+.ring-viz { position: absolute; inset: -16%; width: 132%; height: 132%; pointer-events: none; }
+.ring.ring-music .ring-disk { box-shadow: 0 0 calc(var(--pulse, 0) * 46px) rgba(255, 255, 255, calc(var(--pulse, 0) * 0.28)); }
+.ring.ring-music .ring-track { stroke: rgba(255, 255, 255, 0.22); }
+/* The disk bounces a little with the bass, like the centre logo in music visualizers. */
+.ring.ring-music .ring-disk { transform: scale(calc(1 + var(--pulse, 0) * 0.05)); transition: transform 0.05s; }
+@media (prefers-reduced-motion: reduce) { .ring.ring-music .ring-disk { transform: none; } }
+/* Ring has its own large “ mark: don't open the quote twice. Empty bits at the card's end take no room. */
+.lay-ring .quote-text .q-mark { display: none; }
+.ring-side .focus-praise:empty, .ring-side .reminders:empty, .ring-side .focus-count:empty { display: none; }
+.ring-side .focus-praise { min-height: 0; }

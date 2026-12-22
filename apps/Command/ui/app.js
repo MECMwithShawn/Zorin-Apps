@@ -90,8 +90,8 @@ function stateOf(a, s) {
   if (a.kind === "extension") {
     const ex = s.extension || [];
     const off = ex.filter((p) => !p.enabled).length;
-    if (off && off === ex.length) return { dot: "warn", text: "Turned off in Edge" };
-    return { dot: "on", text: `In Edge${ex.length > 1 ? ` (${ex.length} profiles)` : ""}${off ? `, off in ${off}` : ""}` };
+    if (off && off === ex.length) return { dot: "warn", text: "Turned off in your browser" };
+    return { dot: "on", text: `In your browser${ex.length > 1 ? ` (${ex.length} profiles)` : ""}${off ? `, off in ${off}` : ""}` };
   }
   const svc = s.service;
   if (svc && svc.state !== "running") return { dot: "warn", text: `Service ${svc.state}` + (s.running ? " · app open" : "") };
@@ -274,7 +274,7 @@ function getCard(a, s) {
   const meta = hasLocal
     ? `<p class="muted small">Local ${s.platform === "linux" ? "Linux package" : "installer"} ready · ${esc(s.update.version)}</p>`
     : r
-    ? `<dl class="facts"><dt>Latest</dt><dd>${esc(r.version)} <span class="pill">${esc(r.published)}</span></dd><dt>Download</dt><dd>${mb(r.size)} from GitHub${r.sha256 ? ' <span class="pill good">SHA-256 checked</span>' : ' <span class="pill warn">no checksum</span>'}</dd>${r.installer ? "" : `<dt>Install</dt><dd>${a.kind === "extension" ? "Load it in edge://extensions" : "Unzip and run"}</dd>`}</dl>`
+    ? `<dl class="facts"><dt>Latest</dt><dd>${esc(r.version)} <span class="pill">${esc(r.published)}</span></dd><dt>Download</dt><dd>${mb(r.size)} from GitHub${r.sha256 ? ' <span class="pill good">SHA-256 checked</span>' : ' <span class="pill warn">no checksum</span>'}</dd>${r.installer ? "" : `<dt>Install</dt><dd>${a.kind === "extension" ? "Load it from your browser's extensions page" : "Unzip and run"}</dd>`}</dl>`
     : `<p class="muted small">${esc(s.extension_ready ? "Local extension ready. Load it in your browser." : ({checking:"Checking GitHub releases…",unreachable:"Could not reach GitHub. Try Refresh.",platform_unavailable:s.platform === "linux" ? "Published for another platform; a Linux package is not published yet." : "No compatible package in the published release.",testing_only:"Enable testing releases in Settings to view this build.",unpublished:"No public GitHub release for this app.",unconfigured:"No release feed is configured."}[s.availability] || "Checking GitHub releases…"))}</p>`;
   const msg = d && (d.state === "error" || d.state === "done") ? `<p class="small ${d.state === "error" ? "error" : "muted"}">${esc(d.message)}</p>` : "";
   return `

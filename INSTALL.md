@@ -23,11 +23,11 @@ Don't install the other apps, change other settings or remove anything.
 Run these in a terminal, one at a time:
 
 ```bash
-wget -T 15 -P ~/Downloads https://github.com/MECMwithShawn/Zorin-Apps/releases/download/command-v0.1.18/axentra-command_0.1.18-5_amd64.deb
+wget -T 15 -P ~/Downloads https://github.com/MECMwithShawn/Zorin-Apps/releases/download/command-v0.1.19/axentra-command_0.1.19-1_amd64.deb
 ```
 
 ```bash
-sudo apt install ~/Downloads/axentra-command_0.1.18-5_amd64.deb
+sudo apt install ~/Downloads/axentra-command_0.1.19-1_amd64.deb
 ```
 
 ## Pick your apps
@@ -37,6 +37,8 @@ sudo apt install ~/Downloads/axentra-command_0.1.18-5_amd64.deb
 3. Press **Install selected** and type your password once.
 
 Updates show up in the same window.
+
+If you install **Horizon**, close Brave completely and open it again. Brave will say it can read and change data on all websites; [here is why](apps/Horizon/README.md#what-it-can-access).
 
 If you install **Lab Manager**, sign out and back in once before you use it.
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.19 - 2026-12-21
+### Changed
+- Browser extensions say "In your browser" instead of naming Edge.
+
 ## 0.1.18 - 2026-12-21
 ### Added
 - Pick several apps and install them together with one password prompt. Each download is checked against GitHub's SHA-256, then checked again before it's installed.

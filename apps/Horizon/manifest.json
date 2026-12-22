@@ -1,0 +1,87 @@
+{
+  "manifest_version": 3,
+  "name": "Axentra Horizon",
+  "short_name": "Horizon",
+  "version": "0.6.22",
+  "description": "A calm new tab: daily photo, focus, todos, notes, habits, reminders, tab stash, focus timer and soundscapes.",
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "search",
+    "geolocation",
+    "favicon",
+    "alarms",
+    "notifications",
+    "bookmarks",
+    "tabs",
+    "contextMenus",
+    "scripting",
+    "declarativeNetRequestWithHostAccess",
+    "offscreen",
+    "topSites"
+  ],
+  "host_permissions": [
+    "https://www.bing.com/*",
+    "https://fd.api.iris.microsoft.com/*",
+    "https://res.public.onecdn.static.microsoft/*",
+    "https://picsum.photos/*",
+    "https://fastly.picsum.photos/*",
+    "https://api.open-meteo.com/*",
+    "https://geocoding-api.open-meteo.com/*",
+    "https://api.bigdatacloud.net/*",
+    "https://get.geojs.io/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*",
+    "file:///*",
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Stash this window's tabs",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png"
+    }
+  },
+  "commands": {
+    "stash-window": {
+      "suggested_key": {
+        "default": "Alt+Shift+S"
+      },
+      "description": "Stash all tabs in this window"
+    },
+    "toggle-favbar": {
+      "suggested_key": {
+        "default": "Alt+Shift+F"
+      },
+      "description": "Show or hide the favorites bar on websites"
+    }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "_favicon/*"
+      ],
+      "matches": [
+        "<all_urls>"
+      ],
+      "extension_ids": [
+        "*"
+      ],
+      "use_dynamic_url": true
+    }
+  ],
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  }
+}

@@ -1,7 +1,7 @@
 [package]
 name = "axentra-command"
 description = "Axentra Command: one window for every Axentra app (status, versions, updates, launch)"
-version = "0.1.18"
+version = "0.1.19"
 edition = "2021"
 license = "MIT"
 
