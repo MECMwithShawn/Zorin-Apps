@@ -62,12 +62,21 @@ fn get_json(url: &str, accept: &str) -> Result<Value, String> {
     serde_json::from_slice(&out.stdout).map_err(|e| format!("unexpected reply: {e}"))
 }
 
-/// Download one release file to `part`.
-fn fetch_asset(info: &ReleaseInfo, part: &Path) -> bool {
-    // A connection that stalls for 15 seconds counts as failed, so the caller can try again.
-    curl().args(["-fsSL", "--connect-timeout", "15", "--speed-limit", "1000", "--speed-time", "15", "--max-time", "3600"])
-        .args(["--proto", "=https", "--proto-redir", "=https", "-H", &ua(), "-o"])
-        .arg(part).arg(&info.url).status().is_ok_and(|s| s.success())
+/// Download `url` to `part`. GitHub's download servers sometimes stall or slow to a crawl, and a
+/// new connection is usually fast again. So the first tries give up quickly and each later one
+/// carries on from what's already there. The last try is patient, for connections that really are slow.
+fn fetch_file(url: &str, part: &Path, proto: &str) -> bool {
+    const TRIES: u64 = 5;
+    (0..TRIES).any(|attempt| {
+        if attempt > 0 {
+            std::thread::sleep(Duration::from_secs(1));
+        }
+        let (bytes_per_second, seconds) = if attempt + 1 < TRIES { ("100000", "8") } else { ("500", "30") };
+        curl().args(["-fsSL", "--connect-timeout", "15", "--max-time", "3600", "-C", "-"])
+            .args(["--speed-limit", bytes_per_second, "--speed-time", seconds])
+            .args(["--proto", proto, "--proto-redir", proto, "-H", &ua(), "-o"])
+            .arg(part).arg(url).status().is_ok_and(|s| s.success())
+    })
 }
 
 pub fn valid_repo(repo: &str) -> bool {
@@ -456,13 +465,7 @@ fn fetch_verified(id: &str, info: &ReleaseInfo, sha: &str, dir: &Path) -> Result
     let have = file.is_file() && sha256_file(&file).is_ok_and(|h| h == sha);
     if !have {
         let _ = std::fs::remove_file(&part);
-        // GitHub downloads sometimes stall or drop, so try a few times.
-        let fetched = (0..5).any(|attempt| {
-            if attempt > 0 {
-                std::thread::sleep(Duration::from_secs(2 * attempt));
-            }
-            fetch_asset(info, &part)
-        });
+        let fetched = fetch_file(&info.url, &part, "=https");
         if !fetched {
             let _ = std::fs::remove_file(&part);
             return Err("The download didn't finish. Check your connection and try again.".into());
@@ -572,6 +575,39 @@ mod tests {
         assert!(install_result(Some(100), "Reading…\nE: Unmet dependencies.\n").unwrap_err().ends_with("E: Unmet dependencies."));
         assert!(install_result(None, "").is_err());
         assert!(get_many(Vec::new()).is_err());
+    }
+    #[test]
+    fn a_crawling_download_reconnects_and_resumes() {
+        use std::io::Write;
+        let body: Vec<u8> = (0..300_000u32).map(|i| (i % 251) as u8).collect();
+        let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let url = format!("http://{}/app.deb", listener.local_addr().unwrap());
+        let sent = body.clone();
+        let server = std::thread::spawn(move || {
+            let read = |c: &mut std::net::TcpStream| { let mut b = [0u8; 4096]; let n = c.read(&mut b).unwrap(); String::from_utf8_lossy(&b[..n]).to_lowercase() };
+            // First connection: 20 KB/s until curl hangs up.
+            let (mut c, _) = listener.accept().unwrap();
+            read(&mut c);
+            write!(c, "HTTP/1.1 200 OK\r\nContent-Length: {}\r\n\r\n", sent.len()).unwrap();
+            for chunk in sent.chunks(5_000) {
+                if c.write_all(chunk).is_err() { break; }
+                std::thread::sleep(Duration::from_millis(250));
+            }
+            drop(c);
+            // Second connection: only the rest is asked for.
+            let (mut c, _) = listener.accept().unwrap();
+            let request = read(&mut c);
+            let from: usize = request.split("range: bytes=").nth(1).unwrap().split('-').next().unwrap().parse().unwrap();
+            write!(c, "HTTP/1.1 206 Partial Content\r\nContent-Length: {}\r\nContent-Range: bytes {from}-{}/{}\r\nConnection: close\r\n\r\n", sent.len() - from, sent.len() - 1, sent.len()).unwrap();
+            c.write_all(&sent[from..]).unwrap();
+            from
+        });
+        let part = std::env::temp_dir().join(format!("axc-crawl-{}", std::process::id()));
+        let _ = std::fs::remove_file(&part);
+        assert!(fetch_file(&url, &part, "=http"));
+        assert!(server.join().unwrap() > 0);
+        assert!(std::fs::read(&part).unwrap() == body);
+        let _ = std::fs::remove_file(part);
     }
     #[test]
     fn hashes_files() {

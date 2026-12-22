@@ -3,7 +3,7 @@
 ## 0.1.18 - 2026-12-21
 ### Added
 - Pick several apps and install them together with one password prompt. Each download is checked against GitHub's SHA-256, then checked again before it's installed.
-- A download that gets cut off or stalls for 15 seconds is tried up to five times (0.1.18-4).
+- A download that stalls or slows to a crawl reconnects and carries on from where it stopped (0.1.18-5).
 ### Changed
 - The app list is the ten apps in the Zorin-Apps repo.
 
