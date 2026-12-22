@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Lab Manager
+Comment=Start, watch and connect to virtual machines
+Exec=/usr/bin/axentra-lab-manager
+Icon=axentra-lab-manager
+Terminal=false
+Categories=System;Emulator;
+Keywords=vm;virtual;machine;lab;hyper-v;kvm;libvirt;
+StartupWMClass=lab-manager

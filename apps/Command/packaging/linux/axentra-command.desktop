@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Axentra Command
+Comment=Launch and manage your Axentra apps
+Exec=/opt/axentra/command/AxentraCommand
+Icon=axentra-command
+Terminal=false
+Categories=Utility;
+StartupNotify=true
+StartupWMClass=Axentra-command

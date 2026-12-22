@@ -1,0 +1,22 @@
+Axentra Zip is an independent Axentra application. It is not endorsed by the
+authors of 7-Zip, WinRAR, or WinZip.
+
+7-Zip 26.04, Copyright (c) 1999-2026 Igor Pavlov.
+The separately executed, unmodified engine is distributed under GNU LGPL 2.1
+or later, with BSD-licensed portions and the unRAR restriction described in
+engine/License.txt. engine/copying.txt contains the GNU LGPL text;
+engine/unRarLicense.txt contains the unRAR terms. Exact corresponding source
+is included as engine/7z2604-src.tar.xz. Users may replace or modify the engine
+under its license; the Axentra interface does not enforce an engine signature.
+
+Other Rust dependencies and their transitive dependencies retain their own
+licenses. engine/rust-dependency-notices.txt reproduces license texts and package
+metadata from the exact Cargo.lock dependency set used to build this application.
+
+The Zip icon is Axentra artwork derived from the existing Axentra Glass + Precision
+renderer. Existing product icons were not changed.
+
+OPTIONAL WINRAR/RAR INTEGRATION
+RAR creation invokes the user's separately installed Rar.exe by RARLAB.
+No WinRAR/RAR executable, registration key, or installer is distributed here.
+Use is subject to its separate license: https://www.rarlab.com/license.htm

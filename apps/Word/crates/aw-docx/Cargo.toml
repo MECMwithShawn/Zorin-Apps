@@ -1,0 +1,13 @@
+[package]
+name = "aw-docx"
+description = "Axentra Word DOCX reader and writer with lossless round-trip of unknown content"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+aw-model = { workspace = true }
+quick-xml = { workspace = true }
+zip = { workspace = true }

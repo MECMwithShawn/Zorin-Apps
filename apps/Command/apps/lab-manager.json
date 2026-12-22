@@ -1,0 +1,22 @@
+{
+  "id": "lab-manager",
+  "name": "Lab Manager",
+  "tagline": "Start, watch and connect to virtual machines",
+  "kind": "desktop",
+  "accent": "#60CDFF",
+  "icon": "/usr/share/icons/hicolor/scalable/apps/axentra-lab-manager.svg",
+  "install": {
+    "exe": "/usr/bin/axentra-lab-manager",
+    "uninstall_key": "axentra-lab-manager"
+  },
+  "launch": {
+    "exe": "/usr/bin/axentra-lab-manager"
+  },
+  "process": [],
+  "order": 90,
+  "release": {
+    "repo": "MECMwithShawn/Zorin-Apps",
+    "tag_prefix": "lab-manager-v",
+    "asset_suffix": "_amd64.deb"
+  }
+}

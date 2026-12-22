@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Makes Axentra PDF the default PDF app on managed PCs, with no prompt. Install Axentra (the MSI or the
+     .exe), then apply this file with either:
+       - Group Policy: Computer Configuration > Administrative Templates > Windows Components > File Explorer >
+         "Set a default associations configuration file" = the path to this file, or
+       - Intune: the ApplicationDefaults/DefaultAssociationsConfiguration policy (this file, base64-encoded), or
+       - an image: Dism /Online /Import-DefaultAppAssociations:default-associations.xml (applies to new users).
+     The policy is applied at each sign-in. -->
+<DefaultAssociations>
+  <Association Identifier=".pdf" ProgId="AxentraPDF.Document" ApplicationName="Axentra PDF" />
+</DefaultAssociations>

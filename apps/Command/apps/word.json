@@ -1,0 +1,32 @@
+{
+  "id": "word",
+  "name": "Axentra Word",
+  "kind": "desktop",
+  "tagline": "Write and format documents in the Word layout",
+  "order": 60,
+  "accent": "#2E64E6",
+  "icon": "/usr/share/icons/hicolor/256x256/apps/axentra-word.png",
+  "install": {
+    "exe": "/opt/axentra/word/AxentraWord",
+    "uninstall_key": "axentra-word"
+  },
+  "launch": {
+    "exe": "/opt/axentra/word/AxentraWord"
+  },
+  "process": [
+    "AxentraWord"
+  ],
+  "tray": [
+    {
+      "label": "New document",
+      "args": [
+        "--new"
+      ]
+    }
+  ],
+  "release": {
+    "repo": "MECMwithShawn/Zorin-Apps",
+    "tag_prefix": "word-v",
+    "asset_suffix": "_amd64.deb"
+  }
+}

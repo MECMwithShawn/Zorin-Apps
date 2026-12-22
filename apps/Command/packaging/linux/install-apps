@@ -1,0 +1,25 @@
+#!/bin/sh
+# install-apps FILE SHA256 [FILE SHA256]...
+# Runs as root through pkexec when you press Install in Axentra Command. Each package is copied
+# out of the user's folder first and checked there, so it can't be swapped after the check.
+set -eu
+PATH=/usr/sbin:/usr/bin:/sbin:/bin; export PATH
+fail() { echo "install-apps: $1" >&2; exit 2; }
+[ $# -ge 2 ] && [ $(($# % 2)) -eq 0 ] || fail "usage: install-apps FILE SHA256..."
+dir=$(mktemp -d /var/tmp/axentra-install.XXXXXX)
+trap 'rm -rf "$dir"' EXIT
+chmod 755 "$dir"
+n=0; list=
+while [ $# -gt 0 ]; do
+  n=$((n + 1)); copy=$dir/$n.deb
+  cp -- "$1" "$copy" || fail "can't read a downloaded package"
+  chmod 644 "$copy"
+  [ "$(sha256sum < "$copy" | cut -d' ' -f1)" = "$2" ] || fail "a package didn't match its checksum"
+  case $(dpkg-deb --field "$copy" Package) in axentra-*) ;; *) fail "only Axentra apps can be installed here" ;; esac
+  list="$list $copy"; shift 2
+done
+export DEBIAN_FRONTEND=noninteractive
+# $list holds only paths made above, without spaces.
+apt-get -o DPkg::Lock::Timeout=120 install -y $list && exit 0
+# A fresh system may have old package lists: refresh them once and try again.
+apt-get -o DPkg::Lock::Timeout=120 update && apt-get -o DPkg::Lock::Timeout=120 install -y $list

@@ -1,0 +1,25 @@
+{
+  "id": "zip",
+  "name": "Axentra Archive",
+  "tagline": "Your files, neatly packed. Powered by 7-Zip.",
+  "kind": "desktop",
+  "order": 40,
+  "accent": "#B6DE76",
+  "icon": "%ProgramFiles%/Axentra/Archive/icons/zip-glass-v1.ico",
+  "install": {
+    "uninstall_key": "{C6B1A84C-71F7-4E6F-A56B-0B08318FDC25}_is1",
+    "exe": "%ProgramFiles%/Axentra/Archive/AxentraZip.exe"
+  },
+  "launch": {
+    "exe": "%ProgramFiles%/Axentra/Archive/AxentraZip.exe"
+  },
+  "process": [
+    "AxentraZip.exe"
+  ],
+  "tray": [],
+  "release": {
+    "repo": "MECMwithShawn/Zorin-Apps",
+    "tag_prefix": "zip-v",
+    "asset_suffix": "_amd64.deb"
+  }
+}

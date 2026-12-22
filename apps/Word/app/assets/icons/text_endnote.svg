@@ -1,0 +1,6 @@
+<svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<!-- Axentra Word original glyph (MIT), drawn in the Fluent 20 px regular style. "accent" paints with the theme accent. -->
+<path d="M4 6.5V4A1.5 1.5 0 0 1 5.5 2.5H14.5A1.5 1.5 0 0 1 16 4V16A1.5 1.5 0 0 1 14.5 17.5H5.5A1.5 1.5 0 0 1 4 16V6.5Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6.5 5.5H13.5M6.5 8H13.5M6.5 10.5H11" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6.5 13.5H13.5M6.5 15.2H10.5" stroke="accent" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+</svg>

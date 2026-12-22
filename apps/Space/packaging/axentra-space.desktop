@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Axentra Space
+GenericName=Disk Usage Viewer
+Comment=See what is filling your disk, with a treemap of every file
+Exec=/opt/axentra/space/axentra-space %f
+Icon=axentra-space
+Terminal=false
+Categories=System;Filesystem;
+Keywords=Disk;Space;Usage;Treemap;WinDirStat;Storage;
+StartupNotify=true
+StartupWMClass=axentra-space

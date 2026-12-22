@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Axentra Word</title>
+  <desc>Cobalt page-and-nib mark on the Axentra suite's dark metallic tile.</desc>
+  <defs>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#daf0ff"/><stop offset=".16" stop-color="#abc0f4"/>
+      <stop offset=".42" stop-color="#303c6c"/><stop offset=".7" stop-color="#5677d8"/>
+      <stop offset="1" stop-color="#bccdfb"/>
+    </linearGradient>
+    <linearGradient id="tile" x2=".8" y2="1">
+      <stop stop-color="#1b1c30"/><stop offset=".5" stop-color="#10121e"/><stop offset="1" stop-color="#080b12"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#5a82f0" stop-opacity=".22"/><stop offset="1" stop-color="#5a82f0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="line" x2=".6" y2="1">
+      <stop stop-color="#e8efff"/><stop offset=".45" stop-color="#adc3ff"/><stop offset="1" stop-color="#6d8ff2"/>
+    </linearGradient>
+    <filter id="halo" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.2"/></filter>
+    <filter id="symbolHalo" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.4"/></filter>
+    <path id="page" d="M20 12h15.5L44 20.5V48a3 3 0 0 1-3 3H20a3 3 0 0 1-3-3V15a3 3 0 0 1 3-3Z"/>
+    <path id="nib" d="M0 9.5 4.6 0.2 3.6-6.4h-7.2l-1 6.6Z"/>
+  </defs>
+  <rect x="3" y="3" width="58" height="58" rx="10" fill="none" stroke="#a3b9f2" stroke-width="1.6" opacity=".4" filter="url(#halo)"/>
+  <rect x="3" y="3" width="58" height="58" rx="10" fill="url(#tile)" stroke="url(#rim)" stroke-width="1.4"/>
+  <rect x="5" y="5" width="54" height="54" rx="8.5" fill="none" stroke="#c9d6f7" stroke-opacity=".07"/>
+  <circle cx="32" cy="30" r="26" fill="url(#glow)"/>
+  <use href="#page" fill="none" stroke="#7c9cff" stroke-width="2" opacity=".16" filter="url(#symbolHalo)"/>
+  <g fill="none" stroke="url(#line)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <use href="#page" fill="#8fb0ff" fill-opacity=".035"/>
+    <path d="M35.5 12v6.5a2 2 0 0 0 2 2H44"/>
+    <path d="M22.5 25h11M22.5 30.5h16M22.5 36h13M22.5 41.5h6.5"/>
+  </g>
+  <g transform="translate(43.5 40.5) rotate(40)">
+    <use href="#nib" fill="#10121e" stroke="#10121e" stroke-width="4.2" stroke-linejoin="round"/>
+    <use href="#nib" fill="#8fb0ff" fill-opacity=".08" stroke="url(#line)" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M0 9.5V2.2" fill="none" stroke="url(#line)" stroke-width="1.3" stroke-linecap="round"/>
+    <circle cx="0" cy="0.6" r="1.25" fill="url(#line)"/>
+  </g>
+</svg>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Axentra Excel</title>
+<link rel="stylesheet" href="app.css">
+<script>
+  // Pick the theme before the first paint (app.js keeps it up to date afterwards).
+  try {
+    const p = JSON.parse(localStorage.getItem("axx-prefs") || "{}");
+    const system = window.axxSystemTheme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.dataset.theme = p.theme === "dark" || p.theme === "light" ? p.theme : system;
+  } catch {}
+</script>
+</head>
+<body>
+<header class="titlebar" id="titlebar">
+  <div class="brand">
+    <img src="logo.png" alt="" class="logo" draggable="false">
+    <span class="appName">Excel</span>
+  </div>
+  <div class="quick" role="toolbar" aria-label="Quick access">
+    <button class="tb" data-cmd="save" title="Save (Ctrl+S)"></button>
+    <button class="tb" data-cmd="undo" title="Undo (Ctrl+Z)"></button>
+    <button class="tb" data-cmd="redo" title="Redo (Ctrl+Y)"></button>
+  </div>
+  <div class="doc" id="doc"><span id="docName">Book1</span><span id="docDirty" class="dirty" hidden>•</span><span id="docSaved" class="saved"></span></div>
+  <label class="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+    <input id="cmdSearch" placeholder="Search for tools (Alt+Q)" autocomplete="off" spellcheck="false">
+  </label>
+  <div class="grow"></div>
+  <div class="windowControls" id="windowControls" role="group" aria-label="Window controls" hidden>
+    <button class="windowButton" id="windowMinimize" title="Minimize" aria-label="Minimize"><svg viewBox="0 0 16 16"><path d="M3 8h10"/></svg></button>
+    <button class="windowButton" id="windowMaximize" title="Maximize" aria-label="Maximize"><svg viewBox="0 0 16 16"><path id="windowMaximizeIcon" d="M3 3h10v10H3z"/></svg></button>
+    <button class="windowButton windowClose" id="windowClose" title="Close" aria-label="Close"><svg viewBox="0 0 16 16"><path d="m3.5 3.5 9 9m0-9-9 9"/></svg></button>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs" role="tablist">
+  <button class="tab file" data-tab="file" role="tab">File</button>
+  <button class="tab" data-tab="home" role="tab">Home</button>
+  <button class="tab" data-tab="insert" role="tab">Insert</button>
+  <button class="tab" data-tab="formulas" role="tab">Formulas</button>
+  <button class="tab" data-tab="data" role="tab">Data</button>
+  <button class="tab" data-tab="view" role="tab">View</button>
+</nav>
+<div class="ribbon" id="ribbon" role="toolbar"></div>
+
+<div class="formulaBar">
+  <input id="nameBox" class="nameBox" spellcheck="false" autocomplete="off" aria-label="Name Box" title="Name Box: type a cell like B7 and press Enter">
+  <div class="fxButtons">
+    <button id="fxCancel" class="fx" title="Cancel (Esc)" disabled><svg viewBox="0 0 16 16"><path d="m4 4 8 8m0-8-8 8"/></svg></button>
+    <button id="fxEnter" class="fx" title="Enter" disabled><svg viewBox="0 0 16 16"><path d="m3 8.5 3.2 3L13 4.5"/></svg></button>
+    <button id="fxInsert" class="fx fxLabel" title="Insert function (Shift+F3)"><i>fx</i></button>
+  </div>
+  <textarea id="formula" class="formulaInput" rows="1" spellcheck="false" autocomplete="off" aria-label="Formula bar"></textarea>
+  <button id="fxExpand" class="fx" title="Expand formula bar"><svg viewBox="0 0 16 16"><path id="fxExpandIcon" d="m4 6 4 4 4-4"/></svg></button>
+</div>
+
+<main class="gridWrap" id="gridWrap">
+  <canvas id="grid" aria-hidden="true"></canvas>
+  <div class="scroller" id="scroller" tabindex="-1"><div class="spacer" id="spacer"></div></div>
+  <textarea id="editor" class="editor" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Cell editor"></textarea>
+  <div class="suggest" id="suggest" hidden role="listbox"></div>
+  <div class="hint" id="hint" hidden></div>
+  <div class="findPanel" id="findPanel" hidden>
+    <div class="findTabs"><button data-mode="find" class="on">Find</button><button data-mode="replace">Replace</button><span class="grow"></span><button class="x" id="findClose" title="Close (Esc)"><svg viewBox="0 0 16 16"><path d="m4 4 8 8m0-8-8 8"/></svg></button></div>
+    <input id="findQuery" placeholder="Find what" spellcheck="false">
+    <input id="findWith" placeholder="Replace with" spellcheck="false" hidden>
+    <div class="findOpts">
+      <label><input type="checkbox" id="findCase"> Match case</label>
+      <label><input type="checkbox" id="findWhole"> Entire cell</label>
+      <label><input type="checkbox" id="findBook"> Whole workbook</label>
+      <label><input type="checkbox" id="findFormulas"> Search formulas</label>
+    </div>
+    <div class="findButtons">
+      <span id="findCount" class="muted small"></span><span class="grow"></span>
+      <button class="btn small" id="findReplaceAll" hidden>Replace all</button>
+      <button class="btn small" id="findReplace" hidden>Replace</button>
+      <button class="btn small" id="findPrev">Previous</button>
+      <button class="btn small primary" id="findNext">Find next</button>
+    </div>
+  </div>
+  <div class="banner" id="banner" hidden></div>
+</main>
+
+<footer class="bottom">
+  <div class="sheetBar">
+    <button class="sb" id="sheetPrev" title="Previous sheet (Ctrl+Page Up)"><svg viewBox="0 0 16 16"><path d="m10 3-5 5 5 5"/></svg></button>
+    <button class="sb" id="sheetNext" title="Next sheet (Ctrl+Page Down)"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></button>
+    <button class="sb" id="sheetList" title="All sheets"><svg viewBox="0 0 16 16"><path d="M3 4.5h10M3 8h10M3 11.5h10"/></svg></button>
+    <div class="sheetTabs" id="sheetTabs" role="tablist"></div>
+    <button class="sb" id="sheetAdd" title="New sheet (Shift+F11)"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg></button>
+  </div>
+  <div class="status">
+    <span id="statusMsg">Ready</span>
+    <span class="grow"></span>
+    <span id="stats" class="stats"></span>
+    <div class="zoom">
+      <button class="sb" id="zoomOut" title="Zoom out"><svg viewBox="0 0 16 16"><path d="M3.5 8h9"/></svg></button>
+      <input type="range" id="zoomRange" min="50" max="200" step="10" value="100" aria-label="Zoom">
+      <button class="sb" id="zoomIn" title="Zoom in"><svg viewBox="0 0 16 16"><path d="M8 3.5v9M3.5 8h9"/></svg></button>
+      <button class="zoomPct" id="zoomPct" title="Zoom to 100%">100%</button>
+    </div>
+  </div>
+</footer>
+
+<div class="menu" id="menu" hidden role="menu"></div>
+<div class="modalBack" id="modal" hidden><div class="dialog" id="dialog" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

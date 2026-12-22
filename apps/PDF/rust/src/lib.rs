@@ -1,0 +1,19 @@
+//! Native Rust application model. The original Python interface remains a migration reference.
+pub mod document;
+pub mod forms;
+pub mod pages;
+pub mod information;
+pub mod printing;
+pub mod security;
+pub mod bookmarks;
+pub mod layers;
+pub mod create;
+pub mod office;
+pub mod ocr;
+pub mod exports;
+pub mod office_exports;
+pub mod pdfa;
+pub mod editing;
+pub mod images;
+pub mod links;
+pub mod stamping;

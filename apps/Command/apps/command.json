@@ -1,0 +1,23 @@
+{
+  "id": "command",
+  "name": "Axentra Command",
+  "tagline": "One place for every Axentra app",
+  "kind": "desktop",
+  "order": 0,
+  "accent": "#38bdf8",
+  "install": {
+    "uninstall_key": "{6F3B2C1D-8A4E-4F7B-9C2D-1E5A7B3C9D20}_is1",
+    "exe": "%ProgramFiles%/Axentra/Command/AxentraCommand.exe"
+  },
+  "launch": {
+    "exe": "%ProgramFiles%/Axentra/Command/AxentraCommand.exe"
+  },
+  "process": [
+    "AxentraCommand.exe"
+  ],
+  "release": {
+    "repo": "MECMwithShawn/Zorin-Apps",
+    "tag_prefix": "command-v",
+    "asset_suffix": "_amd64.deb"
+  }
+}

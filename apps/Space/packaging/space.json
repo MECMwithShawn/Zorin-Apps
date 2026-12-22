@@ -1,0 +1,20 @@
+{
+  "id": "space",
+  "name": "Axentra Space",
+  "kind": "desktop",
+  "tagline": "See what is filling your disk, with a treemap of every file",
+  "order": 104,
+  "accent": "#4FC3A1",
+  "icon": "/usr/share/icons/hicolor/256x256/apps/axentra-space.png",
+  "install": {
+    "exe": "/opt/axentra/space/axentra-space",
+    "uninstall_key": "axentra-space"
+  },
+  "launch": {
+    "exe": "/opt/axentra/space/axentra-space"
+  },
+  "process": [
+    "axentra-space"
+  ],
+  "docs": "/usr/share/doc/axentra-space"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "zip",
+  "name": "Axentra Zip",
+  "tagline": "Your files, neatly packed. Powered by 7-Zip.",
+  "kind": "desktop",
+  "order": 80,
+  "accent": "#B6DE76",
+  "icon": "{source}/assets/zip-512.png",
+  "install": {
+    "uninstall_key": "{C6B1A84C-71F7-4E6F-A56B-0B08318FDC25}_is1",
+    "exe": "%LOCALAPPDATA%/Programs/Axentra Zip/AxentraZip.exe"
+  },
+  "launch": {"exe": "%LOCALAPPDATA%/Programs/Axentra Zip/AxentraZip.exe"},
+  "process": ["AxentraZip.exe"],
+  "source": {"path": "~/code/axentra-zip", "version_file": "Cargo.toml"},
+  "dist": {"path": "{source}/dist", "prefix": "AxentraZip-", "suffix": "-Setup.exe"},
+  "tray": []
+}

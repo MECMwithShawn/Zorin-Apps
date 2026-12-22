@@ -1,0 +1,74 @@
+[
+  {
+    "id": "vault",
+    "desktop": "axentra-vault.desktop"
+  },
+  {
+    "id": "crystalwire",
+    "desktop": "axentra-crystalwire.desktop"
+  },
+  {
+    "id": "horizon",
+    "desktop": "axentra-horizon.desktop"
+  },
+  {
+    "id": "ghost",
+    "desktop": "axentra-ghost.desktop"
+  },
+  {
+    "id": "pdf",
+    "desktop": null
+  },
+  {
+    "id": "word",
+    "desktop": "axentra-word.desktop"
+  },
+  {
+    "id": "excel",
+    "desktop": "axentra-excel.desktop"
+  },
+  {
+    "id": "notepad",
+    "desktop": "axentra-notepad.desktop"
+  },
+  {
+    "id": "terminal",
+    "desktop": "axentra-terminal.desktop"
+  },
+  {
+    "id": "spaces",
+    "desktop": "axentra-spaces.desktop"
+  },
+  {
+    "id": "mail",
+    "desktop": "axentra-mail.desktop"
+  },
+  {
+    "id": "imessage",
+    "desktop": "axentra-imessage.desktop"
+  },
+  {
+    "id": "outlook",
+    "desktop": "axentra-outlook.desktop"
+  },
+  {
+    "id": "zip",
+    "desktop": null
+  },
+  {
+    "id": "onedrive",
+    "desktop": "axentra-onedrive.desktop"
+  },
+  {
+    "id": "usb",
+    "desktop": "axentra-usb.desktop"
+  },
+  {
+    "id": "minitube",
+    "desktop": null
+  },
+  {
+    "id": "arcade",
+    "desktop": "axentra-arcade.desktop"
+  }
+]

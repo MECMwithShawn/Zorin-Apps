@@ -1,0 +1,7 @@
+{
+  "id": "terminal",
+  "name": "Axentra Terminal",
+  "tagline": "Linux shells and PowerShell in tabs and panes, with acrylic and focus mode",
+  "source": { "version_file": "Cargo.toml" },
+  "dist": { "path": "{source}/dist", "prefix": "axentra-terminal_", "suffix": "_amd64.deb" }
+}

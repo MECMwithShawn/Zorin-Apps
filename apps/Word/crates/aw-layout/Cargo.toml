@@ -1,0 +1,17 @@
+[package]
+name = "aw-layout"
+description = "Axentra Word paginated layout, hit-testing and caret geometry"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+aw-model = { workspace = true }
+aw-text = { workspace = true }
+unicode-linebreak = { workspace = true }
+unicode-segmentation = { workspace = true }
+
+[dev-dependencies]
+aw-docx = { workspace = true }

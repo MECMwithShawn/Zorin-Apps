@@ -1,0 +1,24 @@
+{
+  "id": "excel",
+  "name": "Axentra Excel",
+  "tagline": "Spreadsheets with formulas, formatting and .xlsx files",
+  "kind": "desktop",
+  "order": 70,
+  "accent": "#69C7A0",
+  "icon": "/usr/share/icons/hicolor/256x256/apps/axentra-excel.png",
+  "install": {
+    "uninstall_key": "axentra-excel",
+    "exe": "/opt/axentra/excel/AxentraExcel"
+  },
+  "launch": {
+    "exe": "/opt/axentra/excel/AxentraExcel"
+  },
+  "process": [
+    "AxentraExcel"
+  ],
+  "release": {
+    "repo": "MECMwithShawn/Zorin-Apps",
+    "tag_prefix": "excel-v",
+    "asset_suffix": "_amd64.deb"
+  }
+}

@@ -1,0 +1,19 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Axentra Excel
+GenericName=Spreadsheet
+Comment=Edit spreadsheets with formulas, formatting and .xlsx files
+Exec=/opt/axentra/excel/AxentraExcel %f
+Icon=axentra-excel
+Terminal=false
+Categories=Office;Spreadsheet;
+Keywords=excel;spreadsheet;xlsx;xlsm;csv;tsv;table;formula;
+MimeType=application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;application/vnd.ms-excel.sheet.macroEnabled.12;text/csv;text/tab-separated-values;
+StartupNotify=true
+StartupWMClass=Axentra-excel
+Actions=NewWindow;
+
+[Desktop Action NewWindow]
+Name=New workbook
+Exec=/opt/axentra/excel/AxentraExcel

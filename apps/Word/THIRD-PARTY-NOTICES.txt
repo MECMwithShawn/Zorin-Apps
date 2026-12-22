@@ -1,0 +1,312 @@
+AXENTRA WORD - THIRD-PARTY NOTICES
+
+Axentra Word is MIT licensed (see LICENSE). It is built from the open-source
+components below. Exact versions are pinned in Cargo.lock; the full list of
+transitive Rust crates and their licences can be produced with
+"cargo metadata --format-version 1 --locked". Every crate used is available
+under a permissive licence (MIT, Apache-2.0, Zlib, BSD or similar) except
+spellbook, which is MPL-2.0, and the interface fonts built into egui, which
+carry font licences (both described below).
+
+
+1. ARTWORK AND ICONS
+
+Fluent UI System Icons (ribbon and command glyphs)
+  Source:  https://github.com/microsoft/fluentui-system-icons
+  Licence: MIT
+
+  MIT License
+
+  Copyright (c) 2020 Microsoft Corporation
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all
+  copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  SOFTWARE.
+
+  These are general-purpose interface glyphs. Axentra Word uses no Microsoft
+  product logos, Office artwork or Microsoft fonts.
+
+Axentra Word application icon
+  Original Axentra artwork (assets/icons/), MIT licensed with this project.
+
+
+2. SPELL CHECKING
+
+spellbook 0.4.2 - https://github.com/helix-editor/spellbook
+  Licence: Mozilla Public License 2.0 (MPL-2.0)
+  A Hunspell-compatible spell checker in Rust. Axentra Word uses spellbook
+  unmodified, as a library. MPL-2.0 is a file-level copyleft licence: the
+  spellbook source files remain under MPL-2.0 and their source is available
+  from the address above and from crates.io (https://crates.io/crates/spellbook).
+  The rest of Axentra Word is not affected. The MPL-2.0 text is in
+  /usr/share/common-licenses/MPL-2.0 on Debian and Ubuntu, and at
+  https://www.mozilla.org/en-US/MPL/2.0/.
+
+Hunspell dictionaries
+  Not included. Axentra Word reads the dictionaries installed on the system
+  (for example the hunspell-en-us package, /usr/share/hunspell/en_US.*). Their
+  licences are listed in /usr/share/doc/hunspell-<lang>/copyright.
+
+
+3. FONTS
+
+Document fonts
+  Not included. They are provided by the system (fontconfig), for example
+  Carlito, Caladea, Liberation, DejaVu, Noto and the Zorin Intos and Selawik
+  families. Their licences are in /usr/share/doc/fonts-*/copyright.
+
+Interface fonts built into the program
+  The program contains egui's default interface fonts (epaint_default_fonts
+  0.36.2, compiled in by eframe's "default_fonts" feature). Their licences
+  require the licence texts to accompany the fonts; unmodified copies are in
+  /usr/share/doc/axentra-word/egui-fonts/ (packaging/linux/egui-fonts/ in the
+  source).
+
+  Ubuntu Light (Ubuntu-Light.ttf)
+    Copyright 2011 Canonical Ltd.
+    Ubuntu Font Licence 1.0 - egui-fonts/UFL.txt
+  Hack Regular (Hack-Regular.ttf)
+    Copyright (c) 2018 Source Foundry Authors, MIT License. Based on
+    Bitstream Vera Sans Mono, Copyright (c) 2003 Bitstream, Inc., under the
+    Bitstream Vera License, and on DejaVu (public domain).
+    Both licence texts - egui-fonts/Hack-Regular.txt
+  Noto Emoji (NotoEmoji-Regular.ttf)
+    Copyright 2013 Google Inc.
+    SIL Open Font License 1.1 - egui-fonts/OFL.txt
+  emoji-icon-font (emoji-icon-font.ttf)
+    Copyright (c) 2014 John Slegers
+    MIT License - egui-fonts/emoji-icon-font-mit-license.txt
+
+
+4. MAIN RUST COMPONENTS
+
+  User interface
+    eframe, egui, egui-winit, epaint 0.36.2   MIT OR Apache-2.0
+        https://github.com/emilk/egui
+        egui-winit is a modified copy (vendor/egui-winit-0.36.2) with four
+        changes: three to keyboard and clipboard events and one that sets
+        the X11 WM_CLASS instance name; they are listed in
+        AXENTRA-PATCHES.md and vendor/egui-winit-0.36.2.axentra.patch.
+    epaint_default_fonts 0.36.2 (egui's built-in interface fonts)
+        Ubuntu-Light: Ubuntu Font Licence 1.0
+        Hack-Regular: MIT (Source Foundry) and the Bitstream Vera licence
+        NotoEmoji-Regular: SIL Open Font License 1.1
+        emoji-icon-font: MIT (John Slegers)
+        Copyrights and licence texts: section 3 and
+        /usr/share/doc/axentra-word/egui-fonts/.
+    winit 0.30                                 Apache-2.0
+        https://github.com/rust-windowing/winit
+    dpi 0.1.2 (winit's size and position units) Apache-2.0
+        https://github.com/rust-windowing/winit (crates.io: dpi). The crate is
+        "Apache-2.0 AND MIT" only without its default std feature; with std, as
+        built here, its MIT-licensed libm code is not compiled and the crate
+        is Apache-2.0 alone.
+    glutin 0.32, glutin_egl_sys, glutin_glx_sys (OpenGL contexts)
+                                               Apache-2.0
+        https://github.com/rust-windowing/glutin
+    accesskit_winit 0.32                       Apache-2.0
+    gethostname 1.1                            Apache-2.0
+    glow                                       MIT OR Apache-2.0 OR Zlib
+    raw-window-handle 0.6.2                    MIT OR Apache-2.0 OR Zlib
+    accesskit                                  MIT OR Apache-2.0
+    rfd 0.17.2 (file dialogs)                  MIT
+        https://github.com/PolyMeilex/rfd
+    ashpd 0.13.13 (desktop portals)            MIT
+        https://github.com/bilelmoussaoui/ashpd
+    arboard 3.7.0 (clipboard)                  MIT OR Apache-2.0
+        https://github.com/1Password/arboard
+
+  Text and fonts
+    harfrust 0.12.0 (shaping)                  MIT
+        https://github.com/harfbuzz/harfrust
+    skrifa 0.44.0, read-fonts (font parsing)   MIT OR Apache-2.0
+        https://github.com/googlefonts/fontations
+    fontdb 0.24.0 (font discovery)             MIT
+        https://github.com/RazrFalcon/fontdb
+    unicode-segmentation 1.13.3                MIT OR Apache-2.0
+    unicode-linebreak 0.1.5                    Apache-2.0
+    unicode-general-category 1.1.0             Apache-2.0
+    unicode-bidi 0.3.18                        MIT OR Apache-2.0
+
+  Rendering and PDF
+    vello_cpu 0.1.0 (rasteriser)               Apache-2.0 OR MIT
+        https://github.com/linebender/vello
+    kurbo 0.13                                 Apache-2.0 OR MIT
+    krilla 0.8.2 (PDF writer)                  MIT OR Apache-2.0
+        https://github.com/LaurenzV/krilla
+    image 0.25.10                              MIT OR Apache-2.0
+
+  File format and support
+    zip 9.0.5                                  MIT
+    flate2, zlib-rs                            MIT OR Apache-2.0; Zlib
+    quick-xml 0.42.0                           MIT
+    serde 1.0.229, serde_json 1.0.154          MIT OR Apache-2.0
+    base64 0.22.1, log 0.4.34, libc 0.2.191    MIT OR Apache-2.0
+    pollster 0.4.0                             Apache-2.0 OR MIT
+    hashbrown, foldhash                        MIT OR Apache-2.0; Zlib
+
+  Where a component is dual-licensed, Axentra Word uses it under the MIT
+  licence. The components marked Apache-2.0 alone (winit, dpi, glutin and its
+  -sys crates, accesskit_winit, gethostname, unicode-linebreak,
+  unicode-general-category) are used under the Apache License 2.0, unmodified;
+  none of them carries a NOTICE file. The Apache License 2.0 text is in
+  /usr/share/common-licenses/Apache-2.0 on Debian and Ubuntu and at
+  https://www.apache.org/licenses/LICENSE-2.0; the Zlib licence is at
+  https://zlib.net/zlib_license.html.
+
+
+5. OTHER LICENCES IN THE PROGRAM
+
+  A few crates compiled into the Linux program are not under MIT or
+  Apache-2.0. Their licence texts follow, as those licences require.
+  Zlib-licensed crates (foldhash, slotmap, zlib-rs) need no notice in a
+  program; they are listed for completeness. Components offered under a
+  choice that includes MIT or Apache-2.0 (for example ryu, self_cell,
+  moxcms, pxfm) are used under that permissive option.
+
+arrayref 0.3.9 - BSD-2-Clause
+
+  Copyright (c) 2015 David Roundy <roundyd@physics.oregonstate.edu>
+  All rights reserved.
+
+  Redistribution and use in source and binary forms, with or without
+  modification, are permitted provided that the following conditions are
+  met:
+
+  1. Redistributions of source code must retain the above copyright
+     notice, this list of conditions and the following disclaimer.
+
+  2. Redistributions in binary form must reproduce the above copyright
+     notice, this list of conditions and the following disclaimer in the
+     documentation and/or other materials provided with the
+     distribution.
+
+  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+  "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+  LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+  A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+  HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+  DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+  THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+  OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+tiny-skia-path 0.12.0 - BSD-3-Clause
+
+  Copyright (c) 2011 Google Inc. All rights reserved.
+  Copyright (c) 2020 Yevhenii Reizner All rights reserved.
+
+  Redistribution and use in source and binary forms, with or without
+  modification, are permitted provided that the following conditions are
+  met:
+
+    * Redistributions of source code must retain the above copyright
+      notice, this list of conditions and the following disclaimer.
+
+    * Redistributions in binary form must reproduce the above copyright
+      notice, this list of conditions and the following disclaimer in
+      the documentation and/or other materials provided with the
+      distribution.
+
+    * Neither the name of the copyright holder nor the names of its
+      contributors may be used to endorse or promote products derived
+      from this software without specific prior written permission.
+
+  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+  "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+  LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+  A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+  OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+  DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+  THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+  OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+libloading 0.8.9 - ISC
+
+  Copyright © 2015, Simonas Kazlauskas
+
+  Permission to use, copy, modify, and/or distribute this software for any purpose with or without
+  fee is hereby granted, provided that the above copyright notice and this permission notice appear
+  in all copies.
+
+  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS
+  SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE
+  AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT,
+  NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
+  THIS SOFTWARE.
+
+yoke 0.8.3, zerofrom 0.1.8 (ICU4X) - Unicode License v3
+
+  UNICODE LICENSE V3
+
+  COPYRIGHT AND PERMISSION NOTICE
+
+  Copyright © 2020-2024 Unicode, Inc.
+
+  NOTICE TO USER: Carefully read the following legal agreement. BY
+  DOWNLOADING, INSTALLING, COPYING OR OTHERWISE USING DATA FILES, AND/OR
+  SOFTWARE, YOU UNEQUIVOCALLY ACCEPT, AND AGREE TO BE BOUND BY, ALL OF THE
+  TERMS AND CONDITIONS OF THIS AGREEMENT. IF YOU DO NOT AGREE, DO NOT
+  DOWNLOAD, INSTALL, COPY, DISTRIBUTE OR USE THE DATA FILES OR SOFTWARE.
+
+  Permission is hereby granted, free of charge, to any person obtaining a
+  copy of data files and any associated documentation (the "Data Files") or
+  software and any associated documentation (the "Software") to deal in the
+  Data Files or Software without restriction, including without limitation
+  the rights to use, copy, modify, merge, publish, distribute, and/or sell
+  copies of the Data Files or Software, and to permit persons to whom the
+  Data Files or Software are furnished to do so, provided that either (a)
+  this copyright and permission notice appear with all copies of the Data
+  Files or Software, or (b) this copyright and permission notice appear in
+  associated Documentation.
+
+  THE DATA FILES AND SOFTWARE ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY
+  KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+  MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF
+  THIRD PARTY RIGHTS.
+
+  IN NO EVENT SHALL THE COPYRIGHT HOLDER OR HOLDERS INCLUDED IN THIS NOTICE
+  BE LIABLE FOR ANY CLAIM, OR ANY SPECIAL INDIRECT OR CONSEQUENTIAL DAMAGES,
+  OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS,
+  WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION,
+  ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THE DATA
+  FILES OR SOFTWARE.
+
+  Except as contained in this notice, the name of a copyright holder shall
+  not be used in advertising or otherwise to promote the sale, use or other
+  dealings in these Data Files or Software without prior written
+  authorization of the copyright holder.
+
+  SPDX-License-Identifier: Unicode-3.0
+
+  —
+
+  Portions of ICU4X may have been adapted from ICU4C and/or ICU4J.
+  ICU 1.8.1 to ICU 57.1 © 1995-2016 International Business Machines Corporation and others.
+
+
+6. TRADEMARKS
+
+"Microsoft", "Microsoft Word" and "Microsoft 365" are trademarks of Microsoft
+Corporation. Axentra Word is an independent application and is not affiliated
+with, sponsored by or endorsed by Microsoft.

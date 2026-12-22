@@ -1,0 +1,39 @@
+[package]
+name = "axentra-word"
+description = "Axentra Word: a native Rust word processor with a Word-style ribbon"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+build = "build.rs"
+
+[lib]
+name = "axentra_word"
+path = "src/lib.rs"
+
+[[bin]]
+name = "AxentraWord"
+path = "src/main.rs"
+
+[dependencies]
+aw-model = { workspace = true }
+aw-text = { workspace = true }
+aw-layout = { workspace = true }
+aw-edit = { workspace = true }
+aw-docx = { workspace = true }
+aw-pdf = { workspace = true }
+aw-spell = { workspace = true }
+eframe = { workspace = true }
+raw-window-handle = { workspace = true }
+rfd = { workspace = true }
+arboard = { workspace = true }
+image = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+libc = { workspace = true }
+base64 = { workspace = true }
+zbus = { workspace = true }
+log = { workspace = true }
+# Ribbon icons are rasterised from Fluent SVG paths with kurbo + vello_cpu.
+vello_cpu = { workspace = true }

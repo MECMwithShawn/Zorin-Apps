@@ -1,0 +1,395 @@
+Axentra Word 0.1.0 preview - validation record
+Date: 2026-10-22                       Status: preview build, validated as below.
+Release package: axentra-word_0.1.0-3_amd64.deb (its SHA-256 is in
+word-linux/SHA256SUMS.txt next to it; a package cannot carry its own hash).
+Packaged program /opt/axentra/word/AxentraWord, stripped, SHA-256
+16ccd5ffeb0cd94d18eb5ddc232e914250c8f81b6010f1e4964a48286bc33a61.
+
+TOOLCHAIN
+- UI stack: egui/eframe 0.36.2 with the glow (OpenGL) renderer and a vendored,
+  patched egui-winit on winit 0.30. No tao, wry, GTK or WebKit is linked (unlike the
+  suite's tao/wry apps), so the window is a winit + OpenGL window: under Xvfb it
+  renders with Mesa llvmpipe. D-Bus (logout inhibitor) goes through zbus 5.19 in
+  pure Rust. Floating shapes are filled and stroked by egui (window) and vello_cpu
+  (page thumbnails, --qa-render); PDF export uses krilla.
+- rustc 1.99.1 (58cf8f9c3 2026-10-13), cargo 1.99.1, edition 2024.
+- Dependencies pinned by Cargo.lock; every build and test used --locked.
+- Python 3.12.3 (build-time packaging and icon rendering only).
+- librsvg 2.58 via python3-gi (icon rendering), dpkg-deb 1.22.6,
+  appstreamcli 1.0.2, desktop-file-validate.
+- Reference tools for checks: LibreOffice 26.2.6.3 (headless, private profile),
+  poppler-utils 24.02 (pdftotext, pdfinfo, pdftoppm), python3-lxml with the ECMA-376 /
+  ISO 29500 transitional XSDs, dbus-daemon 1.14.10 (private test buses), Xvfb,
+  xdotool 3.20160805.1, xprop, xwd, ffmpeg 6.1.1 (screenshot conversion), Pillow 10.2
+  (pixel checks of screenshots and rendered pages).
+
+SYSTEM AND SESSION
+- Zorin OS 18.1 (Ubuntu 24.04 base), x86_64, Linux 7.0.0-38-generic.
+- GNOME Shell 46.0, session type: wayland (XDG_CURRENT_DESKTOP=zorin:GNOME).
+- Builds and tests: cargo ran under env -i with a disposable HOME, XDG_* folders,
+  TMPDIR and AXENTRA_WORD_HOME, its own CARGO_TARGET_DIR outside the source tree, no
+  display and a session-bus address that does not exist (the session-end tests start
+  their own private dbus-daemon).
+- Source: other work (the Word-fidelity and hardening packages) was still landing in
+  the source tree while this build was made, so the build waited until the tree had been
+  unchanged for six minutes, then copied it (2026-10-22 07:57; every file hashed before
+  and after the copy, all equal) and ran the static checks, the tests and the release
+  build on that copy, which was unchanged afterwards. Every code, build and packaging
+  file of the copy is byte-identical to the source tree's at packaging time; only the
+  four documents this build updates differ.
+- X11 tests: a private Xvfb display started with -displayfd (1600x1000, 24-bit, Mesa
+  llvmpipe OpenGL, no window manager). Every run of the program went through a
+  wrapper that execs it under env -i with a disposable HOME, XDG_* folders,
+  XDG_RUNTIME_DIR, TMPDIR and AXENTRA_WORD_HOME, GDK_BACKEND=x11, no WAYLAND_DISPLAY,
+  CUPS_SERVER pointing at nothing and a private dbus-run-session, and that refuses
+  (exit 99) DISPLAY :0 or :1 (or any display it did not start), a set
+  WAYLAND_DISPLAY, or any path that resolves into the real ~/.config, ~/.local,
+  ~/Documents or /run/user/1000 (self-tested: 15 refusals, including a symlink into
+  ~/Documents and a relative path, and one allowed run). Input with xdotool and the
+  built-in QA script (--type-text / --run-commands); screenshots with the app's own
+  --screenshot or xwd of the Xvfb root.
+- Wayland interactive tests: not done.
+
+STATIC CHECKS (final source, 2026-10-22 07:57)
+- cargo fmt --all --check: pass.
+- cargo clippy --workspace --all-targets --locked -- -D warnings: pass (0 warnings).
+- No todo!() / unimplemented!() in any crate.
+
+TESTS (cargo test --workspace --locked --no-fail-fast on the final source, run twice,
+2026-10-22 07:57 and 07:58, the same result both times; unit, integration and doc
+tests)
+                                   passed / failed / ignored
+- aw-model                         164 / 0 / 0
+- aw-text                           69 / 0 / 0   font tests skip without the font
+- aw-layout                        117 / 0 / 1   (1 benchmark)
+- aw-docx                          132 / 0 / 4   (2 LibreOffice, XSD schemas,
+                                                 long fuzz)
+- aw-edit                          238 / 0 / 2   (benchmark, exploratory)
+- aw-pdf                            73 / 0 / 1   (benchmark)
+- aw-spell                          67 / 0 / 1   (8 against the system en_US
+                                                 dictionary; 50 ms check: release)
+- axentra-word (app)               484 / 0 / 4   (render QA PNGs, paint timing, icon
+                                                 sheet, keystroke latency)
+- Total                           1344 / 0 / 13   (64 test binaries)
+This build's fixes (round 6 and the Word-fidelity and hardening packages) added 127
+tests to the 1217 of 0.1.0-2. The test suite keeps its scratch files under <CARGO_TARGET_DIR>/tmp; the
+copy the tests ran in was hashed before and after both runs and nothing in it changed.
+
+Ignored tests run separately on the final source:
+- aw-docx libreoffice_opens_written_documents (LibreOffice converts the seven documents
+  Axentra Word writes - 2, 1, 3, 4, 2, 2 and 1 pages, as expected - and poppler reads
+  the result) and libreoffice_shows_built_in_table_styles_and_custom_marks: pass, run
+  with --test-threads=1 and AW_LO_PROFILE set to a private profile.
+- aw-docx written_documents_pass_the_transitional_schemas: the test itself stops at
+  docProps/core.xml, whose schema imports the Dublin Core schemas, which are not
+  available offline. The same checker run by hand on the seven documents the
+  LibreOffice test wrote, with docProps/core.xml left out: 0 schema errors in every part
+  (document, styles, numbering, settings, fontTable, webSettings, theme, headers,
+  footers, footnotes, endnotes, comments, app.xml, content types and relationships). The
+  .docx saved by the smoke run below: 0 errors too.
+- aw-spell ten_thousand_words_in_under_fifty_milliseconds, release build: pass.
+- axentra-word keystroke_latency (release; 55 pages with Heading 1 chapters, lists and
+  tables, 120 keystrokes): UI thread per keystroke at the start p50 0.74 ms, p95 0.84 ms,
+  max 0.96 ms; at the end p50 0.66 ms, p95 0.77 ms, max 0.85 ms; layout ready p95 1.65
+  and 1.44 ms (budget 16 ms): pass.
+- Not run on this build: the long fuzz, the layout/edit/pdf benchmarks, the exploratory
+  test, the paint timing test, the render QA PNG writer and the icon sheet.
+
+PACKAGING
+- python3 -m unittest discover -s packaging/linux: 38 passed, none skipped (run with
+  CARGO_TARGET_DIR at the final release build, so the dlopen scan read that program,
+  and with the session's XDG_CURRENT_DESKTOP and system XDG_CONFIG_DIRS /
+  XDG_DATA_DIRS for the file-type check). They cover DEBIAN/md5sums (every regular
+  payload file, no symlinks), Installed-Size counted as dpkg-gencontrol does (lstat,
+  so the /usr/bin link is not counted as the /opt program; whole KiB per file plus 1
+  per directory), a 0755 package root, the suite's "Maintainer: Axentra", every
+  program the app starts (app/src/programs.rs RUNTIME_PROGRAMS: fc-list, gsettings,
+  gdbus, lpstat, lp, xdg-open, zenity) provided by Depends or Recommends, every
+  library the program dlopens (libGL, libEGL, libwayland-client/-egl,
+  libxkbcommon(-x11), libX11(-xcb), libXcursor, libXi, libXrender, libdbus-1) in
+  Depends, checked against the strings of the release build and against dpkg -S, the
+  egui font licence texts byte-identical to epaint_default_fonts 0.36.2, every crate
+  in the program whose licence leaves only Apache-2.0 (cargo tree, offline) named in
+  THIRD-PARTY-NOTICES.txt, the packaged Command manifest's "New document" (--new)
+  tray item, the desktop entry's file types (.docx, .dotx, plain text) and
+  AppStream's (those plus .docm and .dotm), the file-type defaults (below), the
+  number of egui-winit changes THIRD-PARTY-NOTICES.txt states (four, matching the
+  AXENTRA PATCH markers), the refusal to build a version and revision the output
+  folder already holds (--replace overrides it for scratch folders), and an evenly
+  wrapped package description. Two of them build and verify a .deb around /bin/true.
+- File-type defaults (simulated; package.py runs the same check before it builds):
+  gio mime for .docx, .dotx, .docm, .dotm and text/plain with this computer's
+  desktop entries, with and without the new axentra-word.desktop, under the
+  session's XDG_CONFIG_DIRS and XDG_CURRENT_DESKTOP. Every default stays
+  (libreoffice-writer.desktop; org.gnome.TextEditor.desktop for text/plain) and
+  Axentra Word is listed for all five, the macro types through .docx and .dotx.
+- python3 packaging/linux/render_icons.py --check: PNGs match the SVG masters (icons
+  unchanged since 2026-10-21).
+- desktop-file-validate (desktop entry) and appstreamcli validate --no-net
+  (metainfo): pass, run by package.py; appstreamcli's one pedantic note (the
+  suite's AppStream ID contains upper-case letters) is kept on purpose.
+- Release package: cargo build --release --locked -p axentra-word on the final source,
+  then
+    python3 packaging/linux/package.py --output ../word-linux --revision 3 \
+        --binary <that release build>
+  (strip, stage, dpkg-deb --root-owner-group -Zxz). package.py checked the file-type
+  defaults, the layout, root/root ownership, the /usr/bin symlink, md5sums,
+  Installed-Size against the unpacked payload, that the packaged program is the
+  staged one, and apt-get -s install. Checked again by hand afterwards: sha256sum -c
+  SHA256SUMS.txt; dpkg-deb -I (Package axentra-word, Version 0.1.0-3, amd64,
+  Maintainer Axentra, md5sums present); dpkg-deb -c (every entry root/root, ./
+  drwxr-xr-x, usr/bin/axentra-word -> /opt/axentra/word/AxentraWord); md5sum -c of
+  DEBIAN/md5sums against the extracted payload; Installed-Size equal to the extracted
+  payload counted independently; the packaged README.md, CHANGELOG.md, VALIDATION.txt,
+  USER-GUIDE.md, LICENSE, THIRD-PARTY-NOTICES.txt and AXENTRA-PATCHES.md
+  byte-identical to the source copies; the packaged program byte-identical to the one
+  the smoke run below used; apt-get install -s --no-download
+  ./axentra-word_0.1.0-3_amd64.deb plans "Inst axentra-word [0.1.0-2] (0.1.0-3
+  local-deb [amd64])", an upgrade.
+- Revision: 0.1.0-2 (built 2026-10-22 03:09, program SHA-256 d383fd0c...) IS installed
+  on this machine (dpkg -s: install ok installed, Version 0.1.0-2; dpkg.log: upgraded
+  from 0.1.0-1 at 05:20), so this build is 0.1.0-3, built without --replace. The
+  0.1.0-2 package stays in word-linux unchanged (it is the installed one);
+  SHA256SUMS.txt lists only the current package, as for the other native suite apps.
+
+APPLICATION TESTS UNDER XVFB (X11)
+The final release program (the stripped build whose SHA-256 is above, extracted from a
+package built from the same binary as the release package), 2026-10-22 08:04-08:07:
+- --version prints "Axentra Word 0.1.0"; --help exits 0 (35 lines), also into a pipe
+  whose reader is gone; an unknown option exits 2 with a one-line message.
+- Startup: window class ("axentra-word", "axentra-word"), title "Document1 - Axentra
+  Word", _NET_WM_ICON set (256x256 first image); Ctrl+W on the unchanged new document
+  closes it (exit 0): pass.
+- Scripted document: "teh report" (AutoCorrect -> "The report") as Heading 1, a
+  paragraph with a footnote, a bulleted list, a 2x3 table, a page number in the footer,
+  saved as .docx, exported as PDF and saved as .txt: pass. LibreOffice converts the
+  .docx to one page with the same text, list, table and footnote; the .docx passes the
+  transitional schemas (core.xml left out, see above).
+- Opening that .docx and taking a window screenshot: pass.
+- Floating drawings: a synthetic .docx with a page-relative red rectangle (2 x 1 in at
+  3 in, 4 in; in front of the text, 1 pt black outline) and a blue circle behind the
+  text (1.5 in, right-aligned to the margin, 6 in from the top). In the window
+  screenshot, the --qa-render page (816x1056 px: red 290-478 x 386-478, blue 576-718 x
+  576-718) and the exported PDF rendered at 72 dpi (red 218-358 x 290-358, blue
+  432-538 x 432-538) both shapes are where Word puts them; LibreOffice's rendering of
+  the file Axentra Word saved puts them at the same pixels. After typing and Ctrl+S
+  both w:drawing elements are byte-identical: pass.
+- Printing with CUPS_SERVER set to a non-routable address: "The print system did not
+  answer..." and the whole run (start-up included) ended after 3.7 s: pass.
+- Real keys through X (xdotool) in an opened .docx: "Start", then Alt+A, Alt+W, Alt+H
+  and Alt+N chords (each followed by Esc, Esc), "Mid", a lone Alt then H then 1
+  (Bold), "Bold", Alt, H, 1 again, "End", then AltGr+Q and AltGr+E on a German layout
+  (setxkbmap on the private display only), Ctrl+S: the saved paragraph is "StartMid"
+  (not bold), "Bold" (bold), "End@€" (not bold) and Ctrl+S saved in place (title
+  "smoke - Axentra Word"): pass.
+- Session end: text typed with xdotool into a new window, then SIGTERM to that
+  window's process: it ends by the signal at once (0.06 s), leaving one AutoRecover
+  .docx and its sidecar (boot_id, pid, pid_start, saved_at, title, original_path) and
+  no socket in its runtime folder; the next normal start shows Document Recovery with
+  "Document1 [AutoRecovered]": pass.
+- Plain text, Ctrl+End, "X" typed and saved in place (QA script): a Windows-1252 file
+  with CRLF and LF lines, a form feed and no final line end; a UTF-8 file with an
+  invalid FF byte; a UTF-16LE file without a byte-order mark. In each the only change
+  in the file is the added X (FF kept, UTF-16LE kept without a BOM, line ends kept; in
+  the two files that end with a line end the X goes before it, because that line end
+  is the last paragraph's mark, as in Word): pass.
+- Test modes with standard output, standard error or both closed (>&-), and into a
+  pipe whose reader is gone: --screenshot exits 0 and writes its PNG: pass.
+- Every dialog (--dialog font, paragraph, pagesetup, inserttable, find, goto,
+  wordcount, zoom, symbol, hyperlink, save, language, options, about, shortcuts),
+  every Backstage page (home, new, open, info, saveas, print, export, account) and
+  every ribbon tab (home, insert, layout, references, review, view, help and the
+  contextual table-design, table-layout, header-footer, picture-format): 34 runs,
+  each drawn and exited 0.
+- Text files without a text extension: a 518-byte extensionless file whose é sits at
+  bytes 510-511 opens as text; the same with the é at bytes 511-512 shows "README isn't
+  a document Axentra Word can open." (known issue below).
+
+Round 6 (2026-10-22 03:10-07:50) fixed every High and Medium finding open in 0.1.0-2,
+most Low ones, and added the Word-fidelity work measured against Word for the web and a
+regression review of it. Each fix has regression tests; among them:
+- Text files: engine::files replace_all_and_a_deleted_line_keep_every_other_byte,
+  lines_that_differ_only_in_their_bytes_keep_their_own,
+  undo_after_a_save_brings_a_deleted_bytes_back, bytes_of_another_encoding_are_never_written,
+  a_copy_from_another_window_keeps_its_bytes, hidden_bytes_in_a_docx_from_elsewhere_are_never_saved,
+  a_wildcard_swap_writes_each_byte_at_its_own_character,
+  utf32_with_a_byte_order_mark_is_read_and_saved_as_utf32,
+  many_undecodable_bytes_on_one_line_open_quickly, random_edits_keep_every_byte_with_its_character
+  (property test); aw-edit tests/text_identity.rs; render::qa
+  text_files_are_read_the_way_the_window_reads_them.
+- Keyboard: app tab_never_reaches_the_caption_buttons_or_rests_where_nothing_shows,
+  tab_in_an_open_menu_goes_round_its_items_and_never_leaves_it,
+  backstage_tab_goes_round_its_own_items; dialogs
+  font_dialog_lists_are_one_tab_stop_and_enter_applies_what_it_shows,
+  dialog_access_keys_are_underlined_only_while_alt_is_held,
+  tabbing_into_find_what_selects_its_text; keymap
+  f10_shows_key_tips_like_a_lone_alt_and_never_types; ribbon
+  the_quick_access_toolbar_takes_number_key_tips, key_tips_pick_backstage_pages_and_actions,
+  narrow_ribbons_give_collapsed_groups_key_tips_and_hidden_controls_none,
+  a_drop_down_inside_a_collapsed_group_is_on_top_and_esc_goes_back_one_level,
+  galleries_and_the_table_grid_opened_by_key_tips_work_with_the_arrows_and_enter,
+  show_tabs_only_folds_away_after_a_key_tip_command_or_a_second_alt; commands
+  go_to_footnote_goes_to_the_number_typed.
+- Document Recovery: recovery a_busy_claim_keeps_the_entry_in_the_pane,
+  recovery_notes_are_short_enough_for_the_status_bar,
+  delete_in_a_stale_pane_follows_the_claims,
+  panes_drop_entries_opened_or_deleted_in_other_windows,
+  a_click_acts_on_the_entry_it_was_pressed_on_when_the_list_changes_under_it; paths
+  an_interrupted_save_is_found_through_a_hard_link_in_another_folder.
+- Printing and status bar: desktop
+  a_print_system_that_does_not_answer_is_reported_not_listed_as_empty,
+  programs_run_with_a_time_limit; canvas
+  the_status_page_follows_scrolling_when_the_caret_is_out_of_view.
+- Floating drawings: aw-model drawing presets, guides, arcs and colours;
+  aw-docx tests/drawings.rs (parsing, the yellow bar, byte-identical round trip);
+  aw-layout tests/drawings.rs (page-, margin-, column-, paragraph- and cell-relative
+  positions, behindDoc and z order, groups with chOff/chExt, crop, rotation, hidden
+  and absurd values); aw-pdf tests/drawings.rs (rendered with poppler);
+  app render shapes and tests (window renderer against the CPU renderer, pixel by
+  pixel); the regression review's aw-edit clipboard_find
+  pasted_drawings_draw_their_own_pictures, aw-model
+  many_guides_and_commands_stay_fast and render
+  absurd_fills_give_up_instead_of_stalling.
+- Pagination: aw-layout tests/word_pagination.rs (continued rows, inside borders at
+  page breaks, widow/orphan in cells, multiple line spacing, Symbol bullets, shadow
+  effect, bidi formatting characters, shared row borders drawn once and above the next
+  row's shading); aw-text
+  symbol_bullet_draws_with_the_calibri_substitute.
+- Spelling: aw-spell supplement casing_follows_hunspell,
+  entries_are_unique_single_words, english_knows_common_computing_words; app proofing
+  proof_text_skips_other_languages_and_all_caps.
+
+Earlier builds (round 5 and before, 2026-10-21 and 2026-10-22 until 03:05), not
+repeated on this one:
+- Round 5 review (four verification passes, private Xvfb displays, isolated profiles,
+  xdotool): Alt chords type nothing; lone Alt shows the tab KeyTips; no KeyTips after
+  Ctrl+Alt or Shift+Alt shortcuts released in any order, after Alt+click or after Alt
+  pressed in another window; AltGr on de and fr layouts types in the document and in
+  Find what. KeyTip sequences Alt,H,F,F, Alt,P,I,L, Alt,H,1 / 2, Alt,H,B, Alt,H,F,N,
+  Alt,H,P,G, Alt,H,F,C; JT/JL in a table and JH in a header. Replace All in a selection
+  and the remainder question (Yes, No, Esc, Alt+Y, Alt+N; table-cell selections). Find
+  and Replace Tab order and access keys. Document Recovery with two windows racing,
+  claims through moves, a lock held for 6 s, simulated reboots and PID reuse. The
+  logout inhibitor against a stand-in org.gnome.SessionManager on a private
+  dbus-daemon (Inhibit on the first edit, Uninhibit after Ctrl+S or undoing to clean,
+  the portal path; SIGHUP, SIGINT, a lost display and SIGTERM with a zenity Save As
+  open all wrote the unsaved document as a snapshot). Table styles of 0.1.0-1
+  documents. 33 edge-case text files round-tripped byte for byte.
+- Rounds 3 and 4: keypad dashes (Ctrl+KP_Subtract inserts U+2013; Ctrl+Minus zooms
+  out; Ctrl+Alt+KP_Subtract inserts nothing), typing with AutoCorrect, formatting,
+  styles, lists, tables, page numbers, header/footer mode, Navigation pane search and
+  thumbnails, personal templates, several files at once, spelling squiggles and the
+  right-click menu, the clipboard, Save with the file chooser (zenity fallback under
+  Xvfb), the unsaved-changes question, hard-linked documents, and a scripted document
+  saved as .docx and PDF and compared with LibreOffice's rendering.
+- DOCX round trips (rounds 2 and 3): five real files (a Word 365 sample, a 4-page resume
+  template, a 10-page SOP in compatibility mode 14, a 22-page landscape runbook and a
+  4-page walkthrough from Mac Word) opened, saved and converted with LibreOffice: page
+  counts identical before and after; text identical except that tables in the
+  compatibility-mode files moved a few points; every part kept except
+  word/stylesWithEffects.xml; pictures byte-identical. Axentra Word's own page count vs
+  LibreOffice then: 4/4, 4/4, 1/1, 21/22 and 11/10.
+- Functional QA (2026-10-22, before the floating-drawing and pagination work; details
+  in docs/QA-FINDINGS.md): typing, formatting, lists, tables, pictures, page setup,
+  Find and Replace, save/reopen, other documents, PDF, print without a printer,
+  spelling, clipboard, 55-page performance, AutoRecover after kill -9, and a 12-page
+  user document (opened, edited and saved only as a scratch copy) whose anchored
+  drawings and AlternateContent stayed byte-identical through Save As and an edit.
+  The fidelity work afterwards was measured against Word for the web on that document
+  (all 12 page starts match; text rows within 0.93 px RMS at 96 dpi over 479 rows).
+Covered by unit and integration tests only (no GUI run on this build): a lost display
+connection, a panic while the last copy is written, SIGHUP and SIGINT staying ignored
+under nohup; AutoRecover with property changes and reused process numbers; Document
+Recovery list behaviour; the Find and Replace dialog's Ctrl+F/H/G and seeding from the
+selection; Show Document Text; zero-byte .docx files; save error messages, a moved
+folder, stale temporary files and interrupted hard-link saves; the text-file byte
+identity through edits, Replace All, clipboard and recovery; KeyTips in File, the Quick
+Access Toolbar, F10 and narrow windows; Total Editing Time.
+
+KNOWN ISSUES (open findings of the reviews of this source, not fixed in this build;
+severity as the reviewers gave it, or as assessed here where none was given)
+Files
+- MEDIUM: a text file whose name does not end in .txt, .text, .md, .csv or .log
+  (README, LICENSE, notes.conf, data.json) is refused ("<name> isn't a document
+  Axentra Word can open.") when a multi-byte UTF-8 character straddles its 512th byte.
+  Repro: 511 bytes of "a", then "é tail\n", saved as README. Cause: open_kind in
+  app/src/engine/files.rs runs std::str::from_utf8 on the first 512 bytes, which fails
+  on the cut character (an Utf8Error with error_len() None should count as text).
+  Found by the round 6 data-safety review; reproduced here with the release program.
+- LOW: a UTF-8 file with many invalid sequences can be detected as Windows-1252 (its
+  valid accented letters then show as two characters each); its bytes are saved back
+  unchanged. Found by the round 6 differential fuzz.
+- LOW: Replace All with tens of thousands of matches on one line is slow: deleting the
+  U+FFFD of a 40,000-byte run of invalid bytes took 8.2 s in a release build (111 s
+  unoptimised), on the UI thread. Found by the round 6 build review; not re-measured
+  here.
+Editing (functional QA, docs/QA-FINDINGS.md E1-E5; to be checked against Word before
+changing)
+- LOW: applying a paragraph style (gallery or Ctrl+Alt+1) to a paragraph whose whole
+  text has direct character formatting keeps that formatting; Word removes direct
+  formatting that covers most of the paragraph.
+- LOW: Format Painter: a selection of a paragraph's whole text made with Shift+Home
+  (no paragraph mark) also copies the paragraph formatting.
+- LOW: `"quoted" -- word ` (a closing quote before a spaced double hyphen) is not
+  turned into a dash.
+- LOW: Merge Cells leaves the caret at the start of the merged cell and Insert Right
+  puts it in the new cell; Word selects them. The Table Layout Height box shows 0" for
+  rows with automatic height.
+- LOW: Change Case > UPPERCASE turns ß into "SS" (the text grows by a character); the
+  round 6 fuzz expected ß to stay. Word's result was not checked.
+Fidelity (Word-fidelity package notes)
+- LOW: a paragraph box with left and right borders and w:space="0" has its shading
+  drawn at the text edges; Word for the web draws it about 2.4 pt wider on each side.
+- LOW: Carlito's glyph shapes and kerning are not Calibri's: about one line in a
+  hundred breaks a word earlier or later than in Word (0.9 pt of slack).
+- Not built yet (see README): text wrapping around floating objects, the text inside
+  text boxes, picture effects (the soft drop shadow on floating pictures), picture
+  rotation and flips, VML-only shapes, selecting or moving floating objects, group
+  fills (a:grpFill counts as no fill).
+Keyboard
+- LOW: KeyTips are not built for the items of an open drop-down menu (the arrow keys
+  and Enter work there).
+- LOW: some KeyTip letters for less common commands differ from Word's.
+- Known since round 3: Ctrl+Alt+NumMinus (em dash) does nothing: the standard XKB
+  layout maps that chord to XF86_Prev_VMode, so no key event reaches the app.
+Fixed by this build (open in 0.1.0-2): every text-file finding (High: Replace All plus
+a deleted line; Medium: moved-and-edited lines; Low: hidden save notes, lines that
+differ only in their bytes, NUL-padded ASCII and UTF-32 read as UTF-16, the lone
+surrogate, --qa-render), Tab, Tab, Enter reaching Close (Medium), the Font dialog's Tab
+and Enter (Medium), KeyTips with "Show tabs only", in narrow windows, in galleries, in
+File, on the Quick Access Toolbar and with F10, dialogs' access-key underlines, tabbing
+into Find what, Go To Footnote/Endnote past the end, the four Document Recovery
+findings, the hard-link interrupted-save finding, Total Editing Time, the Search results
+over a modal question, the status text over Focus, the stale comments and
+forget_search_remainder, and the old test scratch in target/.
+
+NOT VALIDATED (say so in the release notes until each is done)
+- Installing 0.1.0-3 (only apt-get -s install was run); its menu entry, icon cache
+  and Axentra Command card after installation. 0.1.0-2 is installed on this machine,
+  but nothing was checked against that installation.
+- File-type defaults after a real installation (only simulated, see PACKAGING).
+- GNOME's own end-session dialog listing Axentra Word, and a real logout or
+  shutdown ending a window (the inhibitor was tested against a stand-in session
+  manager on a private bus; SIGTERM was sent by hand).
+- KeyTips and Alt handling with a real window manager (GNOME's Alt+Tab), and the
+  window that has a recovered document coming to the front when a second window
+  asks (no window manager ran under Xvfb). The round 6 KeyTip and Document Recovery
+  fixes were checked by tests only.
+- Interactive use on Wayland: IME (ibus) composition, clipboard between Wayland and
+  X11 apps, HTML clipboard into GNOME Text Editor and Firefox, file drag and drop.
+- The GNOME desktop portal file chooser on a real desktop (Xvfb used the zenity
+  fallback or the GTK portal backend).
+- Printing to a physical printer (no printer is configured on the build machine)
+  and the print portal dialog.
+- Fractional scaling and HiDPI rendering; multi-monitor behaviour.
+- Right-to-left and CJK text layout beyond automated shaping tests.
+- Memory use over long sessions; documents of several hundred pages were only
+  laid out in tests (a 273-page document stayed editable with background layout).
+- Fidelity against real Microsoft Word desktop: no Word installation was used. Word
+  for the web was the reference for one 12-page résumé (pagination, line positions,
+  floating drawings); LibreOffice for everything else. Floating objects from other
+  documents (wrapped text, charts, rotated pictures) were not compared.
+- Spelling with dictionaries other than en_US (only en_US is installed).
+- Accessibility with the Orca screen reader.
+- The schema check of docProps/core.xml (the Dublin Core schemas are not available
+  offline).

@@ -1,0 +1,12 @@
+[package]
+name = "aw-model"
+description = "Axentra Word document model: content, properties, styles, numbering and positions"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde = { workspace = true }
+unicode-segmentation = { workspace = true }

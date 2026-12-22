@@ -1,0 +1,395 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}
+body{width:1536px;height:1024px;font-family:"Segoe UI Variable Display","Segoe UI",sans-serif;background:#0F161E;color:#E6EEF2;overflow:hidden}
+.cap{font-size:12px;letter-spacing:.22em;color:#8FA3B4;text-transform:uppercase}
+.wm{font-weight:700;letter-spacing:-.02em} .wm em{font-style:normal;color:#00D1C6}
+.row{display:flex}
+.hero{height:430px}
+.primary{width:992px;background:linear-gradient(160deg,#FFFFFF,#EEF3F6);color:#141B24;padding:32px 36px;position:relative}
+.primary .cap{color:#5B6B7A}
+.lockup{display:flex;align-items:center;gap:30px;margin:26px 0 0 30px}
+.lockup .wm{font-size:92px;line-height:1} .lockup .wm em{color:#00B5A9}
+.tag{font-size:19px;letter-spacing:.32em;color:#4B5B6A;margin-top:18px;padding-left:6px}
+.values{position:absolute;bottom:30px;left:0;right:0;text-align:center;font-size:17px;letter-spacing:.3em;color:#4B5B6A}
+.appicon{flex:1;background:radial-gradient(circle at 50% 38%,#16303A 0,#0F161E 62%);padding:32px 36px;text-align:center}
+.appicon .cap{text-align:left}
+.appicon .wm{font-size:48px;margin-top:6px}
+.appicon .tag{color:#8FA3B4;font-size:14px;margin-top:10px;letter-spacing:.34em}
+.band{height:210px;border-top:1px solid #1E2A36;border-bottom:1px solid #1E2A36;padding:24px 36px;gap:34px}
+.band>div+div{border-left:1px solid #22303D;padding-left:34px}
+.szrow,.varrow,.swrow{display:flex;align-items:flex-end;gap:22px;margin-top:22px}
+.sz,.var,.sw{display:flex;flex-direction:column;align-items:center;gap:12px;font-size:13px;color:#B8C6D1}
+.szbox{height:96px;display:flex;align-items:flex-end}
+.sw i{width:54px;height:54px;border-radius:50%;display:block;border:1px solid #2C3A47} .sw b{font-weight:600;font-size:13px} .sw span{color:#8FA3B4;font-size:12px;margin-top:-8px}
+.bottom{height:320px}
+.panel{padding:22px 24px;border-right:1px solid #1E2A36}
+.splash{width:500px}
+.splashbox{margin-top:16px;height:250px;border-radius:12px;border:1px solid #22303D;background:radial-gradient(ellipse at 30% 0%,#123A40 0,#0B1218 60%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;position:relative;overflow:hidden}
+.splashbox:after{content:"";position:absolute;left:-10%;right:-10%;bottom:-96px;height:120px;border-top:2px solid rgba(0,209,198,.35);border-radius:50%}
+.splashbox .wm{font-size:34px} .splashbox .tag{font-size:11px;letter-spacing:.3em;color:#9FB0BE;margin:0}
+.bar{width:220px;height:6px;border-radius:3px;background:#22303D;margin-top:18px;overflow:hidden} .bar i{display:block;width:45%;height:100%;background:linear-gradient(90deg,#009E8E,#00D1C6)}
+.splashbox small{color:#B8C6D1;font-size:12px;margin-top:6px}
+.taskbar{width:340px;padding:0;display:flex;flex-direction:column}
+.taskbar .top{padding:22px 24px;background:#141D27;height:162px}
+.tb{display:flex;align-items:flex-end;gap:30px;margin-top:18px;font-size:12px;color:#B8C6D1} .tb div{display:flex;flex-direction:column;align-items:center;gap:10px}
+.tbsel{padding:6px;border-radius:8px;background:#22303D;box-shadow:inset 0 -2px 0 #00D1C6}
+.taskbar .msg{flex:1;background:#F4F7F9;color:#141B24;padding:30px 30px;border-left:4px solid #009E8E;margin:0}
+.msg h3{font-size:28px;font-weight:700;line-height:1.15} .msg p{color:#5B6B7A;margin-top:10px;font-size:15px}
+.inapp{flex:1;border-right:none}
+.win{margin-top:16px;height:250px;border-radius:10px;border:1px solid #2A3846;background:#1B232C;overflow:hidden}
+.title{height:38px;display:flex;align-items:center;gap:10px;padding:0 14px;font-size:13px;border-bottom:1px solid #2A3846} .title .ctl{margin-left:auto;color:#8FA3B4;letter-spacing:12px}
+.body{display:flex;height:212px} .rail{width:130px;border-right:1px solid #2A3846;padding:8px} .rail div{padding:8px 10px;border-radius:6px;font-size:13px;color:#B8C6D1} .rail .on{background:#22303D;color:#E6EEF2;box-shadow:inset 3px 0 0 #00D1C6}
+.rib{flex:1} .tabs{display:flex;gap:18px;padding:10px 16px;font-size:13px;color:#B8C6D1;border-bottom:1px solid #2A3846} .tabs .on{color:#00D1C6;box-shadow:0 6px 0 -4px #00D1C6}
+.cmds{display:flex;gap:26px;padding:18px 16px;font-size:12px;color:#B8C6D1} .cmds div{display:flex;flex-direction:column;align-items:center;gap:8px} .cmds svg{stroke:#C8D3DC}
+footer{height:64px;background:#F4F7F9;color:#141B24;display:flex;align-items:center;padding:0 36px;gap:30px} footer .wm{font-size:22px} footer .wm em{color:#141B24} footer .cap{color:#5B6B7A} footer .r{margin-left:auto}
+</style></head><body>
+<div class="row hero">
+  <div class="primary"><div class="cap">Primary logo<br>(horizontal)</div>
+    <div class="lockup"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="290" height="290">
+<defs>
+  <linearGradient id="u9_ml" x1="0" y1="1" x2="0.4" y2="0"><stop offset="0" stop-color="#1A2330"/><stop offset="1" stop-color="#3A4757"/></linearGradient>
+  <linearGradient id="u9_mr" x1="0.2" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#2CE6DB"/><stop offset="1" stop-color="#00A396"/></linearGradient>
+  <clipPath id="u9_mlc"><path d="M99.1 214.4 L155.1 68.4 A29 29 0 0 0 100.9 47.6 L44.9 193.6 A29 29 0 0 0 99.1 214.4 Z"/></clipPath>
+  <clipPath id="u9_mrc"><path d="M100.9 68.4 L156.9 214.4 A29 29 0 0 0 211.1 193.6 L155.1 47.6 A29 29 0 0 0 100.9 68.4 Z"/></clipPath>
+</defs>
+<path d="M99.1 214.4 L155.1 68.4 A29 29 0 0 0 100.9 47.6 L44.9 193.6 A29 29 0 0 0 99.1 214.4 Z" fill="url(#u9_ml)"/>
+<g clip-path="url(#u9_mlc)"><path d="M40 120 L150 40 L150 0 L40 0 Z" fill="#FFFFFF" opacity=".08"/></g>
+<path d="M100.9 68.4 L156.9 214.4 A29 29 0 0 0 211.1 193.6 L155.1 47.6 A29 29 0 0 0 100.9 68.4 Z" fill="url(#u9_mr)"/>
+<g clip-path="url(#u9_mrc)">
+  <path d="M90 20 L175 20 L150 128 Z" fill="#FFFFFF" opacity=".22"/>
+  <path d="M150 128 L240 104 L240 240 L170 240 Z" fill="#006F66" opacity=".28"/>
+  <path d="M150 128 L240 104 L240 120 Z" fill="#FFFFFF" opacity=".10"/>
+</g></svg>
+      <div><div class="wm">Axentra <em>PDF</em></div><div class="tag">OPEN · EDIT · CONVERT · DO MORE</div></div></div>
+    <div class="values">CLEAN · MODERN · CONFIDENT · SCALABLE</div></div>
+  <div class="appicon"><div class="cap">App icon<br>(256×256)</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<defs>
+  <linearGradient id="u10_dt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#243241"/><stop offset="1" stop-color="#121A23"/></linearGradient>
+  <filter id="u10_dg" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="10"/></filter>
+</defs>
+<rect x="8" y="8" width="240" height="240" rx="54" fill="url(#u10_dt)" stroke="#2E3D4D" stroke-width="2"/>
+<g filter="url(#u10_dg)" opacity=".55" transform="translate(128 134) scale(.74) translate(-128 -128)"><path d="M100.9 68.4 L156.9 214.4 A29 29 0 0 0 211.1 193.6 L155.1 47.6 A29 29 0 0 0 100.9 68.4 Z" fill="#00D1C6"/></g>
+<g transform="translate(128 134) scale(.78) translate(-128 -128)">
+<defs>
+  <linearGradient id="u10_dl" x1="0" y1="1" x2="0.4" y2="0"><stop offset="0" stop-color="#007F75"/><stop offset="1" stop-color="#00B8AD"/></linearGradient>
+  <linearGradient id="u10_dr" x1="0.2" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#3BF0E6"/><stop offset="1" stop-color="#00B5A9"/></linearGradient>
+  <clipPath id="u10_dlc"><path d="M99.1 214.4 L155.1 68.4 A29 29 0 0 0 100.9 47.6 L44.9 193.6 A29 29 0 0 0 99.1 214.4 Z"/></clipPath>
+  <clipPath id="u10_drc"><path d="M100.9 68.4 L156.9 214.4 A29 29 0 0 0 211.1 193.6 L155.1 47.6 A29 29 0 0 0 100.9 68.4 Z"/></clipPath>
+</defs>
+<path d="M99.1 214.4 L155.1 68.4 A29 29 0 0 0 100.9 47.6 L44.9 193.6 A29 29 0 0 0 99.1 214.4 Z" fill="url(#u10_dl)"/>
+<g clip-path="url(#u10_dlc)"><path d="M40 120 L150 40 L150 0 L40 0 Z" fill="#FFFFFF" opacity=".08"/></g>
+<path d="M100.9 68.4 L156.9 214.4 A29 29 0 0 0 211.1 193.6 L155.1 47.6 A29 29 0 0 0 100.9 68.4 Z" fill="url(#u10_dr)"/>
+<g clip-path="url(#u10_drc)">
+  <path d="M90 20 L175 20 L150 128 Z" fill="#FFFFFF" opacity=".22"/>
+  <path d="M150 128 L240 104 L240 240 L170 240 Z" fill="#007A70" opacity=".28"/>
+  <path d="M150 128 L240 104 L240 120 Z" fill="#FFFFFF" opacity=".10"/>
+</g></g></svg>
+    <div class="wm">Axentra <em>PDF</em></div><div class="tag">WORK SMARTER WITH PDF</div></div>
+</div>
+<div class="row band">
+  <div><div class="cap">Icon sizes (ICO)</div><div class="szrow"><div class="sz"><div class="szbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="96" height="96">
+<defs>
+  <linearGradient id="u0_dt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#243241"/><stop offset="1" stop-color="#121A23"/></linearGradient>
+  <filter id="u0_dg" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="10"/></filter>
+</defs>
+<rect x="8" y="8" width="240" height="240" rx="54" fill="url(#u0_dt)" stroke="#2E3D4D" stroke-width="2"/>
+<g filter="url(#u0_dg)" opacity=".55" transform="translate(128 134) scale(.74) translate(-128 -128)"><path d="M100.9 68.4 L156.9 214.4 A29 29 0 0 0 211.1 193.6 L155.1 47.6 A29 29 0 0 0 100.9 68.4 Z" fill="#00D1C6"/></g>
+<g transform="translate(128 134) scale(.78) translate(-128 -128)">
+<defs>
+  <linearGradient id="u0_dl" x1="0" y1="1" x2="0.4" y2="0"><stop offset="0" stop-color="#007F75"/><stop offset="1" stop-color="#00B8AD"/></linearGradient>
+  <linearGradient id="u0_dr" x1="0.2" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#3BF0E6"/><stop offset="1" stop-color="#00B5A9"/></linearGradient>
+  <clipPath id="u0_dlc"><path d="M99.1 214.4 L155.1 68.4 A29 29 0 0 0 100.9 47.6 L44.9 193.6 A29 29 0 0 0 99.1 214.4 Z"/></clipPath>
+  <clipPath id="u0_drc"><path d="M100.9 68.4 L156.9 214.4 A29 29 0 0 0 211.1 193.6 L155.1 47.6 A29 29 0 0 0 100.9 68.4 Z"/></clipPath>
+</defs>
+<path d="M99.1 214.4 L155.1 68.4 A29 29 0 0 0 100.9 47.6 L44.9 193.6 A29 29 0 0 0 99.1 214.4 Z" fill="url(#u0_dl)"/>
+<g clip-path="url(#u0_dlc)"><path d="M40 120 L150 40 L150 0 L40 0 Z" fill="#FFFFFF" opacity=".08"/></g>
+<path d="M100.9 68.4 L156.9 214.4 A29 29 0 0 0 211.1 193.6 L155.1 47.6 A29 29 0 0 0 100.9 68.4 Z" fill="url(#u0_dr)"/>
+<g clip-path="url(#u0_drc)">
+  <path d="M90 20 L175 20 L150 128 Z" fill="#FFFFFF" opacity=".22"/>
+  <path d="M150 128 L240 104 L240 240 L170 240 Z" fill="#007A70" opacity=".28"/>
+  <path d="M150 128 L240 104 L240 120 Z" fill="#FFFFFF" opacity=".10"/>
+</g></g></svg></div><span>96×96</span></div><div class="sz"><div class="szbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="64" height="64">
+<defs>
+  <linearGradient id="u1_dt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#243241"/><stop offset="1" stop-color="#121A23"/></linearGradient>
+  <filter id="u1_dg" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="10"/></filter>
+</defs>
+<rect x="8" y="8" width="240" height="240" rx="54" fill="url(#u1_dt)" stroke="#2E3D4D" stroke-width="2"/>
+<g filter="url(#u1_dg)" opacity=".55" transform="translate(128 134) scale(.74) translate(-128 -128)"><path d="M100.9 68.4 L156.9 214.4 A29 29 0 0 0 211.1 193.6 L155.1 47.6 A29 29 0 0 0 100.9 68.4 Z" fill="#00D1C6"/></g>
+<g transform="translate(128 134) scale(.78) translate(-128 -128)">
+<defs>
+  <linearGradient id="u1_dl" x1="0" y1="1" x2="0.4" y2="0"><stop offset="0" stop-color="#007F75"/><stop offset="1" stop-color="#00B8AD"/></linearGradient>
+  <linearGradient id="u1_dr" x1="0.2" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#3BF0E6"/><stop offset="1" stop-color="#00B5A9"/></linearGradient>
+  <clipPath id="u1_dlc"><path d="M99.1 214.4 L155.1 68.4 A29 29 0 0 0 100.9 47.6 L44.9 193.6 A29 29 0 0 0 99.1 214.4 Z"/></clipPath>
+  <clipPath id="u1_drc"><path d="M100.9 68.4 L156.9 214.4 A29 29 0 0 0 211.1 193.6 L155.1 47.6 A29 29 0 0 0 100.9 68.4 Z"/></clipPath>
+</defs>
+<path d="M99.1 214.4 L155.1 68.4 A29 29 0 0 0 100.9 47.6 L44.9 193.6 A29 29 0 0 0 99.1 214.4 Z" fill="url(#u1_dl)"/>
+<g clip-path="url(#u1_dlc)"><path d="M40 120 L150 40 L150 0 L40 0 Z" fill="#FFFFFF" opacity=".08"/></g>
+<path d="M100.9 68.4 L156.9 214.4 A29 29 0 0 0 211.1 193.6 L155.1 47.6 A29 29 0 0 0 100.9 68.4 Z" fill="url(#u1_dr)"/>
+<g clip-path="url(#u1_drc)">
+  <path d="M90 20 L175 20 L150 128 Z" fill="#FFFFFF" opacity=".22"/>
+  <path d="M150 128 L240 104 L240 240 L170 240 Z" fill="#007A70" opacity=".28"/>
+  <path d="M150 128 L240 104 L240 120 Z" fill="#FFFFFF" opacity=".10"/>
+</g></g></svg></div><span>64×64</span></div><div class="sz"><div class="szbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="48" height="48">
+<defs>
+  <linearGradient id="u2_dt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#243241"/><stop offset="1" stop-color="#121A23"/></linearGradient>
+  <filter id="u2_dg" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="10"/></filter>
+</defs>
+<rect x="8" y="8" width="240" height="240" rx="54" fill="url(#u2_dt)" stroke="#2E3D4D" stroke-width="2"/>
+<g filter="url(#u2_dg)" opacity=".55" transform="translate(128 134) scale(.74) translate(-128 -128)"><path d="M100.9 68.4 L156.9 214.4 A29 29 0 0 0 211.1 193.6 L155.1 47.6 A29 29 0 0 0 100.9 68.4 Z" fill="#00D1C6"/></g>
+<g transform="translate(128 134) scale(.78) translate(-128 -128)">
+<defs>
+  <linearGradient id="u2_dl" x1="0" y1="1" x2="0.4" y2="0"><stop offset="0" stop-color="#007F75"/><stop offset="1" stop-color="#00B8AD"/></linearGradient>
+  <linearGradient id="u2_dr" x1="0.2" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#3BF0E6"/><stop offset="1" stop-color="#00B5A9"/></linearGradient>
+  <clipPath id="u2_dlc"><path d="M99.1 214.4 L155.1 68.4 A29 29 0 0 0 100.9 47.6 L44.9 193.6 A29 29 0 0 0 99.1 214.4 Z"/></clipPath>
+  <clipPath id="u2_drc"><path d="M100.9 68.4 L156.9 214.4 A29 29 0 0 0 211.1 193.6 L155.1 47.6 A29 29 0 0 0 100.9 68.4 Z"/></clipPath>
+</defs>
+<path d="M99.1 214.4 L155.1 68.4 A29 29 0 0 0 100.9 47.6 L44.9 193.6 A29 29 0 0 0 99.1 214.4 Z" fill="url(#u2_dl)"/>
+<g clip-path="url(#u2_dlc)"><path d="M40 120 L150 40 L150 0 L40 0 Z" fill="#FFFFFF" opacity=".08"/></g>
+<path d="M100.9 68.4 L156.9 214.4 A29 29 0 0 0 211.1 193.6 L155.1 47.6 A29 29 0 0 0 100.9 68.4 Z" fill="url(#u2_dr)"/>
+<g clip-path="url(#u2_drc)">
+  <path d="M90 20 L175 20 L150 128 Z" fill="#FFFFFF" opacity=".22"/>
+  <path d="M150 128 L240 104 L240 240 L170 240 Z" fill="#007A70" opacity=".28"/>
+  <path d="M150 128 L240 104 L240 120 Z" fill="#FFFFFF" opacity=".10"/>
+</g></g></svg></div><span>48×48</span></div><div class="sz"><div class="szbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="32" height="32">
+<defs>
+  <linearGradient id="u3_dt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#243241"/><stop offset="1" stop-color="#121A23"/></linearGradient>
+  <filter id="u3_dg" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="10"/></filter>
+</defs>
+<rect x="8" y="8" width="240" height="240" rx="54" fill="url(#u3_dt)" stroke="#2E3D4D" stroke-width="2"/>
+<g filter="url(#u3_dg)" opacity=".55" transform="translate(128 134) scale(.74) translate(-128 -128)"><path d="M100.9 68.4 L156.9 214.4 A29 29 0 0 0 211.1 193.6 L155.1 47.6 A29 29 0 0 0 100.9 68.4 Z" fill="#00D1C6"/></g>
+<g transform="translate(128 134) scale(.78) translate(-128 -128)">
+<defs>
+  <linearGradient id="u3_dl" x1="0" y1="1" x2="0.4" y2="0"><stop offset="0" stop-color="#007F75"/><stop offset="1" stop-color="#00B8AD"/></linearGradient>
+  <linearGradient id="u3_dr" x1="0.2" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#3BF0E6"/><stop offset="1" stop-color="#00B5A9"/></linearGradient>
+  <clipPath id="u3_dlc"><path d="M99.1 214.4 L155.1 68.4 A29 29 0 0 0 100.9 47.6 L44.9 193.6 A29 29 0 0 0 99.1 214.4 Z"/></clipPath>
+  <clipPath id="u3_drc"><path d="M100.9 68.4 L156.9 214.4 A29 29 0 0 0 211.1 193.6 L155.1 47.6 A29 29 0 0 0 100.9 68.4 Z"/></clipPath>
+</defs>
+<path d="M99.1 214.4 L155.1 68.4 A29 29 0 0 0 100.9 47.6 L44.9 193.6 A29 29 0 0 0 99.1 214.4 Z" fill="url(#u3_dl)"/>
+<g clip-path="url(#u3_dlc)"><path d="M40 120 L150 40 L150 0 L40 0 Z" fill="#FFFFFF" opacity=".08"/></g>
+<path d="M100.9 68.4 L156.9 214.4 A29 29 0 0 0 211.1 193.6 L155.1 47.6 A29 29 0 0 0 100.9 68.4 Z" fill="url(#u3_dr)"/>
+<g clip-path="url(#u3_drc)">
+  <path d="M90 20 L175 20 L150 128 Z" fill="#FFFFFF" opacity=".22"/>
+  <path d="M150 128 L240 104 L240 240 L170 240 Z" fill="#007A70" opacity=".28"/>
+  <path d="M150 128 L240 104 L240 120 Z" fill="#FFFFFF" opacity=".10"/>
+</g></g></svg></div><span>32×32</span></div><div class="sz"><div class="szbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="24" height="24">
+<defs>
+  <linearGradient id="u4_dt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#243241"/><stop offset="1" stop-color="#121A23"/></linearGradient>
+  <filter id="u4_dg" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="10"/></filter>
+</defs>
+<rect x="8" y="8" width="240" height="240" rx="54" fill="url(#u4_dt)" stroke="#2E3D4D" stroke-width="2"/>
+<g filter="url(#u4_dg)" opacity=".55" transform="translate(128 134) scale(.74) translate(-128 -128)"><path d="M100.9 68.4 L156.9 214.4 A29 29 0 0 0 211.1 193.6 L155.1 47.6 A29 29 0 0 0 100.9 68.4 Z" fill="#00D1C6"/></g>
+<g transform="translate(128 134) scale(.78) translate(-128 -128)">
+<defs>
+  <linearGradient id="u4_dl" x1="0" y1="1" x2="0.4" y2="0"><stop offset="0" stop-color="#007F75"/><stop offset="1" stop-color="#00B8AD"/></linearGradient>
+  <linearGradient id="u4_dr" x1="0.2" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#3BF0E6"/><stop offset="1" stop-color="#00B5A9"/></linearGradient>
+  <clipPath id="u4_dlc"><path d="M99.1 214.4 L155.1 68.4 A29 29 0 0 0 100.9 47.6 L44.9 193.6 A29 29 0 0 0 99.1 214.4 Z"/></clipPath>
+  <clipPath id="u4_drc"><path d="M100.9 68.4 L156.9 214.4 A29 29 0 0 0 211.1 193.6 L155.1 47.6 A29 29 0 0 0 100.9 68.4 Z"/></clipPath>
+</defs>
+<path d="M99.1 214.4 L155.1 68.4 A29 29 0 0 0 100.9 47.6 L44.9 193.6 A29 29 0 0 0 99.1 214.4 Z" fill="url(#u4_dl)"/>
+<g clip-path="url(#u4_dlc)"><path d="M40 120 L150 40 L150 0 L40 0 Z" fill="#FFFFFF" opacity=".08"/></g>
+<path d="M100.9 68.4 L156.9 214.4 A29 29 0 0 0 211.1 193.6 L155.1 47.6 A29 29 0 0 0 100.9 68.4 Z" fill="url(#u4_dr)"/>
+<g clip-path="url(#u4_drc)">
+  <path d="M90 20 L175 20 L150 128 Z" fill="#FFFFFF" opacity=".22"/>
+  <path d="M150 128 L240 104 L240 240 L170 240 Z" fill="#007A70" opacity=".28"/>
+  <path d="M150 128 L240 104 L240 120 Z" fill="#FFFFFF" opacity=".10"/>
+</g></g></svg></div><span>24×24</span></div><div class="sz"><div class="szbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="16" height="16">
+<defs>
+  <linearGradient id="u5_dt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#243241"/><stop offset="1" stop-color="#121A23"/></linearGradient>
+  <filter id="u5_dg" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="10"/></filter>
+</defs>
+<rect x="8" y="8" width="240" height="240" rx="54" fill="url(#u5_dt)" stroke="#2E3D4D" stroke-width="2"/>
+<g filter="url(#u5_dg)" opacity=".55" transform="translate(128 134) scale(.74) translate(-128 -128)"><path d="M100.9 68.4 L156.9 214.4 A29 29 0 0 0 211.1 193.6 L155.1 47.6 A29 29 0 0 0 100.9 68.4 Z" fill="#00D1C6"/></g>
+<g transform="translate(128 134) scale(.78) translate(-128 -128)">
+<defs>
+  <linearGradient id="u5_dl" x1="0" y1="1" x2="0.4" y2="0"><stop offset="0" stop-color="#007F75"/><stop offset="1" stop-color="#00B8AD"/></linearGradient>
+  <linearGradient id="u5_dr" x1="0.2" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#3BF0E6"/><stop offset="1" stop-color="#00B5A9"/></linearGradient>
+  <clipPath id="u5_dlc"><path d="M99.1 214.4 L155.1 68.4 A29 29 0 0 0 100.9 47.6 L44.9 193.6 A29 29 0 0 0 99.1 214.4 Z"/></clipPath>
+  <clipPath id="u5_drc"><path d="M100.9 68.4 L156.9 214.4 A29 29 0 0 0 211.1 193.6 L155.1 47.6 A29 29 0 0 0 100.9 68.4 Z"/></clipPath>
+</defs>
+<path d="M99.1 214.4 L155.1 68.4 A29 29 0 0 0 100.9 47.6 L44.9 193.6 A29 29 0 0 0 99.1 214.4 Z" fill="url(#u5_dl)"/>
+<g clip-path="url(#u5_dlc)"><path d="M40 120 L150 40 L150 0 L40 0 Z" fill="#FFFFFF" opacity=".08"/></g>
+<path d="M100.9 68.4 L156.9 214.4 A29 29 0 0 0 211.1 193.6 L155.1 47.6 A29 29 0 0 0 100.9 68.4 Z" fill="url(#u5_dr)"/>
+<g clip-path="url(#u5_drc)">
+  <path d="M90 20 L175 20 L150 128 Z" fill="#FFFFFF" opacity=".22"/>
+  <path d="M150 128 L240 104 L240 240 L170 240 Z" fill="#007A70" opacity=".28"/>
+  <path d="M150 128 L240 104 L240 120 Z" fill="#FFFFFF" opacity=".10"/>
+</g></g></svg></div><span>16×16</span></div></div></div>
+  <div><div class="cap">Variations</div><div class="varrow"><div class="var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="84" height="84">
+<defs>
+  <linearGradient id="u6_dt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#243241"/><stop offset="1" stop-color="#121A23"/></linearGradient>
+  <filter id="u6_dg" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="10"/></filter>
+</defs>
+<rect x="8" y="8" width="240" height="240" rx="54" fill="url(#u6_dt)" stroke="#2E3D4D" stroke-width="2"/>
+<g filter="url(#u6_dg)" opacity=".55" transform="translate(128 134) scale(.74) translate(-128 -128)"><path d="M100.9 68.4 L156.9 214.4 A29 29 0 0 0 211.1 193.6 L155.1 47.6 A29 29 0 0 0 100.9 68.4 Z" fill="#00D1C6"/></g>
+<g transform="translate(128 134) scale(.78) translate(-128 -128)">
+<defs>
+  <linearGradient id="u6_dl" x1="0" y1="1" x2="0.4" y2="0"><stop offset="0" stop-color="#007F75"/><stop offset="1" stop-color="#00B8AD"/></linearGradient>
+  <linearGradient id="u6_dr" x1="0.2" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#3BF0E6"/><stop offset="1" stop-color="#00B5A9"/></linearGradient>
+  <clipPath id="u6_dlc"><path d="M99.1 214.4 L155.1 68.4 A29 29 0 0 0 100.9 47.6 L44.9 193.6 A29 29 0 0 0 99.1 214.4 Z"/></clipPath>
+  <clipPath id="u6_drc"><path d="M100.9 68.4 L156.9 214.4 A29 29 0 0 0 211.1 193.6 L155.1 47.6 A29 29 0 0 0 100.9 68.4 Z"/></clipPath>
+</defs>
+<path d="M99.1 214.4 L155.1 68.4 A29 29 0 0 0 100.9 47.6 L44.9 193.6 A29 29 0 0 0 99.1 214.4 Z" fill="url(#u6_dl)"/>
+<g clip-path="url(#u6_dlc)"><path d="M40 120 L150 40 L150 0 L40 0 Z" fill="#FFFFFF" opacity=".08"/></g>
+<path d="M100.9 68.4 L156.9 214.4 A29 29 0 0 0 211.1 193.6 L155.1 47.6 A29 29 0 0 0 100.9 68.4 Z" fill="url(#u6_dr)"/>
+<g clip-path="url(#u6_drc)">
+  <path d="M90 20 L175 20 L150 128 Z" fill="#FFFFFF" opacity=".22"/>
+  <path d="M150 128 L240 104 L240 240 L170 240 Z" fill="#007A70" opacity=".28"/>
+  <path d="M150 128 L240 104 L240 120 Z" fill="#FFFFFF" opacity=".10"/>
+</g></g></svg><span>DARK</span></div><div class="var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="84" height="84">
+<defs>
+  <linearGradient id="u7_lt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EEF3F6"/></linearGradient>
+  
+</defs>
+<rect x="8" y="8" width="240" height="240" rx="54" fill="url(#u7_lt)" stroke="#D9E2E8" stroke-width="2"/>
+
+<g transform="translate(128 134) scale(.78) translate(-128 -128)">
+<defs>
+  <linearGradient id="u7_ll" x1="0" y1="1" x2="0.4" y2="0"><stop offset="0" stop-color="#1A2330"/><stop offset="1" stop-color="#3A4757"/></linearGradient>
+  <linearGradient id="u7_lr" x1="0.2" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#2CE6DB"/><stop offset="1" stop-color="#00A396"/></linearGradient>
+  <clipPath id="u7_llc"><path d="M99.1 214.4 L155.1 68.4 A29 29 0 0 0 100.9 47.6 L44.9 193.6 A29 29 0 0 0 99.1 214.4 Z"/></clipPath>
+  <clipPath id="u7_lrc"><path d="M100.9 68.4 L156.9 214.4 A29 29 0 0 0 211.1 193.6 L155.1 47.6 A29 29 0 0 0 100.9 68.4 Z"/></clipPath>
+</defs>
+<path d="M99.1 214.4 L155.1 68.4 A29 29 0 0 0 100.9 47.6 L44.9 193.6 A29 29 0 0 0 99.1 214.4 Z" fill="url(#u7_ll)"/>
+<g clip-path="url(#u7_llc)"><path d="M40 120 L150 40 L150 0 L40 0 Z" fill="#FFFFFF" opacity=".08"/></g>
+<path d="M100.9 68.4 L156.9 214.4 A29 29 0 0 0 211.1 193.6 L155.1 47.6 A29 29 0 0 0 100.9 68.4 Z" fill="url(#u7_lr)"/>
+<g clip-path="url(#u7_lrc)">
+  <path d="M90 20 L175 20 L150 128 Z" fill="#FFFFFF" opacity=".22"/>
+  <path d="M150 128 L240 104 L240 240 L170 240 Z" fill="#006F66" opacity=".28"/>
+  <path d="M150 128 L240 104 L240 120 Z" fill="#FFFFFF" opacity=".10"/>
+</g></g></svg><span>LIGHT</span></div><div class="var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="84" height="84">
+<defs>
+  <linearGradient id="u8_nt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A2F36"/><stop offset="1" stop-color="#15181C"/></linearGradient>
+  
+</defs>
+<rect x="8" y="8" width="240" height="240" rx="54" fill="url(#u8_nt)" stroke="#353B43" stroke-width="2"/>
+
+<g transform="translate(128 134) scale(.78) translate(-128 -128)">
+<defs>
+  <linearGradient id="u8_nl" x1="0" y1="1" x2="0.4" y2="0"><stop offset="0" stop-color="#4B5361"/><stop offset="1" stop-color="#8B939E"/></linearGradient>
+  <linearGradient id="u8_nr" x1="0.2" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#E5E7EB"/><stop offset="1" stop-color="#9CA3AF"/></linearGradient>
+  <clipPath id="u8_nlc"><path d="M99.1 214.4 L155.1 68.4 A29 29 0 0 0 100.9 47.6 L44.9 193.6 A29 29 0 0 0 99.1 214.4 Z"/></clipPath>
+  <clipPath id="u8_nrc"><path d="M100.9 68.4 L156.9 214.4 A29 29 0 0 0 211.1 193.6 L155.1 47.6 A29 29 0 0 0 100.9 68.4 Z"/></clipPath>
+</defs>
+<path d="M99.1 214.4 L155.1 68.4 A29 29 0 0 0 100.9 47.6 L44.9 193.6 A29 29 0 0 0 99.1 214.4 Z" fill="url(#u8_nl)"/>
+<g clip-path="url(#u8_nlc)"><path d="M40 120 L150 40 L150 0 L40 0 Z" fill="#FFFFFF" opacity=".08"/></g>
+<path d="M100.9 68.4 L156.9 214.4 A29 29 0 0 0 211.1 193.6 L155.1 47.6 A29 29 0 0 0 100.9 68.4 Z" fill="url(#u8_nr)"/>
+<g clip-path="url(#u8_nrc)">
+  <path d="M90 20 L175 20 L150 128 Z" fill="#FFFFFF" opacity=".22"/>
+  <path d="M150 128 L240 104 L240 240 L170 240 Z" fill="#6B7280" opacity=".28"/>
+  <path d="M150 128 L240 104 L240 120 Z" fill="#FFFFFF" opacity=".10"/>
+</g></g></svg><span>MONOCHROME</span></div></div></div>
+  <div><div class="cap">Colour palette</div><div class="swrow"><div class="sw"><i style="background:#00D1C6"></i><b>#00D1C6</b><span>Primary</span></div><div class="sw"><i style="background:#009E8E"></i><b>#009E8E</b><span>Accent</span></div><div class="sw"><i style="background:#1F2A37"></i><b>#1F2A37</b><span>Dark</span></div><div class="sw"><i style="background:#E6EEF2"></i><b>#E6EEF2</b><span>Light</span></div></div></div>
+</div>
+<div class="row bottom">
+  <div class="panel splash"><div class="cap">Splash screen</div><div class="splashbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="120" height="120">
+<defs>
+  <linearGradient id="u11_dt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#243241"/><stop offset="1" stop-color="#121A23"/></linearGradient>
+  <filter id="u11_dg" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="10"/></filter>
+</defs>
+<rect opacity="0" x="8" y="8" width="240" height="240" rx="54" fill="url(#u11_dt)" stroke="#2E3D4D" stroke-width="2"/>
+<g filter="url(#u11_dg)" opacity=".55" transform="translate(128 134) scale(.74) translate(-128 -128)"><path d="M100.9 68.4 L156.9 214.4 A29 29 0 0 0 211.1 193.6 L155.1 47.6 A29 29 0 0 0 100.9 68.4 Z" fill="#00D1C6"/></g>
+<g transform="translate(128 134) scale(.78) translate(-128 -128)">
+<defs>
+  <linearGradient id="u11_dl" x1="0" y1="1" x2="0.4" y2="0"><stop offset="0" stop-color="#007F75"/><stop offset="1" stop-color="#00B8AD"/></linearGradient>
+  <linearGradient id="u11_dr" x1="0.2" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#3BF0E6"/><stop offset="1" stop-color="#00B5A9"/></linearGradient>
+  <clipPath id="u11_dlc"><path d="M99.1 214.4 L155.1 68.4 A29 29 0 0 0 100.9 47.6 L44.9 193.6 A29 29 0 0 0 99.1 214.4 Z"/></clipPath>
+  <clipPath id="u11_drc"><path d="M100.9 68.4 L156.9 214.4 A29 29 0 0 0 211.1 193.6 L155.1 47.6 A29 29 0 0 0 100.9 68.4 Z"/></clipPath>
+</defs>
+<path d="M99.1 214.4 L155.1 68.4 A29 29 0 0 0 100.9 47.6 L44.9 193.6 A29 29 0 0 0 99.1 214.4 Z" fill="url(#u11_dl)"/>
+<g clip-path="url(#u11_dlc)"><path d="M40 120 L150 40 L150 0 L40 0 Z" fill="#FFFFFF" opacity=".08"/></g>
+<path d="M100.9 68.4 L156.9 214.4 A29 29 0 0 0 211.1 193.6 L155.1 47.6 A29 29 0 0 0 100.9 68.4 Z" fill="url(#u11_dr)"/>
+<g clip-path="url(#u11_drc)">
+  <path d="M90 20 L175 20 L150 128 Z" fill="#FFFFFF" opacity=".22"/>
+  <path d="M150 128 L240 104 L240 240 L170 240 Z" fill="#007A70" opacity=".28"/>
+  <path d="M150 128 L240 104 L240 120 Z" fill="#FFFFFF" opacity=".10"/>
+</g></g></svg>
+    <div class="wm">Axentra <em>PDF</em></div><div class="tag">OPEN · EDIT · CONVERT · DO MORE</div><div class="bar"><i></i></div><small>Loading your workspace…</small></div></div>
+  <div class="panel taskbar"><div class="top"><div class="cap">Taskbar / dock</div><div class="tb">
+    <div><span class="tbsel"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="56" height="56">
+<defs>
+  <linearGradient id="u12_dt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#243241"/><stop offset="1" stop-color="#121A23"/></linearGradient>
+  <filter id="u12_dg" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="10"/></filter>
+</defs>
+<rect x="8" y="8" width="240" height="240" rx="54" fill="url(#u12_dt)" stroke="#2E3D4D" stroke-width="2"/>
+<g filter="url(#u12_dg)" opacity=".55" transform="translate(128 134) scale(.74) translate(-128 -128)"><path d="M100.9 68.4 L156.9 214.4 A29 29 0 0 0 211.1 193.6 L155.1 47.6 A29 29 0 0 0 100.9 68.4 Z" fill="#00D1C6"/></g>
+<g transform="translate(128 134) scale(.78) translate(-128 -128)">
+<defs>
+  <linearGradient id="u12_dl" x1="0" y1="1" x2="0.4" y2="0"><stop offset="0" stop-color="#007F75"/><stop offset="1" stop-color="#00B8AD"/></linearGradient>
+  <linearGradient id="u12_dr" x1="0.2" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#3BF0E6"/><stop offset="1" stop-color="#00B5A9"/></linearGradient>
+  <clipPath id="u12_dlc"><path d="M99.1 214.4 L155.1 68.4 A29 29 0 0 0 100.9 47.6 L44.9 193.6 A29 29 0 0 0 99.1 214.4 Z"/></clipPath>
+  <clipPath id="u12_drc"><path d="M100.9 68.4 L156.9 214.4 A29 29 0 0 0 211.1 193.6 L155.1 47.6 A29 29 0 0 0 100.9 68.4 Z"/></clipPath>
+</defs>
+<path d="M99.1 214.4 L155.1 68.4 A29 29 0 0 0 100.9 47.6 L44.9 193.6 A29 29 0 0 0 99.1 214.4 Z" fill="url(#u12_dl)"/>
+<g clip-path="url(#u12_dlc)"><path d="M40 120 L150 40 L150 0 L40 0 Z" fill="#FFFFFF" opacity=".08"/></g>
+<path d="M100.9 68.4 L156.9 214.4 A29 29 0 0 0 211.1 193.6 L155.1 47.6 A29 29 0 0 0 100.9 68.4 Z" fill="url(#u12_dr)"/>
+<g clip-path="url(#u12_drc)">
+  <path d="M90 20 L175 20 L150 128 Z" fill="#FFFFFF" opacity=".22"/>
+  <path d="M150 128 L240 104 L240 240 L170 240 Z" fill="#007A70" opacity=".28"/>
+  <path d="M150 128 L240 104 L240 120 Z" fill="#FFFFFF" opacity=".10"/>
+</g></g></svg></span>Windows taskbar</div>
+    <div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="40" height="40">
+<defs>
+  <linearGradient id="u13_dt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#243241"/><stop offset="1" stop-color="#121A23"/></linearGradient>
+  <filter id="u13_dg" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="10"/></filter>
+</defs>
+<rect x="8" y="8" width="240" height="240" rx="54" fill="url(#u13_dt)" stroke="#2E3D4D" stroke-width="2"/>
+<g filter="url(#u13_dg)" opacity=".55" transform="translate(128 134) scale(.74) translate(-128 -128)"><path d="M100.9 68.4 L156.9 214.4 A29 29 0 0 0 211.1 193.6 L155.1 47.6 A29 29 0 0 0 100.9 68.4 Z" fill="#00D1C6"/></g>
+<g transform="translate(128 134) scale(.78) translate(-128 -128)">
+<defs>
+  <linearGradient id="u13_dl" x1="0" y1="1" x2="0.4" y2="0"><stop offset="0" stop-color="#007F75"/><stop offset="1" stop-color="#00B8AD"/></linearGradient>
+  <linearGradient id="u13_dr" x1="0.2" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#3BF0E6"/><stop offset="1" stop-color="#00B5A9"/></linearGradient>
+  <clipPath id="u13_dlc"><path d="M99.1 214.4 L155.1 68.4 A29 29 0 0 0 100.9 47.6 L44.9 193.6 A29 29 0 0 0 99.1 214.4 Z"/></clipPath>
+  <clipPath id="u13_drc"><path d="M100.9 68.4 L156.9 214.4 A29 29 0 0 0 211.1 193.6 L155.1 47.6 A29 29 0 0 0 100.9 68.4 Z"/></clipPath>
+</defs>
+<path d="M99.1 214.4 L155.1 68.4 A29 29 0 0 0 100.9 47.6 L44.9 193.6 A29 29 0 0 0 99.1 214.4 Z" fill="url(#u13_dl)"/>
+<g clip-path="url(#u13_dlc)"><path d="M40 120 L150 40 L150 0 L40 0 Z" fill="#FFFFFF" opacity=".08"/></g>
+<path d="M100.9 68.4 L156.9 214.4 A29 29 0 0 0 211.1 193.6 L155.1 47.6 A29 29 0 0 0 100.9 68.4 Z" fill="url(#u13_dr)"/>
+<g clip-path="url(#u13_drc)">
+  <path d="M90 20 L175 20 L150 128 Z" fill="#FFFFFF" opacity=".22"/>
+  <path d="M150 128 L240 104 L240 240 L170 240 Z" fill="#007A70" opacity=".28"/>
+  <path d="M150 128 L240 104 L240 120 Z" fill="#FFFFFF" opacity=".10"/>
+</g></g></svg>Pinned</div><div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="24" height="24">
+<defs>
+  <linearGradient id="u14_dt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#243241"/><stop offset="1" stop-color="#121A23"/></linearGradient>
+  <filter id="u14_dg" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="10"/></filter>
+</defs>
+<rect x="8" y="8" width="240" height="240" rx="54" fill="url(#u14_dt)" stroke="#2E3D4D" stroke-width="2"/>
+<g filter="url(#u14_dg)" opacity=".55" transform="translate(128 134) scale(.74) translate(-128 -128)"><path d="M100.9 68.4 L156.9 214.4 A29 29 0 0 0 211.1 193.6 L155.1 47.6 A29 29 0 0 0 100.9 68.4 Z" fill="#00D1C6"/></g>
+<g transform="translate(128 134) scale(.78) translate(-128 -128)">
+<defs>
+  <linearGradient id="u14_dl" x1="0" y1="1" x2="0.4" y2="0"><stop offset="0" stop-color="#007F75"/><stop offset="1" stop-color="#00B8AD"/></linearGradient>
+  <linearGradient id="u14_dr" x1="0.2" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#3BF0E6"/><stop offset="1" stop-color="#00B5A9"/></linearGradient>
+  <clipPath id="u14_dlc"><path d="M99.1 214.4 L155.1 68.4 A29 29 0 0 0 100.9 47.6 L44.9 193.6 A29 29 0 0 0 99.1 214.4 Z"/></clipPath>
+  <clipPath id="u14_drc"><path d="M100.9 68.4 L156.9 214.4 A29 29 0 0 0 211.1 193.6 L155.1 47.6 A29 29 0 0 0 100.9 68.4 Z"/></clipPath>
+</defs>
+<path d="M99.1 214.4 L155.1 68.4 A29 29 0 0 0 100.9 47.6 L44.9 193.6 A29 29 0 0 0 99.1 214.4 Z" fill="url(#u14_dl)"/>
+<g clip-path="url(#u14_dlc)"><path d="M40 120 L150 40 L150 0 L40 0 Z" fill="#FFFFFF" opacity=".08"/></g>
+<path d="M100.9 68.4 L156.9 214.4 A29 29 0 0 0 211.1 193.6 L155.1 47.6 A29 29 0 0 0 100.9 68.4 Z" fill="url(#u14_dr)"/>
+<g clip-path="url(#u14_drc)">
+  <path d="M90 20 L175 20 L150 128 Z" fill="#FFFFFF" opacity=".22"/>
+  <path d="M150 128 L240 104 L240 240 L170 240 Z" fill="#007A70" opacity=".28"/>
+  <path d="M150 128 L240 104 L240 120 Z" fill="#FFFFFF" opacity=".10"/>
+</g></g></svg>Small</div></div></div>
+    <div class="msg"><h3>A better way<br>to work with PDF</h3><p>Simple tools. Powerful results.</p></div></div>
+  <div class="panel inapp"><div class="cap">In-app</div><div class="win">
+    <div class="title"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="20" height="20">
+<defs>
+  <linearGradient id="u15_cl" x1="0" y1="1" x2="0.4" y2="0"><stop offset="0" stop-color="#007F75"/><stop offset="1" stop-color="#00B8AD"/></linearGradient>
+  <linearGradient id="u15_cr" x1="0.2" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#3BF0E6"/><stop offset="1" stop-color="#00B5A9"/></linearGradient>
+  <clipPath id="u15_clc"><path d="M99.1 214.4 L155.1 68.4 A29 29 0 0 0 100.9 47.6 L44.9 193.6 A29 29 0 0 0 99.1 214.4 Z"/></clipPath>
+  <clipPath id="u15_crc"><path d="M100.9 68.4 L156.9 214.4 A29 29 0 0 0 211.1 193.6 L155.1 47.6 A29 29 0 0 0 100.9 68.4 Z"/></clipPath>
+</defs>
+<path d="M99.1 214.4 L155.1 68.4 A29 29 0 0 0 100.9 47.6 L44.9 193.6 A29 29 0 0 0 99.1 214.4 Z" fill="url(#u15_cl)"/>
+<g clip-path="url(#u15_clc)"><path d="M40 120 L150 40 L150 0 L40 0 Z" fill="#FFFFFF" opacity=".08"/></g>
+<path d="M100.9 68.4 L156.9 214.4 A29 29 0 0 0 211.1 193.6 L155.1 47.6 A29 29 0 0 0 100.9 68.4 Z" fill="url(#u15_cr)"/>
+<g clip-path="url(#u15_crc)">
+  <path d="M90 20 L175 20 L150 128 Z" fill="#FFFFFF" opacity=".22"/>
+  <path d="M150 128 L240 104 L240 240 L170 240 Z" fill="#007A70" opacity=".28"/>
+  <path d="M150 128 L240 104 L240 120 Z" fill="#FFFFFF" opacity=".10"/>
+</g></svg> Axentra PDF <span class="ctl">—☐✕</span></div>
+    <div class="body"><div class="rail"><div class="on">Pages</div><div>Bookmarks</div><div>Search</div><div>Security</div></div>
+      <div class="rib"><div class="tabs"><span>File</span><span class="on">Home</span><span>Convert</span><span>Edit</span><span>Organize</span><span>View</span></div>
+      <div class="cmds"><div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Open</div><div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z M14 3v6h6"/></svg>New</div><div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z M8 12l1.5 5 2.5-4 2.5 4 1.5-5"/></svg>To Word</div><div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z M9 12l6 6 M15 12l-6 6"/></svg>To Excel</div></div></div></div></div></div>
+</div>
+<footer><div class="wm">Axentra <em>PDF</em></div><div class="cap">Work smarter with PDF</div><div class="cap r">Built for what you do next</div></footer>
+</body></html>

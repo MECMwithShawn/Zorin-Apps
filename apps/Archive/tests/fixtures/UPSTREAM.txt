@@ -1,0 +1,1 @@
+RAR5 test fixtures from libarchive/libarchive, commit b10312a52e5e4d1baf047b563e501b4fb184adde. Original UU-encoded assets and the distribution license are included. Downloaded 2026-10-15.

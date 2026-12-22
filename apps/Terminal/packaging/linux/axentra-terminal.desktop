@@ -1,0 +1,32 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Axentra Terminal
+GenericName=Terminal
+Comment=Use Linux shells and PowerShell in tabs and panes
+Exec=/opt/axentra/terminal/AxentraTerminal
+TryExec=/opt/axentra/terminal/AxentraTerminal
+Icon=axentra-terminal
+Terminal=false
+Categories=System;TerminalEmulator;
+Keywords=terminal;shell;console;command;prompt;powershell;pwsh;bash;zsh;ssh;tabs;panes;windows terminal;
+StartupNotify=true
+StartupWMClass=axentra-terminal
+X-ExecArg=-e
+X-TerminalArgExec=-e
+X-TerminalArgTitle=--title
+X-TerminalArgDir=--working-directory
+X-TerminalArgHold=
+Actions=NewWindow;PowerShell;Focus;
+
+[Desktop Action NewWindow]
+Name=New window
+Exec=/opt/axentra/terminal/AxentraTerminal
+
+[Desktop Action PowerShell]
+Name=New PowerShell window
+Exec=/opt/axentra/terminal/AxentraTerminal -p PowerShell
+
+[Desktop Action Focus]
+Name=New window in focus mode
+Exec=/opt/axentra/terminal/AxentraTerminal --focus

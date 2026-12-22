@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.MECMwithShawn.AxentraWord</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <name>Axentra Word</name>
+  <summary>Write, format and print documents with a Word-style ribbon</summary>
+  <pkgname>axentra-word</pkgname>
+  <developer id="io.github.mecmwithshawn">
+    <name>Axentra Software</name>
+  </developer>
+  <launchable type="desktop-id">axentra-word.desktop</launchable>
+  <icon type="stock">axentra-word</icon>
+  <url type="homepage">https://github.com/MECMwithShawn/Axentra-Software</url>
+  <description>
+    <p>Axentra Word is a native Rust word processor for Linux with a Word-style ribbon and a paginated print layout. It opens and saves .docx documents, starts new documents from .dotx templates and opens plain text files on this computer. Macro-enabled .docm and .dotm files open too; their macros are kept but never run.</p>
+    <p>Spelling is checked as you type with the system's Hunspell dictionaries. Documents can be printed and exported to PDF. Axentra Word works offline and does not collect telemetry.</p>
+    <p>Axentra Word is an independent application. It is not affiliated with or endorsed by Microsoft, and feature parity with Microsoft Word is not claimed.</p>
+  </description>
+  <categories>
+    <category>Office</category>
+    <category>WordProcessor</category>
+  </categories>
+  <keywords>
+    <keyword>word processor</keyword>
+    <keyword>document</keyword>
+    <keyword>docx</keyword>
+  </keywords>
+  <supports>
+    <control>keyboard</control>
+    <control>pointing</control>
+  </supports>
+  <provides>
+    <binary>axentra-word</binary>
+    <mediatype>application/vnd.openxmlformats-officedocument.wordprocessingml.document</mediatype>
+    <mediatype>application/vnd.openxmlformats-officedocument.wordprocessingml.template</mediatype>
+    <mediatype>application/vnd.ms-word.document.macroEnabled.12</mediatype>
+    <mediatype>application/vnd.ms-word.template.macroEnabled.12</mediatype>
+    <mediatype>text/plain</mediatype>
+  </provides>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.1.0" date="2026-10-21">
+      <description>
+        <p>First preview for Zorin OS 18 and Ubuntu 24.04.</p>
+      </description>
+    </release>
+  </releases>
+</component>

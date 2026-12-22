@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 50 50">
+  <title>Mini Media — Neon Etching</title>
+  <defs>
+    <radialGradient id="aura">
+      <stop offset="0" stop-color="hsl(145, 78%, 52%)" stop-opacity=".26"/>
+      <stop offset="1" stop-color="hsl(145, 78%, 52%)" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" x="3" y="3" width="11" height="11" patternUnits="userSpaceOnUse">
+      <path d="M.5 11V.5H11" fill="none" stroke="#acbfd4" stroke-opacity=".15" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect x="1" y="1" width="48" height="48" rx="4" fill="url(#aura)"/>
+  <rect x="1" y="1" width="48" height="48" rx="4" fill="url(#grid)"/>
+  <path d="M3.5 10V3.5H10M40 46.5h6.5V40" fill="none" stroke="hsl(145, 86%, 77%)" stroke-opacity=".66" stroke-width="1"/>
+  <g transform="translate(10.5 10.5) scale(1.20833)" fill="none" stroke="hsl(145, 86%, 77%)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M15.033 9.44a.647.647 0 0 1 0 1.12l-4.065 2.352a.645.645 0 0 1-.968-.56V7.648a.645.645 0 0 1 .967-.56z"/>
+    <path d="M12 17v4"/>
+    <path d="M8 21h8"/>
+    <rect x="2" y="3" width="20" height="14" rx="2"/>
+  </g>
+</svg>

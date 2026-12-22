@@ -1,0 +1,43 @@
+{
+  "id": "terminal",
+  "name": "Axentra Terminal",
+  "tagline": "Linux shells and PowerShell in tabs and panes, with acrylic and focus mode",
+  "kind": "desktop",
+  "order": 50,
+  "accent": "#A6E85A",
+  "icon": "/usr/share/icons/hicolor/256x256/apps/axentra-terminal.png",
+  "install": {
+    "uninstall_key": "axentra-terminal",
+    "exe": "/opt/axentra/terminal/AxentraTerminal"
+  },
+  "launch": {
+    "exe": "/opt/axentra/terminal/AxentraTerminal"
+  },
+  "process": [
+    "AxentraTerminal"
+  ],
+  "tray": [
+    {
+      "label": "New window",
+      "args": []
+    },
+    {
+      "label": "PowerShell",
+      "args": [
+        "-p",
+        "PowerShell"
+      ]
+    },
+    {
+      "label": "Focus mode",
+      "args": [
+        "--focus"
+      ]
+    }
+  ],
+  "release": {
+    "repo": "MECMwithShawn/Zorin-Apps",
+    "tag_prefix": "terminal-v",
+    "asset_suffix": "_amd64.deb"
+  }
+}

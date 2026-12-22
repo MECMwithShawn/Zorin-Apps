@@ -1,0 +1,40 @@
+{
+  "id": "pdf",
+  "name": "Axentra PDF",
+  "tagline": "Edit, sign, convert and compress PDFs",
+  "kind": "desktop",
+  "order": 30,
+  "accent": "#ff6977",
+  "icon": "/usr/share/icons/hicolor/256x256/apps/axentra-pdf.png",
+  "install": {
+    "uninstall_key": "{AA236E81-0A76-49D9-82D7-FAA09CAA0DB1}_is1",
+    "exe": "%ProgramFiles%/Axentra/PDF/AxentraPDF.exe"
+  },
+  "launch": {
+    "exe": "%ProgramFiles%/Axentra/PDF/AxentraPDF.exe"
+  },
+  "process": [
+    "AxentraPDF.exe"
+  ],
+  "tray": [
+    {
+      "label": "Open File…",
+      "args": [
+        "--open"
+      ]
+    },
+    {
+      "label": "Exit AxentraPDF",
+      "args": [
+        "--exit"
+      ],
+      "running_only": true,
+      "separator": true
+    }
+  ],
+  "release": {
+    "repo": "MECMwithShawn/Zorin-Apps",
+    "tag_prefix": "pdf-v",
+    "asset_suffix": "_amd64.deb"
+  }
+}

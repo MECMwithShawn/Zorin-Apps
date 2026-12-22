@@ -1,0 +1,20 @@
+[package]
+name = "aw-edit"
+description = "Axentra Word editor: selection, commands, formatting, lists, tables, AutoCorrect, clipboard, find/replace, undo"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+aw-model = { workspace = true }
+aw-layout = { workspace = true }
+aw-docx = { workspace = true }
+unicode-segmentation = { workspace = true }
+# Images in the text/html clipboard flavour.
+base64 = { workspace = true }
+
+[dev-dependencies]
+# Real layouts for the visual-move tests.
+aw-text = { workspace = true }

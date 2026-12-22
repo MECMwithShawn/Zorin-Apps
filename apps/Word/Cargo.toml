@@ -1,0 +1,77 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/aw-model",
+    "crates/aw-text",
+    "crates/aw-layout",
+    "crates/aw-docx",
+    "crates/aw-edit",
+    "crates/aw-pdf",
+    "crates/aw-spell",
+    "app",
+]
+default-members = ["app"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+license = "MIT"
+authors = ["Axentra"]
+publish = false
+
+[workspace.dependencies]
+aw-model = { path = "crates/aw-model" }
+aw-text = { path = "crates/aw-text" }
+aw-layout = { path = "crates/aw-layout" }
+aw-docx = { path = "crates/aw-docx" }
+aw-edit = { path = "crates/aw-edit" }
+aw-pdf = { path = "crates/aw-pdf" }
+aw-spell = { path = "crates/aw-spell" }
+
+# Versions verified to resolve and build together on Zorin 18.1 (research/GAPS.md §2.7).
+eframe = { version = "=0.36.2", default-features = false, features = ["glow", "default_fonts", "x11", "wayland", "accesskit"] }
+raw-window-handle = "=0.6.2"
+rfd = { version = "=0.17.2", default-features = false, features = ["xdg-portal", "wayland"] }
+fontdb = "=0.24.0"
+skrifa = "=0.44.0"
+harfrust = "=0.12.0"
+vello_cpu = { version = "=0.1.0", default-features = false, features = ["std", "u8_pipeline", "f32_pipeline"] }
+unicode-linebreak = "=0.1.5"
+unicode-segmentation = "=1.13.3"
+unicode-bidi = "=0.3.18"
+krilla = { version = "=0.8.2", default-features = false, features = ["raster-images"] }
+ashpd = { version = "=0.13.13", default-features = false, features = ["async-io", "print", "settings"] }
+pollster = "=0.4.0"
+spellbook = "=0.4.2"
+arboard = { version = "=3.7.0", default-features = false, features = ["image-data"] }
+image = { version = "=0.25.10", default-features = false, features = ["png", "jpeg", "gif", "bmp", "webp"] }
+zip = { version = "=9.0.5", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+quick-xml = "=0.42.0"
+serde = { version = "=1.0.229", features = ["derive"] }
+serde_json = "=1.0.154"
+log = "=0.4.34"
+libc = "=0.2.191"
+base64 = "=0.22.1"
+# D-Bus for the logout inhibitor (already in the tree through accesskit_unix; the blocking
+# API is only a feature of the same crate, so nothing new is downloaded).
+zbus = { version = "=5.19.0", default-features = false, features = ["async-io", "blocking-api"] }
+
+[profile.dev]
+debug = 1
+
+# Shaping, rasterising and spell checking are 10-40x slower unoptimised.
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
+
+# egui-winit 0.36.2 with the three keyboard changes from research/GAPS.md §2.4
+# (exact modifiers on clipboard shortcuts, image-only paste, numpad keys).
+# See AXENTRA-PATCHES.md.
+[patch.crates-io]
+egui-winit = { path = "vendor/egui-winit-0.36.2" }

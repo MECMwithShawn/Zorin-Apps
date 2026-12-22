@@ -1,0 +1,96 @@
+{
+  "name": "Neon Etching",
+  "assets": [
+    {
+      "id": "vault",
+      "label": "Vault",
+      "file": "icons/vault.svg"
+    },
+    {
+      "id": "crystalwire",
+      "label": "CrystalWire",
+      "file": "icons/crystalwire.svg"
+    },
+    {
+      "id": "horizon",
+      "label": "Horizon",
+      "file": "icons/horizon.svg"
+    },
+    {
+      "id": "ghost",
+      "label": "Ghost",
+      "file": "icons/ghost.svg"
+    },
+    {
+      "id": "pdf",
+      "label": "PDF",
+      "file": "icons/pdf.svg"
+    },
+    {
+      "id": "word",
+      "label": "Word",
+      "file": "icons/word.svg"
+    },
+    {
+      "id": "excel",
+      "label": "Excel",
+      "file": "icons/excel.svg"
+    },
+    {
+      "id": "notepad",
+      "label": "Notepad",
+      "file": "icons/notepad.svg"
+    },
+    {
+      "id": "terminal",
+      "label": "Terminal",
+      "file": "icons/terminal.svg"
+    },
+    {
+      "id": "spaces",
+      "label": "Spaces",
+      "file": "icons/spaces.svg"
+    },
+    {
+      "id": "mail",
+      "label": "Mail",
+      "file": "icons/mail.svg"
+    },
+    {
+      "id": "imessage",
+      "label": "iMessage",
+      "file": "icons/imessage.svg"
+    },
+    {
+      "id": "outlook",
+      "label": "Outlook",
+      "file": "icons/outlook.svg"
+    },
+    {
+      "id": "zip",
+      "label": "Archive",
+      "file": "icons/zip.svg"
+    },
+    {
+      "id": "onedrive",
+      "label": "CloudDrive",
+      "file": "icons/onedrive.svg"
+    },
+    {
+      "id": "usb",
+      "label": "USB",
+      "file": "icons/usb.svg"
+    },
+    {
+      "id": "minitube",
+      "label": "Mini Media",
+      "file": "icons/minitube.svg"
+    },
+    {
+      "id": "arcade",
+      "label": "Arcade",
+      "file": "icons/arcade.svg"
+    }
+  ],
+  "glyphSource": "Lucide 1.17.0"
+}

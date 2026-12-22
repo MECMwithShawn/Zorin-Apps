@@ -1,0 +1,11 @@
+7-Zip 26.04 (Windows x64), official unmodified engine.
+Downloaded from https://github.com/ip7z/7zip/releases/download/26.04/7z2604-x64.exe
+Matching source: https://github.com/ip7z/7zip/releases/download/26.04/7z2604-src.tar.xz
+
+SHA-256 of bundled upstream files:
+95FFF19B73EFF77C87C0D7BD32822E43FB90DD2932459F962EB532D8DFB6BA53  7z.exe
+899CD73D7FC60E1C1C35C7DE0F5BED3DC69BFE2CECBD48014D868A347970A0B1  7z.dll
+9691944C0FE0D01BB49373A704FB983FD33BC98B1738695179DFBF99AC1734F6  7z2604-src.tar.xz
+
+The LGPL, BSD notices, unRAR restriction, and corresponding source are included.
+These checksums record the downloaded artifacts; they are not a code signature.

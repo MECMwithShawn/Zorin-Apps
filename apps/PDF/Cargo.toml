@@ -1,0 +1,42 @@
+[package]
+name = "axentra-pdf"
+version = "0.3.9"
+edition = "2021"
+description = "Axentra PDF native Rust document model and desktop editor"
+license = "AGPL-3.0-or-later"
+[lib]
+path = "rust/src/lib.rs"
+[[bin]]
+name = "AxentraPDF"
+path = "rust/src/main.rs"
+required-features = ["desktop"]
+[features]
+default = ["desktop"]
+desktop = ["dep:qt_core", "dep:qt_gui", "dep:qt_widgets", "dep:cpp_core"]
+[dependencies]
+# js (mujs), tesseract (bundled Tesseract/Leptonica) and docx-output (extract)
+# are unused: OCR runs the external tesseract CLI and Office exports are native.
+mupdf = {version="=0.8.0", default-features=false, features=["bundled-fonts", "base14-fonts", "img", "html", "epub", "xps", "svg", "cbz", "brotli", "system-fonts"]}
+anyhow = "1"
+tempfile = "3"
+zeroize = { version="1", features=["derive"] }
+serde = { version="1", features=["derive"] }
+serde_json = "1"
+roxmltree = "=0.20.0"
+image = { version = "=0.25.10", default-features = false, features = ["jpeg"] }
+tiff = "=0.11.3"
+zip = { version = "=9.9.0", default-features = false, features = ["deflate"] }
+qt_core = {package="qt_core_5", version="=0.6.0", optional=true}
+qt_gui = {package="qt_gui_5", version="=0.6.0", optional=true}
+qt_widgets = {package="qt_widgets_5", version="=0.6.0", optional=true}
+cpp_core = {version="0.6", optional=true}
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+[build-dependencies]
+cc = "1"
+pkg-config = "0.3"
+[patch.crates-io]
+mupdf = {path="vendor/mupdf"}
+mupdf-sys = {path="vendor/mupdf-sys"}
+[profile.release]
+lto = "thin"

@@ -1,0 +1,11 @@
+#!/bin/sh
+# Start Lab Manager. Someone added to the libvirt group since they signed in gets the group for
+# this program right away, so it works without signing out first.
+app=/opt/axentra/lab-manager/labmanager.py
+if ! id -nG | tr ' ' '\n' | grep -qx libvirt && id -nG "$(id -un)" | tr ' ' '\n' | grep -qx libvirt; then
+  if [ "$1" = --console ] && [ -n "$2" ]; then LAB_MANAGER_VM=$2; export LAB_MANAGER_VM
+    exec sg libvirt -c "exec python3 -B $app --console \"\$LAB_MANAGER_VM\""
+  fi
+  exec sg libvirt -c "exec python3 -B $app"
+fi
+exec python3 -B "$app" "$@"

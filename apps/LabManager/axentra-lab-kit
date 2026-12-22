@@ -1,0 +1,10 @@
+#!/bin/sh
+# Set up Microsoft's lab kit. Like Lab Manager, it picks up a new libvirt group membership right away.
+app=/opt/axentra/lab-manager/lab-kit/labkit.py
+if ! id -nG | tr ' ' '\n' | grep -qx libvirt && id -nG "$(id -un)" | tr ' ' '\n' | grep -qx libvirt; then
+  # sg only takes a command line, so quote each argument for it
+  line="exec python3 -B $app"
+  for a; do line="$line '$(printf %s "$a" | sed "s/'/'\\\\''/g")'"; done
+  exec sg libvirt -c "$line"
+fi
+exec python3 -B "$app" "$@"

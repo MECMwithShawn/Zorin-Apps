@@ -1,0 +1,24 @@
+# .docm and .dotm are left out on purpose. They are sub-classes of .docx and .dotx, so
+# Files still lists Axentra Word for them under Open With. Naming them here would make it
+# their default app: gnome-mimeapps.list spells their defaults in lower case
+# ("macroenabled"), which GIO does not match, so the first app by name would win.
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Axentra Word
+GenericName=Word Processor
+Comment=Write, format and print documents with a Word-style ribbon
+Exec=/usr/bin/axentra-word %F
+TryExec=/usr/bin/axentra-word
+Icon=axentra-word
+Terminal=false
+Categories=Office;WordProcessor;
+Keywords=word;document;docx;writer;text;letter;report;editor;
+MimeType=application/vnd.openxmlformats-officedocument.wordprocessingml.document;application/vnd.openxmlformats-officedocument.wordprocessingml.template;text/plain;
+StartupNotify=true
+StartupWMClass=axentra-word
+Actions=new-document;
+
+[Desktop Action new-document]
+Name=New Document
+Exec=/usr/bin/axentra-word --new

@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Axentra PDF
+GenericName=PDF Editor
+Comment=View, edit, annotate, sign and convert PDF documents
+Exec=axentra %F
+Icon=axentra
+Terminal=false
+Categories=Office;Viewer;Graphics;
+MimeType=application/pdf;application/x-pdf;
+Keywords=pdf;editor;annotate;sign;convert;ocr;forms;
+StartupWMClass=axentra

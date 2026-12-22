@@ -1,0 +1,22 @@
+[package]
+name = "aw-pdf"
+description = "Axentra Word PDF export (krilla) from the shared layout"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+aw-model = { workspace = true }
+aw-text = { workspace = true }
+aw-layout = { workspace = true }
+krilla = { workspace = true }
+image = { workspace = true }
+# Font table checks before embedding (maxp glyph count, outline tables, OS/2 fsType).
+skrifa = { workspace = true }
+log = { workspace = true }
+
+[dev-dependencies]
+aw-docx = { workspace = true }
+serde_json = { workspace = true }

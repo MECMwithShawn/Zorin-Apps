@@ -1,0 +1,74 @@
+--- a/egui-winit-0.36.2/src/lib.rs	2006-07-23 20:21:28.000000000 -0500
++++ b/egui-winit-0.36.2/src/lib.rs	2026-10-21 08:40:51.383295320 -0500
+@@ -988,14 +988,19 @@
+ 
+             state,
+ 
+-            location: _, // e.g. is it on the numpad?
+-            repeat: _,   // egui will figure this out for us
++            location, // e.g. is it on the numpad?
++            repeat: _, // egui will figure this out for us
+             ..
+         } = event;
+ 
+         let pressed = *state == winit::event::ElementState::Pressed;
+ 
+-        let physical_key = if let winit::keyboard::PhysicalKey::Code(keycode) = *physical_key {
++        // AXENTRA PATCH 3 (see AXENTRA-PATCHES.md): keys on the numeric keypad report no
++        // physical key, so applications can tell NumpadSubtract (`Key::Minus` with
++        // `physical_key == None`) from the main-row Minus key, which egui maps identically.
++        let physical_key = if *location == winit::keyboard::KeyLocation::Numpad {
++            None
++        } else if let winit::keyboard::PhysicalKey::Code(keycode) = *physical_key {
+             key_from_key_code(keycode)
+         } else {
+             None
+@@ -1018,11 +1023,24 @@
+         // See also: https://github.com/emilk/egui/issues/3653
+         if let Some(active_key) = logical_key.or(physical_key) {
+             if pressed {
++                // AXENTRA PATCH 1 (see AXENTRA-PATCHES.md): every clipboard event is followed
++                // by the `Key` event that produced it, carrying the exact modifiers of that key
++                // press, so Ctrl+V, Ctrl+Shift+V and Ctrl+Alt+V (and Ctrl+C / Ctrl+Alt+C) can be
++                // told apart.
++                let clipboard_key = egui::Event::Key {
++                    key: active_key,
++                    physical_key,
++                    pressed,
++                    repeat: false, // egui will fill this in for us!
++                    modifiers: self.modifiers,
++                };
+                 if is_cut_command(self.modifiers, active_key) {
+                     self.egui_input.events.push(egui::Event::Cut);
++                    self.egui_input.events.push(clipboard_key);
+                     return;
+                 } else if is_copy_command(self.modifiers, active_key) {
+                     self.egui_input.events.push(egui::Event::Copy);
++                    self.egui_input.events.push(clipboard_key);
+                     return;
+                 } else if is_paste_command(self.modifiers, active_key) {
+                     if let Some(contents) = self.clipboard.get() {
+@@ -1031,6 +1049,11 @@
+                             self.egui_input.events.push(egui::Event::Paste(contents));
+                         }
+                     }
++                    // AXENTRA PATCH 2 (see AXENTRA-PATCHES.md): the `Key` event is pushed even
++                    // when the clipboard holds no text (for example an image only), so the
++                    // application still sees the paste shortcut and can read the clipboard
++                    // itself.
++                    self.egui_input.events.push(clipboard_key);
+                     return;
+                 }
+             }
+@@ -2152,7 +2175,10 @@
+     #[cfg(all(feature = "wayland", target_os = "linux"))]
+     if let Some(app_id) = _app_id {
+         use winit::platform::wayland::WindowAttributesExtWayland as _;
+-        window_attributes = window_attributes.with_name(app_id, "");
++        // AXENTRA PATCH 4 (see AXENTRA-PATCHES.md): the app id is also the X11 WM_CLASS
++        // instance (winit shares the name between Wayland and X11), so WM_CLASS is
++        // ("axentra-word", "axentra-word") instead of ("", "axentra-word").
++        window_attributes = window_attributes.with_name(app_id.clone(), app_id);
+     }
+ 
+     #[cfg(all(feature = "x11", target_os = "linux"))]

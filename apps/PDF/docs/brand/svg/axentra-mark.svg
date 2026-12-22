@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<defs>
+  <linearGradient id="ml" x1="0" y1="1" x2="0.4" y2="0"><stop offset="0" stop-color="#1A2330"/><stop offset="1" stop-color="#3A4757"/></linearGradient>
+  <linearGradient id="mr" x1="0.2" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#2CE6DB"/><stop offset="1" stop-color="#00A396"/></linearGradient>
+  <clipPath id="mlc"><path d="M99.1 214.4 L155.1 68.4 A29 29 0 0 0 100.9 47.6 L44.9 193.6 A29 29 0 0 0 99.1 214.4 Z"/></clipPath>
+  <clipPath id="mrc"><path d="M100.9 68.4 L156.9 214.4 A29 29 0 0 0 211.1 193.6 L155.1 47.6 A29 29 0 0 0 100.9 68.4 Z"/></clipPath>
+</defs>
+<path d="M99.1 214.4 L155.1 68.4 A29 29 0 0 0 100.9 47.6 L44.9 193.6 A29 29 0 0 0 99.1 214.4 Z" fill="url(#ml)"/>
+<g clip-path="url(#mlc)"><path d="M40 120 L150 40 L150 0 L40 0 Z" fill="#FFFFFF" opacity=".08"/></g>
+<path d="M100.9 68.4 L156.9 214.4 A29 29 0 0 0 211.1 193.6 L155.1 47.6 A29 29 0 0 0 100.9 68.4 Z" fill="url(#mr)"/>
+<g clip-path="url(#mrc)">
+  <path d="M90 20 L175 20 L150 128 Z" fill="#FFFFFF" opacity=".22"/>
+  <path d="M150 128 L240 104 L240 240 L170 240 Z" fill="#006F66" opacity=".28"/>
+  <path d="M150 128 L240 104 L240 120 Z" fill="#FFFFFF" opacity=".10"/>
+</g></svg>

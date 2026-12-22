@@ -1,0 +1,40 @@
+[project]
+name = "axentra"
+version = "0.3.8"
+description = "Axentra PDF — a full-featured desktop PDF editor for Linux and Windows"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "AGPL-3.0-or-later" }
+dependencies = [
+    "PySide6>=6.8",
+    "PyMuPDF>=1.25",
+    "pyHanko>=0.25",
+    "cryptography>=42",
+    "requests>=2.31",
+    "pdf2docx>=0.5.8",
+    "openpyxl>=3.1",
+    "python-pptx>=1.0",
+    "Pillow>=10",
+    "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-qt>=4.4"]
+build = ["pyinstaller>=6.10"]
+
+[project.gui-scripts]
+axentra = "axentra.app:main"
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["axentra*"]
+
+[tool.setuptools.package-data]
+"axentra.ui" = ["brand/*.png"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+qt_api = "pyside6"

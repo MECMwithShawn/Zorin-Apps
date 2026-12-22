@@ -1,0 +1,26 @@
+{
+  "id": "usb",
+  "name": "Axentra USB",
+  "tagline": "Create, inspect and verify bootable USB drives.",
+  "kind": "desktop",
+  "order": 80,
+  "accent": "#A3EDB7",
+  "icon": "%ProgramFiles%/Axentra/USB/icons/usb-outline-v1.ico",
+  "install": {
+    "uninstall_key": "{379E227C-1024-4D76-9A85-ED057406DF52}_is1",
+    "exe": "%ProgramFiles%/Axentra/USB/AxentraUSB.exe"
+  },
+  "launch": {
+    "exe": "%ProgramFiles%/Axentra/USB/AxentraUSB.exe"
+  },
+  "process": [
+    "AxentraUSB.exe",
+    "axentra-usb.exe"
+  ],
+  "tray": [],
+  "release": {
+    "repo": "MECMwithShawn/Zorin-Apps",
+    "tag_prefix": "usb-v",
+    "asset_suffix": "_amd64.deb"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "uuid": "axentra-terminal-blur@mecmwithshawn.github.io",
+  "name": "Axentra Terminal acrylic",
+  "description": "Blurs the desktop behind Axentra Terminal windows, for the acrylic material. Axentra Terminal turns the blur on and off through ~/.config/axentra-terminal/compositor.json.",
+  "shell-version": ["46", "47", "48", "49"],
+  "url": "https://github.com/MECMwithShawn",
+  "version": 1
+}

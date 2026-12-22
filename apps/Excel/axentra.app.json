@@ -1,0 +1,7 @@
+{
+  "id": "excel",
+  "name": "Axentra Excel",
+  "tagline": "Spreadsheets with formulas, formatting and .xlsx files",
+  "source": { "version_file": "Cargo.toml" },
+  "dist": { "path": "{source}/dist", "prefix": "axentra-excel_", "suffix": "_amd64.deb" }
+}

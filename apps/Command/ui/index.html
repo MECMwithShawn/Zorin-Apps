@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Axentra Command</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <img src="logo.png?icons=glass-precision-1.1" alt="" class="logo">
+    <div>
+      <div class="name">Axentra Command</div>
+      <div class="ver" id="ver"></div>
+    </div>
+  </div>
+  <div class="search">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+    <input id="q" placeholder="Find an app… (Enter launches)" autocomplete="off" spellcheck="false">
+    <kbd>Ctrl K</kbd>
+  </div>
+  <div class="tools">
+    <button class="btn ghost" id="refresh" title="Check everything again (F5)">
+      <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg>
+    </button>
+    <button class="btn ghost" id="settingsBtn" title="Settings">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg>
+    </button>
+    <button class="btn primary" id="addBtn">
+      <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg> Add app
+    </button>
+  </div>
+  <div class="windowControls" id="windowControls" role="group" aria-label="Window controls" hidden>
+    <button class="windowButton" id="windowMinimize" title="Minimize" aria-label="Minimize">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10"/></svg>
+    </button>
+    <button class="windowButton" id="windowMaximize" title="Maximize" aria-label="Maximize">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path id="windowMaximizeIcon" d="M3 3h10v10H3z"/></svg>
+    </button>
+    <button class="windowButton windowClose" id="windowClose" title="Close" aria-label="Close">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="summary" id="summary"></section>
+  <section class="attention" id="attention" hidden>
+    <div class="attHead"><h2>Needs attention</h2><button class="btn ghost small" id="minorToggle"></button></div>
+    <ul id="attentionList"></ul>
+  </section>
+  <h2 class="sectionHead" id="yoursHead" hidden>Your apps</h2>
+  <section class="grid" id="grid"></section>
+  <h2 class="sectionHead" id="moreHead" hidden>Get more apps <span class="muted small">Tick the ones you want, then install them together. Each download is checked against GitHub's SHA-256 first.</span></h2>
+  <div class="getBar" id="getBar" hidden></div>
+  <section class="grid" id="moreGrid"></section>
+  <p class="empty muted" id="empty" hidden>No apps match.</p>
+  <section class="hiddenApps" id="hiddenApps" hidden></section>
+</main>
+
+<aside class="drawer" id="drawer" hidden>
+  <div class="drawerHead">
+    <img id="dIcon" class="dIcon" alt="">
+    <div class="grow">
+      <div class="dName" id="dName"></div>
+      <div class="muted small" id="dTag"></div>
+    </div>
+    <button class="btn ghost" id="dClose" title="Close (Esc)"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="drawerBody" id="dBody"></div>
+</aside>
+
+<div class="modal" id="editor" hidden>
+  <form class="dialog wide" id="editForm">
+    <h2 id="editTitle">Add an app</h2>
+    <div class="suggest">
+      <input id="sFolder" placeholder="Source folder, e.g. ~/code/axentra-notes">
+      <button type="button" class="btn" id="sGo">Fill in from folder</button>
+    </div>
+    <div class="cols">
+      <label>Name<input name="name" required placeholder="Axentra Notes"></label>
+      <label>Id<input name="id" required pattern="[a-z0-9_\-]{1,64}" placeholder="notes" title="a-z, 0-9, - and _"></label>
+      <label class="span2">Tagline<input name="tagline" placeholder="What it does, in a few words"></label>
+      <label>Kind<select name="kind"><option value="desktop">Desktop app</option><option value="extension">Browser extension</option><option value="web">Website / web app</option><option value="tool">Tool / CLI</option></select></label>
+      <label>Accent<input name="accent" type="color" value="#7c8cff"></label>
+      <label class="span2">Launch: program<input name="launch_exe" placeholder="%LOCALAPPDATA%/Programs/Axentra Notes/AxentraNotes.exe"></label>
+      <label>Launch: arguments<input name="launch_args" placeholder="--new-window"></label>
+      <label>…or a URL<input name="launch_url" placeholder="https://…"></label>
+      <label>Installed exe (for its version)<input name="install_exe" placeholder="same as the program, usually"></label>
+      <label>Uninstall entry name<input name="install_display_name" placeholder="Axentra Notes*"></label>
+      <label>Process name(s)<input name="process" placeholder="AxentraNotes.exe"></label>
+      <label>Windows service<input name="service" placeholder="optional"></label>
+      <label class="span2">Source folder<input name="source_path" placeholder="~/code/axentra-notes"></label>
+      <label>Version file (in source)<input name="version_file" placeholder="Cargo.toml"></label>
+      <label>Icon<input name="icon" placeholder="{source}/assets/icon-512.png"></label>
+      <label>Builds folder<input name="dist_path" placeholder="{source}/dist"></label>
+      <label>Installer name<span class="row"><input name="dist_prefix" placeholder="AxentraNotes-"><em>version</em><input name="dist_suffix" placeholder="-Setup.exe"></span></label>
+      <label class="span2">Public docs folder<input name="docs" placeholder="~/code/Axentra-Software/Notes"></label>
+      <label>Order on the board<input name="order" type="number" value="100"></label>
+      <label>Unpacked extension folder<input name="extension_path" placeholder="for Edge extensions"></label>
+    </div>
+    <details class="json"><summary>Manifest (JSON)</summary><textarea id="jsonView" spellcheck="false"></textarea><p class="muted small">Edit here for links and anything not in the form; it's applied on Save.</p></details>
+    <p class="error" id="editErr" hidden></p>
+    <div class="actions">
+      <button type="button" class="btn danger" id="editDelete" hidden>Remove my copy</button>
+      <span class="grow"></span>
+      <button type="button" class="btn" id="editCancel">Cancel</button>
+      <button type="submit" class="btn primary">Save</button>
+    </div>
+  </form>
+</div>
+
+<div class="modal" id="settings" hidden>
+  <form class="dialog" id="settingsForm">
+    <h2>Settings</h2>
+    <fieldset class="autostart" id="iconPackSettings" hidden>
+      <legend>App icons</legend>
+      <label for="iconPack">Icon pack</label>
+      <div class="iconPackRow">
+        <select id="iconPack">
+          <option value="original">Original</option>
+          <option value="neon-etching">Neon Etching</option>
+          <option value="restore">Restore previous icons</option>
+        </select>
+        <button type="button" class="btn" id="applyIconPack">Apply</button>
+      </div>
+      <p class="muted small" id="iconPackStatus" role="status">Changes apply to Command and the desktop launcher.</p>
+    </fieldset>
+    <label class="check"><input type="checkbox" name="start_with_windows"> Start with Windows (in the tray)</label>
+    <label class="check"><input type="checkbox" name="close_to_tray"> Closing the window keeps Axentra Command in the tray</label>
+    <label class="check"><input type="checkbox" name="group_tray"> Group Axentra tray icons into this one</label>
+    <p class="muted small">Axentra apps hide their own tray icons while Axentra Command is running, and their menus move into this one. If Command closes, their icons come back.</p>
+    <label class="check"><input type="checkbox" name="prereleases"> Testing channel: also offer pre-releases on this PC</label>
+    <p class="muted small">New versions are published as GitHub pre-releases first. Turn this on to test them here before everyone else gets them.</p>
+    <fieldset class="autostart">
+      <legend>Start with Axentra Command</legend>
+      <p class="muted small">When Command starts at sign-in, it also starts these apps (skipping any already running). Opening Command yourself never starts them.</p>
+      <div id="autostartList"></div>
+    </fieldset>
+    <label>Folders to look in for <code>axentra.app.json</code> (one per line)<textarea name="scan_roots" rows="3" spellcheck="false"></textarea></label>
+    <p class="muted small">Any repo under these folders with an <code>axentra.app.json</code> at its top shows up on its own. Your saved apps live in <code id="userDir"></code>.</p>
+    <div class="actions">
+      <button type="button" class="btn ghost" id="whatsNew">What's new</button>
+      <span class="grow"></span>
+      <button type="button" class="btn" id="settingsCancel">Cancel</button>
+      <button type="submit" class="btn primary">Save</button>
+    </div>
+  </form>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

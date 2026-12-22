@@ -1,0 +1,239 @@
+{
+  "name": "Original",
+  "assets": [
+    {
+      "id": "vault",
+      "label": "Vault",
+      "primary": {
+        "file": "icons/vault.png",
+        "sha256": "2c8654c468157f18221dfe63fee1aa3817204ef501bbc3b805c03a8b2e9f7198",
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "id": "crystalwire",
+      "label": "CrystalWire",
+      "primary": {
+        "file": "icons/crystalwire.png",
+        "sha256": "a5e75ad4337aecdb7cc3d76ab6bf149f333315c30cc7a727b1e0bec335269ab9",
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "id": "horizon",
+      "label": "Horizon",
+      "primary": {
+        "file": "icons/horizon.png",
+        "sha256": "94b89344c2ec2f5374e796a2346d34b73a49f92200437cbc9f0008bcb8b70bcf",
+        "width": 128,
+        "height": 128
+      }
+    },
+    {
+      "id": "ghost",
+      "label": "Ghost",
+      "primary": {
+        "file": "icons/ghost.png",
+        "sha256": "909dc8da2115062b121788a6adadf6c423cbaf5afb922be050fa95201a755b59",
+        "width": 48,
+        "height": 48
+      },
+      "hidpi": {
+        "file": "icons-hidpi/ghost.png",
+        "sha256": "c592bb5be394fc8511e2b563f34fcba2fa10d509e6a96ccee77bfae705ee998a",
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "id": "pdf",
+      "label": "PDF",
+      "primary": {
+        "file": "icons/pdf.png",
+        "sha256": "a854ad6ec85b0a06f7fb8284ceb4cfdb2ae8306761b781b8892ce5ec7969d7c2",
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "id": "word",
+      "label": "Word",
+      "primary": {
+        "file": "icons/word.svg",
+        "sha256": "53427ede774e0e7cf21e9b8ed81ffb88331cab49ff7791ebb14e5d53f50dfe8c",
+        "width": 64,
+        "height": 64
+      }
+    },
+    {
+      "id": "excel",
+      "label": "Excel",
+      "primary": {
+        "file": "icons/excel.png",
+        "sha256": "68c05a7c5ccc4bc38157b761097d987bf95e4cb69488c3b06f9177ca09bf6011",
+        "width": 48,
+        "height": 48
+      },
+      "hidpi": {
+        "file": "icons-hidpi/excel.png",
+        "sha256": "aa36e31e3203f35e26dedddb37c36b12a1ce4302422cb87d8de833d30afa1e77",
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "id": "notepad",
+      "label": "Notepad",
+      "primary": {
+        "file": "icons/notepad.png",
+        "sha256": "48148dd7465991b81631f493a9a155d72d3a925c78a8ff2f46b361f1745b5005",
+        "width": 48,
+        "height": 48
+      },
+      "hidpi": {
+        "file": "icons-hidpi/notepad.png",
+        "sha256": "2740c941ec1ec700b4301058e580d15ef9bbfd3fb093a1d8f252cdb51088ac5d",
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "id": "terminal",
+      "label": "Terminal",
+      "primary": {
+        "file": "icons/terminal.png",
+        "sha256": "502ed0b013b1eba53fd0f0a2886ce7e125fdeb6e9529c574430c1d3690f062ad",
+        "width": 48,
+        "height": 48
+      },
+      "hidpi": {
+        "file": "icons-hidpi/terminal.png",
+        "sha256": "5bcd2be4a4a7380e82a4751ec353384771449b13651ecfa52235593779cf500c",
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "id": "spaces",
+      "label": "Spaces",
+      "primary": {
+        "file": "icons/spaces.png",
+        "sha256": "7bd5e45026567c28c20c45ee1fd8b99db84eed9c2f12e11bd41cb9ba8feecd7c",
+        "width": 48,
+        "height": 48
+      },
+      "hidpi": {
+        "file": "icons-hidpi/spaces.png",
+        "sha256": "7f503beae4114242c090180bed5084e486a329f33420d969d8ddd62984f3992b",
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "id": "mail",
+      "label": "Mail",
+      "primary": {
+        "file": "icons/mail.png",
+        "sha256": "8b04b3c3ccf15b31d08365177d66e1cee0e6d197385f908f1b431439ab582bd4",
+        "width": 48,
+        "height": 48
+      },
+      "hidpi": {
+        "file": "icons-hidpi/mail.png",
+        "sha256": "1d14127530ecaf6fa706f7a8afc007cde1cbd2e9c09af6060f60592993ca5379",
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "id": "imessage",
+      "label": "iMessage",
+      "primary": {
+        "file": "icons/imessage.svg",
+        "sha256": "2b99882dfe784f57f8ca62157d5e4f9a4e5daa4ebec1be3bd9207916eff6472a",
+        "width": 64,
+        "height": 64
+      }
+    },
+    {
+      "id": "outlook",
+      "label": "Outlook",
+      "primary": {
+        "file": "icons/outlook.png",
+        "sha256": "ad38f34b73684e18aeb90627d86dad9a801d2508e6a3fd16dd9a1897e738baf7",
+        "width": 48,
+        "height": 48
+      },
+      "hidpi": {
+        "file": "icons-hidpi/outlook.png",
+        "sha256": "374d5abb642230c0c891b8d3119653810ad3609460a60e479b9215b490567bbb",
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "id": "zip",
+      "label": "Archive",
+      "primary": {
+        "file": "icons/zip.png",
+        "sha256": "9c7b7f679c04d11a190dce24ba4b386b2dd5cbba2e901033b87d770af23c525c",
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "id": "onedrive",
+      "label": "CloudDrive",
+      "primary": {
+        "file": "icons/onedrive.png",
+        "sha256": "7483f92d675182848b999474b485f94bb876af76b5bc0588ebb1a7b1361d4fc0",
+        "width": 48,
+        "height": 48
+      },
+      "hidpi": {
+        "file": "icons-hidpi/onedrive.png",
+        "sha256": "4c672b688b10205ec3a61f8a0973f65bfcb5a956a704b7c0f74d974b0fd0a117",
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "id": "usb",
+      "label": "USB",
+      "primary": {
+        "file": "icons/usb.svg",
+        "sha256": "3fd26e098f8a68fa1fb5a89d5f553c294e09dba2f1e50497561d0b71b975a33c",
+        "width": 512,
+        "height": 512
+      }
+    },
+    {
+      "id": "minitube",
+      "label": "Mini Media",
+      "primary": {
+        "file": "icons/minitube.svg",
+        "sha256": "404712be13d2a5dc7ff2d76547eeef2ec7b95899d03a95e102cd4de164b94a9a",
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "id": "arcade",
+      "label": "Arcade",
+      "primary": {
+        "file": "icons/arcade.png",
+        "sha256": "a5396a27c299794c7facdab5dd7b3796cc3b26ad5c706ea5f8c730e1b3e6a052",
+        "width": 48,
+        "height": 48
+      },
+      "hidpi": {
+        "file": "icons-hidpi/arcade.png",
+        "sha256": "cb3e5ea6fafa989f907b960a1dbe61f2feb01272a2cbb2734e6fc36a67cae940",
+        "width": 256,
+        "height": 256
+      }
+    }
+  ]
+}

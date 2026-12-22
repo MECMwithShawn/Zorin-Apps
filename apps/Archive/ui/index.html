@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Axentra Zip</title><link rel="stylesheet" href="/app.css"></head>
+<body>
+<header class="app-header">
+  <div class="brand"><img src="/icon.png" alt=""><div>Axentra <strong>Zip</strong><small>AXENTRA SUITE</small></div></div>
+  <nav aria-label="Workspace"><button class="nav active" id="nav-browse">Archives <kbd>1</kbd></button><button class="nav" id="nav-create">Create archive <kbd>2</kbd></button></nav>
+  <button id="about-button" class="text-button">About & licenses</button>
+</header>
+<main>
+  <p id="request-status" role="status" hidden></p>
+  <section id="browse-view">
+    <div class="toolbar"><div class="toolbar-actions"><button class="primary" id="open-button">Open archive</button><button id="extract-button" disabled>Extract all</button><button id="extract-selected" disabled>Extract selected</button><button id="test-button" disabled>Test integrity</button></div><input id="search" placeholder="Find a file…" aria-label="Filter archive contents"></div>
+    <div class="pathbar"><strong id="archive-name">No archive open</strong><span id="archive-path">Choose an archive or drop one here</span></div>
+    <div class="browser panel">
+      <div id="empty-state"><img src="/icon.png" alt=""><h1>Open an archive</h1><p>ZIP, 7z, RAR and more.</p><button id="empty-open">Browse files</button></div>
+      <div id="table-wrap" hidden><table><thead><tr><th class="check-col"><input type="checkbox" id="select-all" aria-label="Select all visible files"></th><th><button id="sort-name">Name ↕</button></th><th>Size</th><th>Modified</th><th>Protection</th></tr></thead><tbody id="entries"></tbody></table><div id="no-matches" hidden>No matching files.</div></div>
+    </div>
+    <details class="password-options"><summary>Archive password</summary><div class="password-bar"><label for="archive-password">Password</label><input type="password" id="archive-password" placeholder="For protected archives" autocomplete="off"><button id="unlock-button" disabled>Reload with password</button></div></details>
+    <div class="browser-footer"><span id="selection-count">Ready</span><span class="archive-stats"><span id="entry-count">—</span><span>Packed <b id="packed-size">—</b></span><span>Original <b id="unpacked-size">—</b></span></span></div>
+  </section>
+  <section id="create-view" hidden>
+    <div class="heading"><h1>Create archive</h1><button id="back-button" class="text-button">Back to archives</button></div>
+    <div class="create-grid"><div class="sources-panel"><div class="section-title"><h2>Files</h2><button id="clear-button" class="text-button">Clear</button></div><div class="source-actions"><button id="pick-files">Add files</button><button id="pick-folder">Add folder</button></div><div class="source-list"><div id="sources-empty"><p>Choose files or drop a folder here.</p></div><ul id="sources"></ul></div><p class="small-note">Each selection replaces the current list.</p></div>
+    <div class="options-panel"><h2>Options</h2><label>Format</label><div class="format-choice"><button id="format-zip" class="selected">ZIP</button><button id="format-7z">7z</button><button id="format-rar">RAR</button></div><label for="compression">Compression</label><select id="compression"><option value="0">Store · no compression</option><option value="1">Fast</option><option value="5" selected>Balanced</option><option value="9">Ultra</option></select><label for="create-password">Password <span class="optional">optional</span></label><input id="create-password" type="password" placeholder="Protect with AES-256" autocomplete="new-password"><label for="confirm-password">Confirm password</label><input id="confirm-password" type="password" placeholder="Enter it again" autocomplete="new-password"><p class="small-note" id="format-note">Encrypted ZIP files require a compatible app, such as Axentra Zip or 7-Zip.</p><button class="primary full" id="create-button" disabled>Create archive…</button></div></div>
+  </section>
+  <section class="operation" id="operation" hidden aria-live="polite"><div class="operation-top"><div><strong id="operation-title">Working…</strong><p id="operation-message"></p></div><button id="cancel-button">Cancel</button><button id="reveal-button" hidden>Open output folder</button><button id="dismiss-button" hidden aria-label="Dismiss operation result">×</button></div><progress id="progress"></progress></section>
+  <div id="alert" role="alert" hidden><span id="alert-message"></span><button id="close-alert" aria-label="Dismiss error">×</button></div>
+</main>
+<footer><span id="engine-status">7-Zip engine · checking…</span><span>ZIP · 7z · RAR</span></footer>
+<dialog id="about"><div class="dialog-top"><img src="/icon.png" alt=""><div><h2>Axentra Zip</h2><p>Version 0.1.3 · Axentra Suite</p></div><button id="close-about" aria-label="Close about">×</button></div><p>An independent archive manager with an Axentra interface, powered by the unmodified 7-Zip 26.04 engine by Igor Pavlov.</p><p>Create ZIP and 7z archives with the bundled engine. RAR creation uses a separately installed WinRAR/RAR engine under its own license. RAR extraction works without WinRAR.</p><p>The bundled engine includes GNU LGPL and BSD code, with the unRAR restriction. License texts, copyright notices, and matching engine source are included in the application’s <strong>engine</strong> folder.</p><p>This first version extracts up to 20 GiB and 100,000 entries per operation, into a new folder. Links and unsafe Windows paths are rejected. Extraction preserves file bytes and folder structure; timestamps, permissions, and alternate data streams are not restored.</p><p>Passwords are kept in memory during use and passed to the local 7-Zip process. Other software with sufficient access to process command lines may be able to read them.</p><button id="done-about" class="primary">Got it</button></dialog>
+<script src="/app.js"></script></body></html>

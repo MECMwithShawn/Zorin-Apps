@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 50 50">
+  <title>PDF — Neon Etching</title>
+  <defs>
+    <radialGradient id="aura">
+      <stop offset="0" stop-color="hsl(6, 78%, 52%)" stop-opacity=".26"/>
+      <stop offset="1" stop-color="hsl(6, 78%, 52%)" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" x="3" y="3" width="11" height="11" patternUnits="userSpaceOnUse">
+      <path d="M.5 11V.5H11" fill="none" stroke="#acbfd4" stroke-opacity=".15" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect x="1" y="1" width="48" height="48" rx="4" fill="url(#aura)"/>
+  <rect x="1" y="1" width="48" height="48" rx="4" fill="url(#grid)"/>
+  <path d="M3.5 10V3.5H10M40 46.5h6.5V40" fill="none" stroke="hsl(6, 86%, 77%)" stroke-opacity=".66" stroke-width="1"/>
+  <g transform="translate(10.5 10.5) scale(1.20833)" fill="none" stroke="hsl(6, 86%, 77%)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/>
+    <path d="M14 2v5a1 1 0 0 0 1 1h5"/>
+    <path d="M11 18h2"/>
+    <path d="M12 12v6"/>
+    <path d="M9 13v-.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 .5.5v.5"/>
+  </g>
+</svg>

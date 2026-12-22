@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Windows Installer (MSI) package, for managed/silent deployment. Build with packaging\windows\build_msi.ps1
+     (needs the WiX Toolset v5 or later; it packs the PyInstaller folder dist\axentra). The .exe installer
+     (axentra.iss) is the one for people installing by hand. -->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="Axentra PDF" Manufacturer="Axentra" Version="$(var.Version)"
+           UpgradeCode="D7789028-229C-4588-AFC1-DE50EC0CA057" Scope="perMachine" Compressed="yes">
+    <SummaryInformation Description="Axentra PDF $(var.Version) — desktop PDF editor" />
+    <!-- Remove the previous version before installing to the suite folder. Restart Manager closes
+         a running Axentra and reopens it afterwards. -->
+    <MajorUpgrade Schedule="afterInstallInitialize"
+                  DowngradeErrorMessage="A newer version of Axentra PDF is already installed." />
+    <Property Id="MSIRMSHUTDOWN" Value="1" />
+    <!-- FORCEDEFAULTPDF (on by default; FORCEDEFAULTPDF=0 turns it off): apply Windows' default-associations policy (Axentra is the .pdf default for
+         every user at sign-in) -->
+    <Property Id="FORCEDEFAULTPDF" Value="1" Secure="yes" />
+    <!-- PDFICON: the file icon PDFs get, flat or glossy (default) -->
+    <Property Id="PDFICON" Value="glossy" Secure="yes" />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+
+    <Icon Id="AxentraIcon" SourceFile="$(var.IconFile)" />
+    <Property Id="ARPPRODUCTICON" Value="AxentraIcon" />
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/MECMwithShawn/REA" />
+    <Property Id="ARPNOMODIFY" Value="1" />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="AxentraFolder" Name="Axentra">
+      <Directory Id="INSTALLFOLDER" Name="PDF">
+        <Directory Id="IconsFolder" Name="icons" />
+      </Directory>
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder" />
+
+    <Feature Id="Main" Title="Axentra PDF" Level="1">
+      <!-- every file of the PyInstaller build -->
+      <Files Directory="INSTALLFOLDER" Include="$(var.DistDir)\**" />
+
+      <Component Id="StartMenuShortcut" Directory="ProgramMenuFolder" Guid="7F0B5C8E-3A4D-4E61-9C2B-6A1D8E5F4B21">
+        <Shortcut Id="AxentraShortcut" Name="Axentra PDF" Description="Desktop PDF editor"
+                  Target="[INSTALLFOLDER]axentra.exe" WorkingDirectory="INSTALLFOLDER" Icon="AxentraIcon" />
+        <RegistryValue Root="HKLM" Key="Software\Axentra\Axentra PDF" Name="StartMenuShortcut" Type="integer"
+                       Value="1" KeyPath="yes" />
+      </Component>
+
+      <!-- Offer Axentra under "Open with" for PDFs; it doesn't take over the default PDF app -->
+      <Component Id="PdfOpenWith" Directory="INSTALLFOLDER" Guid="6B743B75-53E6-4AC7-BA4A-1C5E0A89489E">
+        <RegistryValue Root="HKLM" Key="Software\Classes\AxentraPDF.Document" Value="PDF Document" Type="string"
+                       KeyPath="yes" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\AxentraPDF.Document\DefaultIcon"
+                       Value="[IconsFolder]pdf-file-[PDFICON].ico" Type="string" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\AxentraPDF.Document\shell\open\command"
+                       Value="&quot;[INSTALLFOLDER]axentra.exe&quot; &quot;%1&quot;" Type="string" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\.pdf\OpenWithProgids" Name="AxentraPDF.Document"
+                       Value="" Type="string" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\Applications\axentra.exe\SupportedTypes" Name=".pdf"
+                       Value="" Type="string" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\AxentraPDF.Document" Name="FriendlyTypeName"
+                       Value="PDF Document" Type="string" />
+        <!-- Capabilities + RegisteredApplications list Axentra under Settings > Default apps. Windows lets
+             only the user (or a default-associations policy, see default-associations.xml) make it the default. -->
+        <RegistryValue Root="HKLM" Key="Software\Axentra\Axentra PDF\Capabilities" Name="ApplicationName"
+                       Value="Axentra PDF" Type="string" />
+        <RegistryValue Root="HKLM" Key="Software\Axentra\Axentra PDF\Capabilities" Name="ApplicationDescription"
+                       Value="View, edit, convert, compress, sign and protect PDFs" Type="string" />
+        <RegistryValue Root="HKLM" Key="Software\Axentra\Axentra PDF\Capabilities" Name="ApplicationIcon"
+                       Value="[INSTALLFOLDER]axentra.exe,0" Type="string" />
+        <RegistryValue Root="HKLM" Key="Software\Axentra\Axentra PDF\Capabilities\FileAssociations" Name=".pdf"
+                       Value="AxentraPDF.Document" Type="string" />
+        <RegistryValue Root="HKLM" Key="Software\RegisteredApplications" Name="Axentra PDF"
+                       Value="Software\Axentra\Axentra PDF\Capabilities" Type="string" />
+      </Component>
+
+      <Component Id="PdfFileIcons" Directory="IconsFolder" Guid="966677E4-02AE-4703-B949-6380BE38DECE">
+        <File Id="PdfIconFlat" Source="$(var.IconsDir)\pdf-file-flat.ico" KeyPath="yes" />
+        <File Id="PdfIconGlossy" Source="$(var.IconsDir)\pdf-file-glossy.ico" />
+      </Component>
+      <Component Id="DefaultAssociationsFile" Directory="INSTALLFOLDER" Guid="A4455119-D92C-4ED1-A705-3ACAE1CA0A70">
+        <File Id="DefaultAssociationsXml" Source="$(var.AssocFile)" Name="default-associations.xml" KeyPath="yes" />
+      </Component>
+      <Component Id="ForceDefaultPolicy" Directory="INSTALLFOLDER" Guid="9C47B2E1-3D85-4A6F-B0C2-E7F18A4D5B63"
+                 Condition="FORCEDEFAULTPDF = 1">
+        <RegistryValue Root="HKLM" Key="Software\Policies\Microsoft\Windows\System"
+                       Name="DefaultAssociationsConfiguration" Value="[INSTALLFOLDER]default-associations.xml"
+                       Type="string" KeyPath="yes" />
+      </Component>
+    </Feature>
+  </Package>
+</Wix>
